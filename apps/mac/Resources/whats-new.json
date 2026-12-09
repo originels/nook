@@ -1,0 +1,43 @@
+{
+  "about": "What's new notes shown in Nook after an update.",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Welcome to Nook 1.0",
+            "fr": "Bienvenue dans Nook 1.0"
+          },
+          "detail": {
+            "en": "OLED black Dynamic Notch with Mark companion, media controls, EventKit calendar and camera mirror.",
+            "fr": "Encoche dynamique noir OLED avec compagnon Mark, lecteur média, calendrier EventKit et miroir caméra."
+          }
+        },
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "Live Multi-AI Quota & Session Monitor",
+            "fr": "Suivi Multi-IA & Quotas en direct"
+          },
+          "detail": {
+            "en": "Automatic detection of AI tools and rolling usage gauges on the closed notch.",
+            "fr": "Détection automatique des outils IA et jauge de consommation dynamique sur l'encoche fermée."
+          }
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "en": "Per-App Audio Mixer & KeePassXC Passkeys",
+            "fr": "Mixeur Audio par app & KeePassXC Passkeys"
+          },
+          "detail": {
+            "en": "Control individual app volume, 10-band EQ, clipboard history and Touch ID vault access from the notch.",
+            "fr": "Contrôlez le volume par app, l'égaliseur 10 bandes, le presse-papier et votre coffre KeePassXC avec Touch ID."
+          }
+        }
+      ]
+    }
+  ]
+}

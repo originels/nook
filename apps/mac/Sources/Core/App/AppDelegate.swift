@@ -1,0 +1,554 @@
+import AppKit
+import Combine
+import SwiftUI
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var statusItem: NSStatusItem?
+    private(set) var islandController: IslandWindowController?
+    private var demoMenuItem: NSMenuItem?
+    private var clipMenuItem: NSMenuItem?
+    private var menuAvatarIslandItem: NSMenuItem?
+    private var menuAvatarModulesItem: NSMenuItem?
+    private var avatarNameWatch: AnyCancellable?
+    #if !APPSTORE
+    private var updateMenuItem: NSMenuItem?
+    private var updateMenuSeparator: NSMenuItem?
+    private var updateHintWatch: AnyCancellable?
+    #endif
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // Ignore SIGPIPE — prevents crash when nb-hook closes socket before we write response
+        signal(SIGPIPE, SIG_IGN)
+        #if !APPSTORE
+        OnboardingCenter.shared.noteLaunch()
+        WhatsNewCenter.shared.noteLaunch()
+        #endif
+        // Warm up Keychain cache on main thread BEFORE any poller or view touches it
+        _ = KeychainStore.shared
+        // Mark runs cleanly in background (accessory) until the user opens the Hub window
+        #if APPSTORE
+        NSApp.setActivationPolicy(.accessory)
+        #else
+        NSApp.setActivationPolicy(FlowHubController.showInDock ? .regular : .accessory)
+        #endif
+
+        // Start Mark core modules
+        _ = HotkeyManager.shared
+        _ = ActivityFeedManager.shared
+        _ = ClipboardManager.shared
+        _ = NotesManager.shared
+        _ = AudioManager.shared
+        _ = NowPlayingManager.shared
+        _ = NotchMediaCenter.shared
+        _ = NotchCalendarManager.shared
+        _ = NotchCameraManager.shared
+        _ = NotchBatteryMonitor.shared
+        _ = CloudCLIManager.shared
+        _ = QuickToolsManager.shared
+        _ = ArgosTranslateService.shared
+        _ = KeePassManager.shared
+        _ = FeatureConfigManager.shared
+        _ = ScreenShareManager.shared
+        _ = DashboardManager.shared
+        _ = ReplayBufferManager.shared
+        _ = LocalLLMService.shared
+        _ = AIUsageManager.shared
+        FeatureConfigManager.shared.syncEnabledModulesOnStartup()
+        SystemMonitorManager.shared.runAutoLaunchOnStartupIfNeeded()
+        IntegrationsPoller.shared.start()
+        SshStreamManager.shared.start()
+
+        setupMenuBarItem()
+        setupIsland()
+        avatarNameWatch = FeatureConfigManager.shared.$avatarName
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated { self?.refreshMenuBarAvatarTitles() }
+            }
+
+        // Start Coucou modules
+        MachineVitals.shared.start()
+        #if !APPSTORE
+        // ClipboardManager.shared owns pasteboard history; avoid duplicate ClipKeeper polling.
+        TelegramLink.shared.start()
+        #if PHONE_LINK
+        MochiServiceFeed.shared.start()
+        CloudProbe.shared.startIfEnabled()
+        #endif
+        AndroidLinkService.shared.startIfEnabled()
+        BotanLinkService.shared.startIfEnabled()
+        #endif
+
+        if !FeatureConfigManager.shared.hasCompletedSetup {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                #if !APPSTORE
+                FlowHubController.shared.show(.setupPermissions)
+                #else
+                MarkWelcomeController.shared.show()
+                #endif
+            }
+        } else {
+            #if !APPSTORE
+            if FlowHubController.openAtLaunch && !FlowHubController.launchedAtLogin() {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(600))
+                    FlowHubController.shared.show()
+                }
+            }
+            #endif
+        }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AudioManager.shared.teardownAllTaps()
+        SystemMonitorManager.shared.releaseAssertions()
+        ArgosTranslateService.shared.terminateDaemon()
+        KeePassDaemonBridge.shared.shutdown()
+        #if !APPSTORE
+        NoteTaker.shared.shutdown()
+        SystemMute.shared.releaseNow()
+        WhatsAppGOWAProcess.shared.stopNow()
+        #endif
+        DemoEngine.shared.stop()
+        HotKeyCenter.shared.unregisterAll()
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        #if APPSTORE
+        openIsland()
+        #else
+        FlowHubController.shared.show()
+        #endif
+        return true
+    }
+
+    #if !APPSTORE
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls {
+            let scheme = url.scheme?.lowercased()
+            guard scheme == NookLink.scheme || scheme == "mark" else { continue }
+            if let page = NookLink.page(for: url) {
+                FlowHubController.shared.show(page)
+            } else if url.host?.lowercased() != "pair" {
+                FlowHubController.shared.show()
+            }
+        }
+    }
+
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        func add(_ title: String, _ action: Selector) {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.target = self
+            menu.addItem(item)
+        }
+        add("Accueil Encoche (\(FeatureConfigManager.shared.displayAvatarName))", #selector(openIsland))
+        add("Nook Hub — Flow", #selector(openFlowHub))
+        add("Nook Hub — Notetaker", #selector(openFlowNotes))
+        add("Connecter Téléphone…", #selector(openPhoneDevices))
+        add(NoteTaker.shared.isRecording ? "Arrêter enregistrement appel" : "Enregistrer un appel",
+            #selector(toggleCallRecording))
+        menu.addItem(.separator())
+        add("Ouvrir l'encoche", #selector(openIsland))
+        add("Réglages…", #selector(openSettings))
+        return menu
+    }
+
+    @objc private func openFlowHub() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.dictation)
+    }
+
+    @objc private func openFlowNotes() {
+        FlowHubController.shared.show(.notes)
+    }
+
+    @objc private func openMochiRoomHub() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.room)
+    }
+
+    @objc private func openPhoneDevices() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.phoneAndMail)
+    }
+
+    @objc private func toggleCallRecording() {
+        let taker = NoteTaker.shared
+        if taker.isRecording {
+            taker.stop()
+        } else {
+            FlowHubController.shared.show(.notes)
+            Task { await taker.start() }
+        }
+    }
+    #endif
+
+    // MARK: - Menu bar
+
+    private func setupMenuBarItem() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        guard let button = statusItem?.button else { return }
+        button.image = NSImage(named: "MenuBarIcon") ?? NSImage(systemSymbolName: "circle.fill", accessibilityDescription: "Nook")
+        button.image?.size = NSSize(width: 24, height: 18)
+        button.image?.accessibilityDescription = "Nook"
+        button.image?.isTemplate = true
+
+        let menu = NSMenu()
+        menu.delegate = self
+
+        #if !APPSTORE
+        let updateItem = NSMenuItem(title: "", action: #selector(openUpdate), keyEquivalent: "")
+        updateItem.image = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: nil)
+        updateItem.isHidden = true
+        updateMenuItem = updateItem
+        menu.addItem(updateItem)
+        let updateSeparator = NSMenuItem.separator()
+        updateSeparator.isHidden = true
+        updateMenuSeparator = updateSeparator
+        menu.addItem(updateSeparator)
+        #endif
+
+        #if !APPSTORE
+        menu.addItem(.sectionHeader(title: "Nook App (Hub complet)"))
+        menu.addItem(withTitle: "Ouvrir Nook Hub", action: #selector(openFlowHub), keyEquivalent: "")
+        menu.addItem(withTitle: "Nook IA & Traduction", action: #selector(openHubAI), keyEquivalent: "")
+        menu.addItem(withTitle: "Presse-papier & Notes", action: #selector(openHubClipboardNotes), keyEquivalent: "")
+        menu.addItem(withTitle: "Captures & Clips Vidéo", action: #selector(openHubCaptures), keyEquivalent: "")
+        menu.addItem(withTitle: "Audio Studio", action: #selector(openHubAudio), keyEquivalent: "")
+        menu.addItem(withTitle: "Mots de passe", action: #selector(openHubKeePass), keyEquivalent: "")
+        menu.addItem(withTitle: "Système & Cloud Dev", action: #selector(openHubDevSystem), keyEquivalent: "")
+        menu.addItem(withTitle: "Téléphone & Mail", action: #selector(openPhoneDevices), keyEquivalent: "")
+        menu.addItem(.separator())
+        #endif
+
+        menu.addItem(.sectionHeader(title: "Actions rapides (Encoche)"))
+        let avatarIsland = NSMenuItem(
+            title: "Accueil Encoche (\(FeatureConfigManager.shared.displayAvatarName))",
+            action: #selector(openIsland),
+            keyEquivalent: ""
+        )
+        menuAvatarIslandItem = avatarIsland
+        menu.addItem(avatarIsland)
+        let clipItem = NSMenuItem(
+            title: ReplayBufferManager.shared.isDirectRecording
+                ? "⏹ Arrêter & Sauver Clip Vidéo"
+                : "⏺ Enregistrer Clip Vidéo (1 clic)",
+            action: #selector(toggleDirectClipRecording),
+            keyEquivalent: ""
+        )
+        clipMenuItem = clipItem
+        menu.addItem(clipItem)
+        menu.addItem(withTitle: "Capture écran (Zone / Écrans)", action: #selector(triggerScreenshot), keyEquivalent: "")
+        menu.addItem(withTitle: "Capture rapide (⌘⇧2)", action: #selector(triggerQuickCapture), keyEquivalent: "")
+        menu.addItem(withTitle: "Pipette Couleur (HEX)", action: #selector(triggerColorPicker), keyEquivalent: "")
+        #if !APPSTORE
+        menu.addItem(withTitle: "Enregistrer un appel (Notes)", action: #selector(toggleCallRecording), keyEquivalent: "")
+        #endif
+
+        menu.addItem(.separator())
+        let demoItem = NSMenuItem(title: "Mode Démo", action: #selector(toggleDemoMode), keyEquivalent: "")
+        demoMenuItem = demoItem
+        menu.addItem(demoItem)
+        menu.addItem(withTitle: "Installation & Autorisations…", action: #selector(openHelloOnboarding), keyEquivalent: "")
+        let avatarMods = NSMenuItem(
+            title: "Modules & Mascotte (\(FeatureConfigManager.shared.displayAvatarName))…",
+            action: #selector(openSetupConfigurator),
+            keyEquivalent: ""
+        )
+        menuAvatarModulesItem = avatarMods
+        menu.addItem(avatarMods)
+        menu.addItem(withTitle: "Réglages…", action: #selector(openSettings), keyEquivalent: ",")
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quitter Nook", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+
+        statusItem?.menu = menu
+
+        #if !APPSTORE
+        updateHintWatch = MacUpdater.shared.$hintActive
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] on in
+                MainActor.assumeIsolated { self?.setMenuBarUpdateHint(on) }
+            }
+        #endif
+    }
+
+    #if !APPSTORE
+    private func setMenuBarUpdateHint(_ on: Bool) {
+        guard let button = statusItem?.button else { return }
+        let size = NSSize(width: 24, height: 18)
+        guard on, let base = NSImage(named: "MenuBarIcon"),
+              let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else {
+            let icon = NSImage(named: "MenuBarIcon") ?? NSImage(systemSymbolName: "circle.fill", accessibilityDescription: "Nook")
+            icon?.size = size
+            icon?.isTemplate = true
+            icon?.accessibilityDescription = "Nook"
+            button.image = icon
+            return
+        }
+        rep.size = size
+        let rect = NSRect(origin: .zero, size: size)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        base.draw(in: rect)
+        NSColor(srgbRed: 0.231, green: 0.510, blue: 0.965, alpha: 1).set()
+        rect.fill(using: .sourceAtop)
+        NSGraphicsContext.restoreGraphicsState()
+        let blue = NSImage(size: size)
+        blue.addRepresentation(rep)
+        blue.isTemplate = false
+        blue.accessibilityDescription = "Nook"
+        button.image = blue
+    }
+    #endif
+
+    private func refreshMenuBarAvatarTitles() {
+        let name = FeatureConfigManager.shared.displayAvatarName
+        menuAvatarIslandItem?.title = "Accueil Encoche (\(name))"
+        menuAvatarModulesItem?.title = "Modules & Mascotte (\(name))…"
+    }
+
+    // MARK: - Actions
+
+    @objc private func toggleDemoMode() {
+        if DemoEngine.shared.isActive { DemoEngine.shared.stop() }
+        else { DemoEngine.shared.start() }
+    }
+
+    @objc private func openMenuGrid() {
+        islandController?.fsm.openedExternally()
+        islandController?.expand(to: .overview)
+    }
+
+    @objc private func openIsland() {
+        islandController?.fsm.openedExternally()
+        islandController?.expand(to: .overview)
+    }
+
+    #if !APPSTORE
+    @objc private func openHubAI() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.markChatAI)
+    }
+    @objc private func openHubClipboardNotes() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.markClipboard)
+    }
+    @objc private func openHubCaptures() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.captures)
+    }
+    @objc private func openHubAudio() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.markAudioMixer)
+    }
+    @objc private func openHubKeePass() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.vaultKeePass)
+    }
+    @objc private func openHubDevSystem() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.markCloudDev)
+    }
+    #endif
+
+    @objc private func toggleDirectClipRecording() {
+        ReplayBufferManager.shared.toggleDirectRecording()
+    }
+
+    @objc private func triggerScreenshot() { ScreenshotOverlayManager.shared.startCapture() }
+    @objc private func triggerQuickCapture() { QuickScreenshot.shared.take() }
+    @objc private func triggerColorPicker() { QuickToolsManager.shared.pickScreenColor() }
+
+    #if !APPSTORE
+    @objc private func openUpdate() { MacUpdater.shared.show() }
+    #endif
+
+    private var settingsWindow: NSWindow?
+    private var setupWindow: NSWindow?
+
+    @objc private func openHelloOnboarding() {
+        #if !APPSTORE
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.setupPermissions)
+        #else
+        MarkWelcomeController.shared.show()
+        #endif
+    }
+
+    @objc private func openSetupConfigurator() {
+        #if !APPSTORE
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        FlowHubController.shared.show(.modules)
+        #else
+        if let w = setupWindow, w.isVisible {
+            w.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 500),
+                           styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        win.title = "Configuration — Nook (\(FeatureConfigManager.shared.displayAvatarName))"
+        win.appearance = NSAppearance(named: .darkAqua)
+        win.contentView = NSHostingView(rootView: SetupConfiguratorView(onDone: { [weak win] in
+            win?.close()
+            self.setupMenuBarItem()
+            self.islandController?.expand(to: .overview)
+        }))
+        win.center()
+        win.isReleasedWhenClosed = false
+        setupWindow = win
+        win.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        #endif
+    }
+
+    @objc private func openSettingsFromNotification(_ notification: Notification) {
+        if let section = notification.object as? String {
+            UserDefaults.standard.set(section, forKey: "settingsSection")
+        }
+        openSettings()
+    }
+
+    @objc func openSettings() {
+        if AppState.shared.mode == .expanded { islandController?.collapse() }
+        #if !APPSTORE
+        let section = UserDefaults.standard.string(forKey: "settingsSection") ?? "general"
+        FlowHubController.shared.show(HubPage.forSettings(section))
+        #else
+        if let w = settingsWindow, w.isVisible {
+            placeBelowIsland(w)
+            w.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 720, height: 560),
+                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                           backing: .buffered, defer: false)
+        win.title = "Réglages — Nook"
+        let host = NSHostingView(rootView: SettingsView())
+        host.sizingOptions = [.minSize]
+        win.contentView = host
+        win.contentMinSize = NSSize(width: 640, height: 420)
+        win.isReleasedWhenClosed = false
+        placeBelowIsland(win)
+        settingsWindow = win
+        win.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        #endif
+    }
+
+    private func placeBelowIsland(_ win: NSWindow) {
+        let screen = IslandWindowController.islandScreen()
+        let visible = screen.visibleFrame
+        let islandBottom = screen.frame.maxY - 320 - 12
+        let top = min(visible.maxY, islandBottom)
+        var frame = win.frame
+        frame.size.height = min(frame.height, max(top - visible.minY - 12, win.minSize.height))
+        frame.origin.x = visible.midX - frame.width / 2
+        frame.origin.y = max(visible.minY + 12, top - frame.height)
+        win.setFrame(frame, display: true)
+    }
+
+    // MARK: - Weekly recap trigger
+
+    func checkMondayRecap() {
+        let cal = Calendar(identifier: .iso8601)
+        let now = Date()
+        guard cal.component(.weekday, from: now) == 2,
+              cal.component(.hour,    from: now) >= 8 else { return }
+        let s = AppState.shared
+        guard s.pendingApproval == nil, s.pendingQuestion == nil else { return }
+        let weekYear = cal.component(.yearForWeekOfYear, from: now)
+        let weekNum  = cal.component(.weekOfYear,        from: now)
+        let weekKey  = weekYear * 100 + weekNum
+        let lastShown = UserDefaults.standard.integer(forKey: "recapLastShownWeek")
+        guard weekKey != lastShown else { return }
+        guard RecapStore.shared.weeklySummary() != nil else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            let s = AppState.shared
+            guard s.pendingApproval == nil, s.pendingQuestion == nil else { return }
+            self?.islandController?.expand(to: .recap)
+            UserDefaults.standard.set(weekKey, forKey: "recapLastShownWeek")
+        }
+    }
+
+    // MARK: - Island setup
+
+    private func setupIsland() {
+        islandController = IslandWindowController()
+        islandController?.showWindow(nil)
+        islandController?.fsm.reveal()
+        HookServer.shared.start()
+        #if !APPSTORE
+        _ = VoiceEngine.shared
+        FlowDictation.shared.start()
+        #endif
+        N8nPoller.shared.start()
+        VercelPoller.shared.start()
+        CloudflarePoller.shared.start()
+        ResendPoller.shared.start()
+        GithubPoller.shared.start()
+        StripePoller.shared.start()
+        CalcomPoller.shared.start()
+        NotionPoller.shared.start()
+        NotificationCenter.default.addObserver(self, selector: #selector(openSettingsFromNotification(_:)),
+                                               name: .openFullSettings, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(openSetupConfigurator),
+                                               name: .openSetupConfigurator, object: nil)
+        NotificationCenter.default.addObserver(forName: .greetComplete, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                DesktopMochiController.shared.launchFlyIfNeeded()
+                self?.checkMondayRecap()
+            }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification,
+                                                          object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkMondayRecap() }
+        }
+        NotificationCenter.default.addObserver(forName: .checkMondayRecap, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkMondayRecap() }
+        }
+        #if !APPSTORE
+        _ = MusicController.shared
+        _ = SpotifyController.shared
+        _ = YandexMusicController.shared
+        MailController.shared.start()
+        WhatsAppController.shared.start()
+        MacUpdater.shared.start()
+        ClaudeDesktopChatWatcher.shared.start()
+        MochiCenter.shared.start()
+        #endif
+        CryptoController.shared.start()
+        CoucoudoroController.shared.start()
+        PortfolioController.shared.start()
+    }
+}
+
+// MARK: - NSMenuDelegate
+
+extension AppDelegate: NSMenuDelegate {
+    func menuWillOpen(_ menu: NSMenu) {
+        demoMenuItem?.title = DemoEngine.shared.isActive
+            ? NSLocalizedString("demo.stop", comment: "")
+            : "Mode Démo"
+        clipMenuItem?.title = ReplayBufferManager.shared.isDirectRecording
+            ? "⏹ Arrêter & Sauver Clip Vidéo"
+            : "⏺ Enregistrer Clip Vidéo (1 clic)"
+        #if !APPSTORE
+        if let r = MacUpdater.shared.latest, MacUpdate.isNewer(r.version, than: MacUpdater.currentVersion) {
+            updateMenuItem?.title = String(format: String(localized: "update.menu %@"), r.version)
+            updateMenuItem?.isHidden = false
+            updateMenuSeparator?.isHidden = false
+        } else {
+            updateMenuItem?.isHidden = true
+            updateMenuSeparator?.isHidden = true
+        }
+        #endif
+    }
+}

@@ -1,0 +1,35 @@
+# Build artefacts
+apps/mac/build/
+NotchBuddy/build/
+apps/mac/Mark
+NotchBuddy/Mark
+Mark.app/
+*.app/
+services/brain/node_modules/
+services/brain/dist/
+brain/node_modules/
+brain/dist/
+apps/mac/NotchBuddy.xcodeproj/project.xcworkspace/xcuserdata/
+apps/mac/NotchBuddy.xcodeproj/xcuserdata/
+*.xcuserstate
+
+# Xcode DerivedData (outside repo — listed for clarity)
+DerivedData/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Scratch / temporary files
+*.kdbx
+err.txt
+out.txt
+patch_*.py
+
+# iCloud stubs
+*.icloud
+
+# Local only (never published)
+.claude/
+_prive/

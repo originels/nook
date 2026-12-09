@@ -1,0 +1,43 @@
+name: Release Nook
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release version tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and package Nook
+        run: |
+          bash scripts/package_release.sh /tmp/nook-dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          gh release create "$TAG" \
+            /tmp/nook-dist/Nook.dmg \
+            /tmp/nook-dist/Nook.zip \
+            /tmp/nook-dist/checksums.txt \
+            --title "Nook $TAG" \
+            --generate-notes || \
+          gh release upload "$TAG" \
+            /tmp/nook-dist/Nook.dmg \
+            /tmp/nook-dist/Nook.zip \
+            /tmp/nook-dist/checksums.txt \
+            --clobber

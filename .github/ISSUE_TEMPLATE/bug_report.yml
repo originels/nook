@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug or visual glitch in Nook
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the issue.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version & Mac model
+      placeholder: e.g. macOS 15.3 on MacBook Pro 14" (M3)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nook version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this behavior?

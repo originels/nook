@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Nook</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.originels.nook</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Nook</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>33</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Pour lire le titre de la fenêtre active et l'attacher comme contexte.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Pour sauter au terminal et envoyer des mails.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Nook contrôle le volume individuel, l'égaliseur et le routage audio de chaque application.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Nook permet de connecter vos appareils audio Bluetooth appairés.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Nook affiche vos prochains événements dans l'Accueil de l'encoche.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Nook affiche un miroir caméra en direct dans l'encoche.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Nook surveille l'état et les niveaux de votre microphone.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Nook affiche vos rappels dans l'Accueil de l'encoche.</string>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>
