@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook — Pure OLED Dynamic Notch for macOS</title>
+  <meta name="description" content="Native macOS Dynamic Notch workspace in pure OLED black: Multi-AI quota monitor, per-app audio mixer, KeePassXC Passkeys & Touch ID, media controls, EventKit calendar & camera mirror.">
+  <link rel="icon" type="image/png" href="assets/nook-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <img src="assets/nook-icon.png" alt="Nook">
+        <span>Nook</span>
+      </a>
+      <nav class="links">
+        <a href="index.html" class="active">Home</a>
+        <a href="https://github.com/originels/nook/releases/latest">Releases</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/originels/nook">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill-badge">
+        <span class="pill-dot"></span>
+        <span>macOS 15+ · Apple Silicon &amp; Swift native · 100% local &amp; open source</span>
+      </div>
+      <h1>Your MacBook’s notch, turned into a pure OLED workspace.</h1>
+      <p class="lead">
+        Monitor AI coding quotas live, control per-app audio volume and EQ, unlock KeePassXC passwords &amp; passkeys with Touch ID, swipe across clipboard, music and camera mirror — all inside a true <code>#000000</code> notch.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/originels/nook/releases/latest/download/Nook.dmg">
+          Download Nook.dmg
+        </a>
+        <a class="btn" href="https://github.com/originels/nook/releases/latest/download/Nook.zip">
+          Download .zip
+        </a>
+        <a class="btn" href="https://github.com/originels/nook">
+          View Source
+        </a>
+      </div>
+
+      <div class="install-box">
+        <code id="install-cmd">curl -fsSL https://originels.github.io/nook/install.sh | bash</code>
+        <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+      </div>
+    </section>
+
+    <section class="demo-stage" aria-label="Interactive Nook preview">
+      <div class="mac-bezel">
+        <div class="mac-topbar">
+          <span>Finder &nbsp; File &nbsp; Edit &nbsp; View</span>
+          <span>10:25 &nbsp; 100%</span>
+        </div>
+        <div id="notch-shell" class="notch-shell closed" onclick="toggleNotch()" title="Click to expand/collapse Nook"></div>
+      </div>
+
+      <div class="demo-controls">
+        <button class="chip-btn active" data-mode="idle" onclick="setDemoMode('idle', this)">Idle (Mark &amp; Nook)</button>
+        <button class="chip-btn" data-mode="music" onclick="setDemoMode('music', this)">Music + AI Quota</button>
+        <button class="chip-btn" data-mode="battery" onclick="setDemoMode('battery', this)">Low Battery (18%)</button>
+        <button class="chip-btn" data-mode="open" onclick="setDemoMode('open', this)">Expand Notch</button>
+      </div>
+    </section>
+
+    <h2 class="section-title">Built for daily focus</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dynamic Multi-AI Quotas</h3>
+        <p>Auto-detects active AI assistants (Claude Code, Codex, Gemini CLI, Antigravity, Copilot CLI) and displays rolling 5h/7d gauges right beside the hardware notch.</p>
+      </div>
+      <div class="card">
+        <h3>Per-App Audio Mixer &amp; 10-Band EQ</h3>
+        <p>CoreAudio process tapping attaches only on demand so idle CPU stays near zero while giving you instant volume, mute, EQ and output routing per app.</p>
+      </div>
+      <div class="card">
+        <h3>KeePassXC + Passkeys + Touch ID</h3>
+        <p>Native `.kdbx` vault browsing and Chrome/Arc/Brave/Firefox Native Messaging proxy inside the notch, gated behind Touch ID.</p>
+      </div>
+      <div class="card">
+        <h3>Media, Calendar &amp; Camera Mirror</h3>
+        <p>Apple Music &amp; Spotify controls, EventKit schedule, and one-click camera mirror that swaps cleanly into the home grid when active.</p>
+      </div>
+      <div class="card">
+        <h3>Clipboard, Capture &amp; 3-Finger Swipe</h3>
+        <p>Persistent clipboard history, color picker (`NSColorSampler`), replay buffer clips, screenshot/mic quick strip and 3-finger trackpad page switching.</p>
+      </div>
+      <div class="card">
+        <h3>Nook Hub &amp; Permission Checklist</h3>
+        <p>Pure `#000000` monochrome control center with an interactive setup checklist covering every macOS permission in one place.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>First launch note (Gatekeeper):</strong> Community GitHub builds are ad-hoc signed without a paid Apple Developer ID certificate. If macOS warns that it cannot verify the developer, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or install via the one-line installer above.
+    </div>
+
+    <h2 class="section-title">Credits &amp; Inspirations</h2>
+    <div class="credits-list">
+      <div class="credit-row"><strong><a href="https://github.com/Louis-CFM/coucou">Coucou</a></strong><span>Original MIT-licensed macOS notch architecture &amp; companion foundation</span></div>
+      <div class="credit-row"><strong><a href="https://github.com/TheBoredTeam/boring.notch">boring.notch</a></strong><span>Closed/open notch shape, sliding capsule navigation &amp; media/calendar layout inspiration</span></div>
+      <div class="credit-row"><strong>CodeNotch</strong><span>Rolling 5h/7d AI session &amp; token burn-rate calculation inspiration</span></div>
+      <div class="credit-row"><strong><a href="https://keepassxc.org">KeePassXC</a></strong><span>`.kdbx` vault &amp; browser native messaging protocol compatibility</span></div>
+      <div class="credit-row"><strong>Parakeet</strong><span>On-device speech-to-text model support</span></div>
+    </div>
+
+    <footer>
+      <span>Nook · MIT License · <a href="https://originels.github.io/nook">originels.github.io/nook</a></span>
+      <span><a href="https://github.com/originels/nook">GitHub</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const shell = document.getElementById("notch-shell");
+    let mode = "idle";
+    let openTab = "home";
+
+    function renderNotch() {
+      shell.className = "notch-shell " + (mode === "open" ? "open" : "closed" + (mode === "battery" ? " battery-mode" : ""));
+      if (mode === "idle") {
+        shell.innerHTML = `
+          <div class="notch-wing"><div class="mini-eyes"><span></span><span></span></div><span>Mark</span></div>
+          <div class="notch-cam"></div>
+          <div class="notch-wing"><span>Nook</span></div>`;
+      } else if (mode === "music") {
+        shell.innerHTML = `
+          <div class="notch-wing">
+            <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#38bdf8,#6366f1);"></span>
+            <div class="waves"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="notch-cam"></div>
+          <div class="notch-wing"><span style="color:#4ade80;">42%</span></div>`;
+      } else if (mode === "battery") {
+        shell.innerHTML = `
+          <div class="notch-wing"><div class="mini-eyes"><span></span><span></span></div><span>Mark</span></div>
+          <div class="notch-cam"></div>
+          <div class="notch-wing" style="color:#ff453a;">Low Battery · 18%</div>`;
+      } else {
+        const cards = {
+          home: [
+            { t: "Now Playing · Music", d: "Midnight City — Active waveform & quick seek" },
+            { t: "Today · Calendar / Mirror", d: "Standup 11:00 · Toggle Mirror replaces calendar" }
+          ],
+          mixer: [
+            { t: "Firefox · 82%", d: "Per-app volume + 10-band EQ enabled" },
+            { t: "Spotify · 64%", d: "CoreAudio tap active only on non-neutral EQ" }
+          ],
+          vault: [
+            { t: "KeePassXC · Unlocked", d: "Touch ID verified · Browser passkey ready" },
+            { t: "GitHub — originels", d: "Click to copy TOTP / password" }
+          ],
+          clip: [
+            { t: "Clipboard · 24 items", d: "curl -fsSL originels.github.io/nook/install.sh" },
+            { t: "Color · #000000", d: "Picked via NSColorSampler" }
+          ]
+        }[openTab];
+        shell.innerHTML = `
+          <div class="notch-header" onclick="event.stopPropagation()">
+            <div class="notch-tabs">
+              ${["home", "mixer", "vault", "clip"].map(id => `<button class="notch-tab ${openTab === id ? "active" : ""}" onclick="setTab('${id}', event)">${id === "home" ? "Home" : id === "mixer" ? "Mixer" : id === "vault" ? "Passwords" : "Clipboard"}</button>`).join("")}
+            </div>
+            <div class="notch-cam"></div>
+            <button class="notch-tab" onclick="setDemoMode('idle', document.querySelector('[data-mode=idle]'))">Collapse</button>
+          </div>
+          <div class="notch-body-grid" onclick="event.stopPropagation()">
+            <div class="notch-card"><h4>${cards[0].t}</h4><p>${cards[0].d}</p></div>
+            <div class="notch-card"><h4>${cards[1].t}</h4><p>${cards[1].d}</p></div>
+          </div>
+          <div class="notch-footer">
+            <span>3-finger swipe to switch pages</span>
+            <span>Screenshot · Color · Clip · Mic · Hub</span>
+          </div>`;
+      }
+    }
+
+    function setDemoMode(next, btn) {
+      mode = next;
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderNotch();
+    }
+
+    function setTab(tab, ev) {
+      ev.stopPropagation();
+      openTab = tab;
+      renderNotch();
+    }
+
+    function toggleNotch() {
+      const next = mode === "open" ? "idle" : "open";
+      setDemoMode(next, document.querySelector(`[data-mode="${next}"]`));
+    }
+
+    function copyInstall() {
+      const text = document.getElementById("install-cmd").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const b = document.querySelector(".copy-btn");
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = "Copy"), 1500);
+      });
+    }
+
+    renderNotch();
+  </script>
+</body>
+</html>
