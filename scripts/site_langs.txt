@@ -1,0 +1,260 @@
+# English | French | German | Spanish. Read by site_langs.py.
+# A line is a whole text of the page. A line starting with "=" is a raw piece of the source, replaced as is.
+Native macOS Dynamic Notch workspace in pure OLED black: Multi-AI quota monitor, per-app audio mixer, KeePassXC Passkeys &amp; Touch ID, media controls, EventKit calendar &amp; camera mirror.|L’encoche de ton Mac devient un espace de travail noir OLED : quotas des IA, volume par app, mots de passe KeePassXC et passkeys avec Touch ID, musique, calendrier et miroir caméra.|Die Notch deines Macs wird zum tiefschwarzen Arbeitsbereich: KI-Kontingente, Lautstärke pro App, KeePassXC-Passwörter und Passkeys mit Touch ID, Musik, Kalender und Kameraspiegel.|El notch de tu Mac se convierte en un espacio de trabajo negro puro: cuotas de las IA, volumen por app, contraseñas de KeePassXC y passkeys con Touch ID, música, calendario y espejo.
+Main|Principal|Hauptmenü|Principal
+Features|Fonctions|Funktionen|Funciones
+Compare|Comparer|Vergleich|Comparar
+Support|Aide|Hilfe|Ayuda
+Download|Télécharger|Laden|Descargar
+Language|Langue|Sprache|Idioma
+Your MacBook’s notch, turned into a pure OLED workspace.|L’encoche de ton MacBook devient un espace de travail noir OLED.|Die Notch deines MacBooks wird zum tiefschwarzen Arbeitsbereich.|El notch de tu MacBook, convertido en un espacio de trabajo negro puro.
+Monitor AI coding quotas live, control per-app audio volume and EQ, unlock KeePassXC passwords &amp; passkeys with Touch ID, swipe across clipboard, music and camera mirror, all inside a true black notch.|Suis les quotas de tes IA en direct, règle le volume et l’égaliseur de chaque app, ouvre tes mots de passe KeePassXC et tes passkeys avec Touch ID, passe du presse-papier à la musique et au miroir, le tout dans une encoche vraiment noire.|Behalte die Kontingente deiner KIs live im Blick, regle Lautstärke und EQ jeder App, öffne KeePassXC-Passwörter und Passkeys mit Touch ID und wische zwischen Zwischenablage, Musik und Kameraspiegel, alles in einer wirklich schwarzen Notch.|Sigue en directo las cuotas de tus IA, ajusta el volumen y el ecualizador de cada app, abre tus contraseñas de KeePassXC y tus passkeys con Touch ID y pasa del portapapeles a la música y al espejo, todo en un notch negro de verdad.
+View Source|Code source|Quellcode|Código fuente
+macOS 15 or later|macOS 15 ou plus récent|macOS 15 oder neuer|macOS 15 o posterior
+Copy|Copier|Kopieren|Copiar
+Interactive Nook preview|Aperçu interactif de Nook|Interaktive Vorschau von Nook|Vista interactiva de Nook
+Kind of screen|Type d’écran|Art des Bildschirms|Tipo de pantalla
+Notch|Encoche|Notch|Notch
+Select a feature|Choisis une fonction|Wähle eine Funktion|Elige una función
+Drag the closed notch along any edge of the screen. In the app, right-click it first to unlock it.|Fais glisser l’encoche fermée le long des bords de l’écran. Dans l’app, déverrouille-la d’abord avec un clic droit.|Zieh die geschlossene Notch an den Bildschirmrändern entlang. In der App entsperrst du sie zuerst mit einem Rechtsklick.|Arrastra el notch cerrado por los bordes de la pantalla. En la app, desbloquéalo antes con un clic derecho.
+This is your MacBook.|Voici ton MacBook.|Das ist dein MacBook.|Este es tu MacBook.
+This is the notch.|Voici l’encoche.|Das ist die Notch.|Este es el notch.
+Up close, here is what’s inside.|De près, voici ce qu’il y a dedans.|Aus der Nähe siehst du, was drin ist.|De cerca, esto es lo que hay dentro.
+A camera and its sensors.|Une caméra et ses capteurs.|Eine Kamera und ihre Sensoren.|Una cámara y sus sensores.
+Nothing else lives in the notch.|Il n’y a rien d’autre dans l’encoche.|Sonst ist nichts in der Notch.|En el notch no hay nada más.
+FaceTime camera|Caméra FaceTime|FaceTime-Kamera|Cámara FaceTime
+1080p, or 12 MP with Center Stage on recent models. The reason the notch exists.|1080p, ou 12 Mpx avec Cadre centré sur les modèles récents. C’est pour elle que l’encoche existe.|1080p oder 12 MP mit Folgemodus bei neueren Modellen. Wegen ihr gibt es die Notch.|1080p, o 12 MP con Encuadre centrado en los modelos recientes. Por ella existe el notch.
+Indicator light|Voyant|Kontrollleuchte|Luz indicadora
+The green dot. The camera can’t turn on without it.|Le point vert. La caméra ne peut pas s’allumer sans lui.|Der grüne Punkt. Ohne ihn kann die Kamera nicht angehen.|El punto verde. La cámara no puede encenderse sin él.
+Ambient light sensor|Capteur de lumière|Umgebungslichtsensor|Sensor de luz ambiental
+Reads the light in the room for auto-brightness and True Tone.|Il lit la lumière de la pièce pour la luminosité automatique et True Tone.|Misst das Licht im Raum für automatische Helligkeit und True Tone.|Lee la luz de la habitación para el brillo automático y True Tone.
+All that space around it was doing nothing. Nook puts it to work.|Toute cette place autour ne servait à rien. Nook l’utilise enfin.|Der ganze Platz darum herum war ungenutzt. Nook macht etwas daraus.|Todo ese espacio alrededor no servía para nada. Nook lo aprovecha.
+On the Touch Bar too.|Sur la Touch Bar aussi.|Auch in der Touch Bar.|También en la Touch Bar.
+Same cat, same look.|Le même chat, le même style.|Dieselbe Katze, derselbe Look.|El mismo gato, el mismo estilo.
+Interactive Touch Bar preview|Aperçu interactif de la Touch Bar|Interaktive Vorschau der Touch Bar|Vista interactiva de la Touch Bar
+For the 13-inch MacBook Pro with M1 or M2. Pick the pieces and their order in Nook Hub.|Pour le MacBook Pro 13 pouces avec M1 ou M2. Choisis les éléments et leur ordre dans Nook Hub.|Für das 13-Zoll MacBook Pro mit M1 oder M2. Wähle die Elemente und ihre Reihenfolge in Nook Hub.|Para el MacBook Pro de 13 pulgadas con M1 o M2. Elige los elementos y su orden en Nook Hub.
+Built for daily focus.|Fait pour tous les jours.|Gemacht für jeden Tag.|Hecho para el día a día.
+Everything is one swipe away.|Tout est à un glissement de doigts.|Alles ist nur einen Wisch entfernt.|Todo está a un deslizamiento.
+AI quotas, live|Les quotas des IA, en direct|KI-Kontingente, live|Cuotas de las IA, en directo
+Claude Code, Codex, Gemini, Antigravity and Copilot. See what’s left, right beside the camera.|Claude Code, Codex, Gemini, Antigravity et Copilot. Vois ce qu’il te reste, juste à côté de la caméra.|Claude Code, Codex, Gemini, Antigravity und Copilot. Sieh direkt neben der Kamera, was noch übrig ist.|Claude Code, Codex, Gemini, Antigravity y Copilot. Mira lo que te queda, justo al lado de la cámara.
+A volume for each app|Un volume pour chaque app|Eine Lautstärke für jede App|Un volumen para cada app
+Turn one app down without touching the others, with a 10-band EQ when you want it.|Baisse une app sans toucher aux autres, avec un égaliseur 10 bandes si tu veux.|Mach eine App leiser, ohne die anderen anzufassen, auf Wunsch mit 10-Band-EQ.|Baja una app sin tocar las demás, con un ecualizador de 10 bandas si lo quieres.
+Your passwords, one touch away|Tes mots de passe, d’un seul doigt|Deine Passwörter, eine Berührung entfernt|Tus contraseñas, a un toque
+Open your KeePassXC vault and use your passkeys with Touch ID.|Ouvre ton coffre KeePassXC et utilise tes passkeys avec Touch ID.|Öffne deinen KeePassXC-Tresor und nutze deine Passkeys mit Touch ID.|Abre tu almacén KeePassXC y usa tus passkeys con Touch ID.
+Music, calendar, mirror|Musique, calendrier, miroir|Musik, Kalender, Spiegel|Música, calendario, espejo
+What’s playing, what’s next today, and a quick look at yourself before the call.|Ce qui joue, ce qui t’attend aujourd’hui, et un coup d’œil à ta tête avant l’appel.|Was läuft, was heute noch ansteht und ein kurzer Blick in den Spiegel vor dem Anruf.|Lo que suena, lo que viene hoy y un vistazo rápido a tu cara antes de la llamada.
+Copy, capture, swipe|Copier, capturer, glisser|Kopieren, aufnehmen, wischen|Copiar, capturar, deslizar
+Clipboard history, screenshots, color picker and clips. Three fingers to change page.|Historique du presse-papier, captures, pipette et clips. Trois doigts pour changer de page.|Verlauf der Zwischenablage, Bildschirmfotos, Farbpipette und Clips. Mit drei Fingern die Seite wechseln.|Historial del portapapeles, capturas, cuentagotas y clips. Tres dedos para cambiar de página.
+One place to set it all|Un seul endroit pour tout régler|Ein Ort für alle Einstellungen|Un solo lugar para ajustarlo todo
+Nook Hub has every setting, and shows which permissions are on.|Nook Hub contient tous les réglages et montre quelles autorisations sont activées.|Nook Hub enthält alle Einstellungen und zeigt, welche Rechte aktiv sind.|Nook Hub tiene todos los ajustes y muestra qué permisos están activados.
+How Nook compares.|Nook face aux autres.|Nook im Vergleich.|Nook frente a los demás.
+Including what it doesn’t do yet.|Même pour ce qu’il ne fait pas encore.|Auch bei dem, was es noch nicht kann.|Incluido lo que aún no hace.
+Feature|Fonction|Funktion|Función
+The basics|L’essentiel|Das Wichtigste|Lo básico
+Price|Prix|Preis|Precio
+Free|Gratuit|Kostenlos|Gratis
+$22.99 once|22,99 $ une fois|22,99 $ einmalig|22,99 $ una vez
+$3.99 mo|3,99 $ par mois|3,99 $ im Monat|3,99 $ al mes
+18 CHF once|18 CHF une fois|18 CHF einmalig|18 CHF una vez
+$14.99 once|14,99 $ une fois|14,99 $ einmalig|14,99 $ una vez
+$13.99 once|13,99 $ une fois|13,99 $ einmalig|13,99 $ una vez
+Minimum macOS|macOS minimum|Mindestens macOS|macOS mínimo
+License or trial|Licence ou essai|Lizenz oder Testphase|Licencia o prueba
+14-day trial|Essai de 14 jours|14 Tage testen|Prueba de 14 días
+48-hour trial|Essai de 48 heures|48 Stunden testen|Prueba de 48 horas
+Free download|Téléchargement gratuit|Kostenloser Download|Descarga gratis
+30-day refund|Remboursé sous 30 jours|30 Tage Rückgabe|Reembolso en 30 días
+Open source|Open source|Open Source|Código abierto
+Languages|Langues|Sprachen|Idiomas
+Multiple|Plusieurs|Mehrere|Varios
+The notch|L’encoche|Die Notch|El notch
+Pure black, with a pill on other screens|Noir pur, avec une pastille sur les autres écrans|Reines Schwarz, mit einer Pille auf anderen Bildschirmen|Negro puro, con una pastilla en otras pantallas
+Liquid Glass look|Style Liquid Glass|Liquid-Glass-Look|Estilo Liquid Glass
+Soon|Bientôt|Bald|Pronto
+Modules you can turn off|Modules que tu peux désactiver|Abschaltbare Module|Módulos que puedes desactivar
+19, optional|19, au choix|19, optional|19, opcionales
+Limited|Limité|Begrenzt|Limitado
+Works without a notch|Marche sans encoche|Läuft ohne Notch|Funciona sin notch
+Several displays|Plusieurs écrans|Mehrere Bildschirme|Varias pantallas
+Per display|Par écran|Pro Bildschirm|Por pantalla
+Lock Screen widgets|Widgets sur l’écran verrouillé|Widgets auf dem Sperrbildschirm|Widgets en la pantalla bloqueada
+Coding|Code|Programmieren|Programación
+AI agents and quotas|Agents IA et quotas|KI-Agenten und Kontingente|Agentes de IA y cuotas
+Approvals|Validations|Freigaben|Aprobaciones
+Pull request review|Relecture de pull requests|Prüfung von Pull Requests|Revisión de pull requests
+Sound and camera|Son et caméra|Ton und Kamera|Sonido y cámara
+Now Playing controls|Contrôle de la musique|Musiksteuerung|Control de la música
+Per-app mixer and 10-band EQ|Volume par app et égaliseur 10 bandes|Mixer pro App und 10-Band-EQ|Mezclador por app y EQ de 10 bandas
+App volume|Volume par app|App-Lautstärke|Volumen por app
+Volume and brightness HUD|Affichage du son et de la luminosité|Anzeige für Ton und Helligkeit|Indicador de volumen y brillo
+Camera mirror|Miroir caméra|Kameraspiegel|Espejo de la cámara
+Speech to text on your Mac|Voix en texte, sur ton Mac|Sprache zu Text auf deinem Mac|Voz a texto en tu Mac
+Teleprompter|Prompteur|Teleprompter|Teleprónter
+Every day|Au quotidien|Im Alltag|Día a día
+KeePassXC, passkeys and Touch ID|KeePassXC, passkeys et Touch ID|KeePassXC, Passkeys und Touch ID|KeePassXC, passkeys y Touch ID
+Calendar and reminders|Calendrier et rappels|Kalender und Erinnerungen|Calendario y recordatorios
+Clipboard history|Historique du presse-papier|Verlauf der Zwischenablage|Historial del portapapeles
+Screenshot, color picker, recording|Capture, pipette, enregistrement|Bildschirmfoto, Farbpipette, Aufnahme|Captura, cuentagotas, grabación
+File shelf|Étagère à fichiers|Dateiablage|Estante de archivos
+Notifications|Notifications|Mitteilungen|Notificaciones
+Inline &amp; voice|En ligne et à la voix|Direkt und per Stimme|En línea y por voz
+Bluetooth battery|Batterie Bluetooth|Bluetooth-Batterie|Batería Bluetooth
+Alerts|Alertes|Hinweise|Avisos
+System stats|État du système|Systemwerte|Estado del sistema
+Window snapping|Rangement des fenêtres|Fenster anordnen|Ajuste de ventanas
+Screen Time|Temps d’écran|Bildschirmzeit|Tiempo de uso
+Health and breaks|Santé et pauses|Gesundheit und Pausen|Salud y pausas
+Shortcuts|Raccourcis|Kurzbefehle|Atajos
+Yes|Oui|Ja|Sí
+No|Non|Nein|No
+Not listed by its maker|Non indiqué par l’éditeur|Vom Hersteller nicht angegeben|No indicado por su autor
+Planned for Nook|Prévu pour Nook|Für Nook geplant|Previsto para Nook
+Opening Nook the first time.|Ouvrir Nook la première fois.|Nook zum ersten Mal öffnen.|Abrir Nook la primera vez.
+Three steps, once.|Trois étapes, une seule fois.|Drei Schritte, einmal.|Tres pasos, una sola vez.
+Open Nook|Ouvre Nook|Öffne Nook|Abre Nook
+macOS says it can’t check the developer. That’s expected: Nook doesn’t have Apple’s paid certificate.|macOS dit qu’il ne peut pas vérifier le développeur. C’est normal : Nook n’a pas le certificat payant d’Apple.|macOS sagt, dass es den Entwickler nicht prüfen kann. Das ist normal: Nook hat kein kostenpflichtiges Apple-Zertifikat.|macOS dice que no puede comprobar el desarrollador. Es normal: Nook no tiene el certificado de pago de Apple.
+Go to Privacy &amp; Security|Va dans Confidentialité et sécurité|Geh zu Datenschutz &amp; Sicherheit|Ve a Privacidad y seguridad
+It’s in System Settings. Scroll down to the message about Nook.|C’est dans Réglages Système. Descends jusqu’au message sur Nook.|Das findest du in den Systemeinstellungen. Scrolle bis zur Meldung über Nook.|Está en Ajustes del Sistema. Baja hasta el mensaje sobre Nook.
+Click Open Anyway|Clique sur Ouvrir quand même|Klicke auf Dennoch öffnen|Haz clic en Abrir igualmente
+Confirm, and Nook starts. The install command at the top of this page works too.|Confirme, et Nook démarre. La commande d’installation en haut de la page marche aussi.|Bestätige, und Nook startet. Der Installationsbefehl oben auf dieser Seite geht auch.|Confirma y Nook se abre. El comando de instalación de arriba también sirve.
+Free, and yours to change.|Gratuit, et tu peux le modifier.|Kostenlos, und du darfst es ändern.|Gratis, y puedes cambiarlo.
+MIT License.|Licence MIT.|MIT-Lizenz.|Licencia MIT.
+Use it anywhere, even at work|Utilise-le partout, même au travail|Nutze es überall, auch bei der Arbeit|Úsalo en cualquier sitio, incluso en el trabajo
+Change the code and make it yours|Change le code et fais-en ta version|Ändere den Code und mach es zu deinem|Cambia el código y hazlo tuyo
+Share it, or even sell it|Partage-le, ou même vends-le|Teile es oder verkaufe es sogar|Compártelo o incluso véndelo
+Just keep the license text with it. It comes without warranty.|Garde juste le texte de la licence avec. Il est fourni sans garantie.|Lass nur den Lizenztext dabei. Es gibt keine Garantie.|Solo conserva el texto de la licencia. Se ofrece sin garantía.
+Read the license|Lire la licence|Lizenz lesen|Leer la licencia
+Thank you.|Merci.|Danke.|Gracias.
+Nook stands on these projects.|Nook s’appuie sur ces projets.|Nook baut auf diesen Projekten auf.|Nook se apoya en estos proyectos.
+Where Nook comes from: the notch, the companion and the hooks.|L’origine de Nook : l’encoche, le compagnon et les hooks.|Daher kommt Nook: die Notch, der Begleiter und die Hooks.|El origen de Nook: el notch, el compañero y los hooks.
+Inspiration for the notch shape, the tabs and the music card.|L’inspiration pour la forme de l’encoche, les onglets et la carte musique.|Inspiration für die Form der Notch, die Tabs und die Musikkarte.|Inspiración para la forma del notch, las pestañas y la tarjeta de música.
+The way the real AI quotas are read.|La façon de lire les vrais quotas des IA.|Die Art, wie die echten KI-Kontingente gelesen werden.|La forma de leer las cuotas reales de las IA.
+The menu bar icon manager.|Le rangement des icônes de la barre des menus.|Die Verwaltung der Menüleisten-Symbole.|El gestor de iconos de la barra de menús.
+Ideas for the Touch Bar.|Des idées pour la Touch Bar.|Ideen für die Touch Bar.|Ideas para la Touch Bar.
+The vault format and its browser protocol.|Le format du coffre et le lien avec le navigateur.|Das Tresorformat und das Browser-Protokoll.|El formato del almacén y su protocolo para el navegador.
+Reads compressed files.|Lit les fichiers compressés.|Liest komprimierte Dateien.|Lee archivos comprimidos.
+Speech to text, on your Mac.|La voix en texte, sur ton Mac.|Sprache zu Text, auf deinem Mac.|Voz a texto, en tu Mac.
+Privacy|Confidentialité|Datenschutz|Privacidad
+License|Licence|Lizenz|Licencia
+On Product Hunt|Sur Product Hunt|Auf Product Hunt|En Product Hunt
+Team sync|Point d’équipe|Teamtreffen|Reunión de equipo
+Design review|Revue du design|Design-Review|Revisión de diseño
+Lunch|Déjeuner|Mittagessen|Comida
+No upcoming events|Rien de prévu|Keine Termine|Sin eventos próximos
+Shuffle|Aléatoire|Zufällig|Aleatorio
+Previous|Précédent|Zurück|Anterior
+Play|Lecture|Wiedergabe|Reproducir
+Next|Suivant|Weiter|Siguiente
+Repeat|Répéter|Wiederholen|Repetir
+Mute|Couper le son|Stumm|Silenciar
+MUTE|MUET|STUMM|MUDO
+Volume|Volume|Lautstärke|Volumen
+Microphone|Micro|Mikrofon|Micrófono
+Screenshot|Capture d’écran|Bildschirmfoto|Captura de pantalla
+Color picker|Pipette|Farbpipette|Cuentagotas
+Replay clip|Clip replay|Replay-Clip|Clip Replay
+Screen recording|Enregistrer l’écran|Bildschirmaufnahme|Grabar la pantalla
+Speakers|Haut-parleurs|Lautsprecher|Altavoces
+=} MacBook Air Speakers $|} Haut-parleurs MacBook Air $|} MacBook Air-Lautsprecher $|} Altavoces del MacBook Air $
+=} MacBook Air Microphone $|} Micro MacBook Air $|} MacBook Air-Mikrofon $|} Micrófono del MacBook Air $
+=<div>All <button|<div>Toutes <button|<div>Alle <button|<div>Todas <button
+=} All ${ICONS.down}|} Tout ${ICONS.down}|} Alle ${ICONS.down}|} Todo ${ICONS.down}
+Show all apps|Montrer toutes les apps|Alle Apps zeigen|Mostrar todas las apps
+Open in Nook Hub|Ouvrir dans Nook Hub|In Nook Hub öffnen|Abrir en Nook Hub
+=            Passwords locked|            Mots de passe verrouillés|            Passwörter gesperrt|            Contraseñas bloqueadas
+=Vault.kdbx|Coffre.kdbx|Tresor.kdbx|Almacén.kdbx
+Unlock with Touch ID|Déverrouiller avec Touch ID|Mit Touch ID entsperren|Desbloquear con Touch ID
+Search passwords…|Chercher un mot de passe…|Passwörter suchen…|Buscar contraseñas…
+Lock|Verrouiller|Sperren|Bloquear
+Copied|Copié|Kopiert|Copiado
+Username|Identifiant|Nutzer|Usuario
+Password|Mot de passe|Passwort|Contraseña
+Meeting tomorrow at 2 PM with the whole team|Réunion demain à 14 h avec toute l’équipe|Treffen morgen um 14 Uhr mit dem ganzen Team|Reunión mañana a las 14 h con todo el equipo
+Search clipboard…|Chercher dans le presse-papier…|Zwischenablage durchsuchen…|Buscar en el portapapeles…
+Clear|Vider|Leeren|Vaciar
+Private mode|Mode privé|Privater Modus|Modo privado
+Pasted|Collé|Eingesetzt|Pegado
+Paste|Coller|Einsetzen|Pegar
+= · now</span>| · maintenant</span>| · jetzt</span>| · ahora</span>
+Your request|Ta demande|Deine Anfrage|Tu petición
+Request|Demande|Anfrage|Petición
+Change the title of the home page|Change le titre de la page d’accueil|Ändere den Titel der Startseite|Cambia el título de la página de inicio
+Read|Lecture|Lesen|Leer
+Edit|Modif|Ändern|Editar
+Finished|Terminé|Fertig|Terminado
+12 tests passed|12 tests réussis|12 Tests bestanden|12 pruebas superadas
+Search|Recherche|Suche|Buscar
+Build finished|Compilation terminée|Build fertig|Compilación terminada
+Reply|Réponse|Antwort|Respuesta
+Done|Fini|Fertig|Hecho
+The title now says “Welcome”, a little larger. The tests pass.|Le titre affiche maintenant « Welcome », un peu plus grand. Les tests passent.|Der Titel sagt jetzt „Welcome“, etwas größer. Die Tests laufen durch.|El título ahora dice «Welcome», un poco más grande. Las pruebas pasan.
+5h limit|Limite 5 h|5-Std.-Limit|Límite 5 h
+Resets in 2h13|Reset dans 2h13|Zurück in 2h13|Reinicio en 2h13
+Home|Accueil|Start|Inicio
+Audio mixer|Mixeur audio|Audio-Mixer|Mezclador de audio
+Passwords|Mots de passe|Passwörter|Contraseñas
+Clipboard|Presse-papier|Zwischenablage|Portapapeles
+Live code|Code en direct|Code live|Código en directo
+Open the notch|Ouvrir l’encoche|Notch öffnen|Abrir el notch
+Brightness|Luminosité|Helligkeit|Brillo
+Pause the timer|Mettre le minuteur en pause|Timer anhalten|Pausar el temporizador
+Start the timer|Démarrer le minuteur|Timer starten|Iniciar el temporizador
+Clipboard page|Page presse-papier|Seite Zwischenablage|Página del portapapeles
+A Shortcut|Un raccourci|Ein Kurzbefehl|Un atajo
+Start work|Au travail|Arbeit starten|A trabajar
+A website|Un site|Eine Website|Un sitio web
+Deny|Refuser|Ablehnen|Rechazar
+Allow|Accepter|Erlauben|Aceptar
+Low battery|Batterie faible|Batterie schwach|Batería baja
+Settings|Réglages|Einstellungen|Ajustes
+Keep open|Garder ouvert|Offen halten|Mantener abierto
+Close|Fermer|Schließen|Cerrar
+Click to open Nook|Clique pour ouvrir Nook|Klicke, um Nook zu öffnen|Haz clic para abrir Nook
+Unlock|Déverrouiller|Entsperren|Desbloquear
+Music|Musique|Musik|Música
+Calendar|Calendrier|Kalender|Calendario
+AI quotas|Quotas des IA|KI-Kontingente|Cuotas de las IA
+Any edge of the screen|Tous les bords de l’écran|Jeder Bildschirmrand|Cualquier borde de la pantalla
+An AI asks|Une IA demande|Eine KI fragt|Una IA pregunta
+Volume and brightness|Son et luminosité|Lautstärke und Helligkeit|Volumen y brillo
+Timer|Minuteur|Timer|Temporizador
+Open apps|Apps ouvertes|Offene Apps|Apps abiertas
+Your own buttons|Tes propres boutons|Deine eigenen Tasten|Tus propios botones
+="download", "downloads"|"téléchargement", "téléchargements"|"Download", "Downloads"|"descarga", "descargas"
+="star", "stars"|"étoile", "étoiles"|"Stern", "Sterne"|"estrella", "estrellas"
+Nook Support|Aide Nook|Nook Hilfe|Ayuda de Nook
+Support &amp; Troubleshooting|Aide et dépannage|Hilfe &amp; Fehlerbehebung|Ayuda y solución de problemas
+Permissions &amp; Setup|Autorisations et installation|Rechte &amp; Einrichtung|Permisos e instalación
+=Open <strong>Nook Hub → Permissions</strong> (or click <strong>Setup &amp; Permissions…</strong> in the menu bar icon) to review and toggle Accessibility, Screen Recording, Camera, Microphone, Calendar, Bluetooth and Music Automation.|Ouvre <strong>Nook Hub → Autorisations</strong> (ou clique sur <strong>Installation &amp; Autorisations…</strong> dans le menu de l’icône) pour voir et régler Accessibilité, Enregistrement de l’écran, Caméra, Micro, Calendrier, Bluetooth et Automatisation de la musique.|Öffne <strong>Nook Hub → Rechte</strong> (oder klicke im Menü des Symbols auf <strong>Einrichtung &amp; Rechte…</strong>), um Bedienungshilfen, Bildschirmaufnahme, Kamera, Mikrofon, Kalender, Bluetooth und Musik-Automation zu prüfen und einzustellen.|Abre <strong>Nook Hub → Permisos</strong> (o haz clic en <strong>Instalación y permisos…</strong> en el menú del icono) para ver y ajustar Accesibilidad, Grabación de pantalla, Cámara, Micrófono, Calendario, Bluetooth y Automatización de la música.
+Gatekeeper Warning|Message de sécurité de macOS|Sicherheitsmeldung von macOS|Aviso de seguridad de macOS
+=If macOS says the developer cannot be verified on an ad-hoc build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run|Si macOS dit que le développeur ne peut pas être vérifié, ouvre <strong>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</strong>, ou lance|Wenn macOS sagt, dass der Entwickler nicht überprüft werden kann, öffne <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit → Dennoch öffnen</strong> oder führe diesen Befehl aus:|Si macOS dice que no se puede verificar el desarrollador, abre <strong>Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</strong>, o ejecuta
+Report a Bug|Signaler un problème|Fehler melden|Informar de un error
+Found a quirk on your Mac model or macOS version? Open an issue directly on|Quelque chose ne va pas sur ton Mac ou ta version de macOS ? Dis-le ici :|Etwas stimmt nicht auf deinem Mac oder deiner macOS-Version? Melde es hier:|¿Algo falla en tu Mac o en tu versión de macOS? Cuéntalo aquí:
+Nook Privacy|Confidentialité de Nook|Nook Datenschutz|Privacidad de Nook
+Privacy Policy|Confidentialité|Datenschutz|Privacidad
+Local-first by design|Tout reste sur ton Mac|Alles bleibt auf deinem Mac|Todo se queda en tu Mac
+Nook collects zero analytics, crash telemetry, tracking identifiers or usage profiles. Everything happens locally on your Mac.|Nook ne récolte aucune statistique, aucun rapport de plantage, aucun identifiant de suivi et aucun profil d’usage. Tout se passe sur ton Mac.|Nook sammelt keine Statistiken, keine Absturzberichte, keine Tracking-Kennungen und keine Nutzungsprofile. Alles geschieht auf deinem Mac.|Nook no recoge estadísticas, informes de fallos, identificadores de seguimiento ni perfiles de uso. Todo ocurre en tu Mac.
+Credentials &amp; permissions|Mots de passe et autorisations|Passwörter &amp; Rechte|Contraseñas y permisos
+Optional API keys and vault secrets remain inside macOS Keychain or your local `.kdbx` database. System permissions (Accessibility, Screen Recording, Camera, Microphone, Calendar, Bluetooth, Automation) are strictly gated by Nook’s setup checklist and only used for the modules you activate.|Les clés API, facultatives, et les secrets du coffre restent dans le trousseau de macOS ou dans ton fichier `.kdbx`. Les autorisations (Accessibilité, Enregistrement de l’écran, Caméra, Micro, Calendrier, Bluetooth, Automatisation) passent par la liste d’installation de Nook et ne servent qu’aux modules que tu actives.|Optionale API-Schlüssel und die Geheimnisse des Tresors bleiben im macOS-Schlüsselbund oder in deiner lokalen `.kdbx`-Datei. Systemrechte (Bedienungshilfen, Bildschirmaufnahme, Kamera, Mikrofon, Kalender, Bluetooth, Automation) laufen über die Einrichtungsliste von Nook und werden nur für die Module benutzt, die du einschaltest.|Las claves API, opcionales, y los secretos del almacén se quedan en el llavero de macOS o en tu archivo `.kdbx`. Los permisos (Accesibilidad, Grabación de pantalla, Cámara, Micrófono, Calendario, Bluetooth, Automatización) pasan por la lista de instalación de Nook y solo se usan para los módulos que activas.
+Network access|Accès à internet|Internetzugriff|Acceso a internet
+Nook only connects externally when you explicitly check for GitHub updates (`api.github.com/repos/originels/nook/releases`) or configure an integration yourself.|Nook ne se connecte à internet que si tu cherches une mise à jour sur GitHub (`api.github.com/repos/originels/nook/releases`) ou si tu règles toi-même une intégration.|Nook verbindet sich nur dann mit dem Internet, wenn du auf GitHub nach Updates suchst (`api.github.com/repos/originels/nook/releases`) oder selbst eine Integration einrichtest.|Nook solo se conecta a internet si buscas actualizaciones en GitHub (`api.github.com/repos/originels/nook/releases`) o si configuras tú una integración.
+=The home page of this website asks GitHub (<code>api.github.com</code>) for the public download and star counts. It has no analytics and no tracking cookies. The language you pick stays in your browser.|La page d’accueil de ce site demande à GitHub (<code>api.github.com</code>) le nombre public de téléchargements et d’étoiles. Il n’y a ni statistiques de visite ni cookies de suivi. Ta langue choisie est gardée dans ton navigateur.|Die Startseite dieser Website fragt GitHub (<code>api.github.com</code>) nach der öffentlichen Zahl der Downloads und Sterne. Es gibt keine Besucherstatistik und keine Tracking-Cookies. Deine gewählte Sprache bleibt in deinem Browser gespeichert.|La página de inicio de este sitio pide a GitHub (<code>api.github.com</code>) el número público de descargas y estrellas. No hay estadísticas de visitas ni cookies de seguimiento. El idioma que eliges se guarda en tu navegador.
+Drawing of the MacBook notch: 179 points wide, 12% of the screen, and 32 points high, with the ambient light sensor, the camera and the indicator light|Dessin de l’encoche du MacBook : 179 points de large, 12 % de l’écran, et 32 points de haut, avec le capteur de lumière, la caméra et le voyant|Zeichnung der MacBook-Notch: 179 Punkte breit, 12 % des Bildschirms, und 32 Punkte hoch, mit Lichtsensor, Kamera und Kontrollleuchte|Dibujo del notch del MacBook: 179 puntos de ancho, 12 % de la pantalla, y 32 puntos de alto, con el sensor de luz, la cámara y la luz indicadora
+Not listed|Non indiqué|Nicht angegeben|No indicado
+Pause|Pause|Pause|Pausa
+Claude usage has reset|Usage de Claude réinitialisé|Nutzung von Claude zurückgesetzt|Uso de Claude reiniciado
+Usage reset|Usage réinitialisé|Nutzung zurückgesetzt|Uso restablecido
+Audio on|Audio actif|Audio aktiv|Audio activo
+Sleeping|En veille|Im Ruhezustand|En reposo
+This is the new MacBook Pro.|Voici le nouveau MacBook Pro.|Das ist das neue MacBook Pro.|Este es el nuevo MacBook Pro.
+This is its Dynamic Island.|Voici sa Dynamic Island.|Das ist seine Dynamic Island.|Esta es su Dynamic Island.
+Just one camera.|Une seule caméra.|Nur eine Kamera.|Una sola cámara.
+The island grows around it.|La Dynamic Island s’agrandit autour.|Die Dynamic Island wächst darum herum.|La Dynamic Island crece a su alrededor.
+Drawing of the MacBook Pro’s Dynamic Island: a small black pill just below the top of the screen, with the camera on its right, that grows on both sides|Dessin de la Dynamic Island du MacBook Pro : une petite pilule noire juste sous le haut de l’écran, avec la caméra à droite, qui s’agrandit des deux côtés|Zeichnung der Dynamic Island des MacBook Pro: eine kleine schwarze Pille knapp unter dem oberen Bildschirmrand, mit der Kamera rechts, die nach beiden Seiten wächst|Dibujo de la Dynamic Island del MacBook Pro: una pequeña píldora negra justo debajo del borde superior de la pantalla, con la cámara a la derecha, que crece por ambos lados
+Camera|Caméra|Kamera|Cámara
+12 MP with Center Stage. No Face ID here: the Mac unlocks with Touch ID.|12 Mpx avec Cadre centré. Pas de Face ID ici : le Mac se déverrouille avec Touch ID.|12 MP mit Folgemodus. Kein Face ID: Der Mac wird mit Touch ID entsperrt.|12 MP con Encuadre centrado. Sin Face ID: el Mac se desbloquea con Touch ID.
+Spotlight and Siri AI|Spotlight et Siri AI|Spotlight und Siri AI|Spotlight y Siri AI
+Search and questions now open from the island.|La recherche et les questions s’ouvrent maintenant ici.|Suche und Fragen öffnen sich jetzt hier.|La búsqueda y las preguntas se abren ahora aquí.
+Live Activities|Activités en direct|Live-Aktivitäten|Actividades en directo
+Music, calls, AirDrop: the island grows to show them.|Musique, appels, AirDrop : elle s’agrandit pour les montrer.|Musik, Anrufe, AirDrop: Sie wächst, um sie zu zeigen.|Música, llamadas, AirDrop: crece para mostrarlos.
+On a Mac without a notch, Nook draws its own island.|Sur un Mac sans encoche, Nook dessine la sienne.|Auf einem Mac ohne Notch zeichnet Nook seine eigene.|En un Mac sin notch, Nook dibuja la suya.

@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an improvement or new notch capability for Nook
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the feature and how it should behave in the notch or Nook Hub.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Why is this useful?
+      description: Explain your use case.

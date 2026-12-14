@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook</title>
+  <meta name="description" content="Native macOS Dynamic Notch workspace in pure OLED black: Multi-AI quota monitor, per-app audio mixer, KeePassXC Passkeys &amp; Touch ID, media controls, EventKit calendar &amp; camera mirror.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+  <!-- languages --><link rel="canonical" href="https://originels.github.io/nook/"><link rel="alternate" hreflang="en" href="https://originels.github.io/nook/"><link rel="alternate" hreflang="fr" href="https://originels.github.io/nook/fr/"><link rel="alternate" hreflang="de" href="https://originels.github.io/nook/de/"><link rel="alternate" hreflang="es" href="https://originels.github.io/nook/es/"><link rel="alternate" hreflang="x-default" href="https://originels.github.io/nook/"><script>try { const kept = localStorage.getItem("nook-lang"), asked = kept || navigator.language.slice(0, 2); if (["fr", "de", "es"].includes(asked)) location.replace(asked + "/" + location.hash); } catch {}</script><!-- /languages -->
+  <link rel="stylesheet" href="site.css?v=20261215-1">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#"><svg viewBox="4 2 32 30" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="currentColor"/><rect x="12.6" y="16.2" width="4.6" height="6.2" rx="2.3"/><rect x="22.8" y="16.2" width="4.6" height="6.2" rx="2.3"/></svg><span>Nook</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#touch-bar">Touch Bar</a>
+        <a href="#compare">Compare</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="nav-end">
+        <!-- language menu --><details class="lang"><summary class="nav-icon" aria-label="Language" title="Language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></summary><div><a href="./" lang="en" hreflang="en" aria-current="true" onclick="try { localStorage.setItem('nook-lang', 'en') } catch {}">English</a><a href="fr/" lang="fr" hreflang="fr" onclick="try { localStorage.setItem('nook-lang', 'fr') } catch {}">Français</a><a href="de/" lang="de" hreflang="de" onclick="try { localStorage.setItem('nook-lang', 'de') } catch {}">Deutsch</a><a href="es/" lang="es" hreflang="es" onclick="try { localStorage.setItem('nook-lang', 'es') } catch {}">Español</a></div></details><script>document.addEventListener("pointerdown", e => { const menu = document.querySelector(".lang"); if (!menu.contains(e.target)) menu.open = false; });</script><!-- /language menu -->
+        <a class="nav-icon" href="https://github.com/originels/nook" aria-label="GitHub" title="GitHub"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12,2A10,10,0,0,0,8.84,21.5c.5.08.66-.23.66-.5V19.31C6.73,19.91,6.14,18,6.14,18A2.69,2.69,0,0,0,5,16.5c-.91-.62.07-.6.07-.6a2.1,2.1,0,0,1,1.53,1,2.15,2.15,0,0,0,2.91.83,2.16,2.16,0,0,1,.63-1.34C8,16.17,5.62,15.31,5.62,11.5a3.87,3.87,0,0,1,1-2.71,3.58,3.58,0,0,1,.1-2.64s.84-.27,2.75,1a9.63,9.63,0,0,1,5,0c1.91-1.29,2.75-1,2.75-1a3.58,3.58,0,0,1,.1,2.64,3.87,3.87,0,0,1,1,2.71c0,3.82-2.34,4.66-4.57,4.91a2.39,2.39,0,0,1,.69,1.85V21c0,.27.16.59.67.5A10,10,0,0,0,12,2Z"/>
+          </svg></a>
+        <a class="nav-get" href="https://github.com/originels/nook/releases/latest/download/Nook.dmg">Download</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Your MacBook’s notch, turned into a pure OLED workspace.</h1>
+      <p class="lead">
+        Monitor AI coding quotas live, control per-app audio volume and EQ, unlock KeePassXC passwords &amp; passkeys with Touch ID, swipe across clipboard, music and camera mirror, all inside a true black notch.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/originels/nook/releases/latest/download/Nook.dmg">
+          <svg width="27" height="27" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M23.023 17.093c-0.033-3.259 2.657-4.822 2.777-4.901-1.512-2.211-3.867-2.514-4.705-2.548-2.002-0.204-3.91 1.18-4.926 1.18-1.014 0-2.583-1.15-4.244-1.121-2.185 0.033-4.199 1.271-5.323 3.227-2.269 3.936-0.58 9.769 1.631 12.963 1.081 1.561 2.37 3.318 4.061 3.254 1.63-0.064 2.245-1.055 4.215-1.055s2.524 1.055 4.248 1.021c1.753-0.032 2.864-1.591 3.936-3.159 1.24-1.814 1.751-3.57 1.782-3.659-0.038-0.017-3.416-1.312-3.451-5.202zM19.783 7.53c0.897-1.089 1.504-2.602 1.34-4.108-1.294 0.053-2.861 0.86-3.79 1.948-0.832 0.965-1.561 2.502-1.365 3.981 1.444 0.112 2.916-0.734 3.816-1.821z"/>
+          </svg>
+          <span>Download</span>
+        </a>
+        <a class="btn" href="https://github.com/originels/nook">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12,2A10,10,0,0,0,8.84,21.5c.5.08.66-.23.66-.5V19.31C6.73,19.91,6.14,18,6.14,18A2.69,2.69,0,0,0,5,16.5c-.91-.62.07-.6.07-.6a2.1,2.1,0,0,1,1.53,1,2.15,2.15,0,0,0,2.91.83,2.16,2.16,0,0,1,.63-1.34C8,16.17,5.62,15.31,5.62,11.5a3.87,3.87,0,0,1,1-2.71,3.58,3.58,0,0,1,.1-2.64s.84-.27,2.75,1a9.63,9.63,0,0,1,5,0c1.91-1.29,2.75-1,2.75-1a3.58,3.58,0,0,1,.1,2.64,3.87,3.87,0,0,1,1,2.71c0,3.82-2.34,4.66-4.57,4.91a2.39,2.39,0,0,1,.69,1.85V21c0,.27.16.59.67.5A10,10,0,0,0,12,2Z"/>
+          </svg>
+          <span>View Source</span>
+        </a>
+      </div>
+
+      <p class="facts">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 75.97649 75.92767" fill="currentColor" aria-hidden="true"><path d="M40.198 61.133C39.45 61.204 38.714 61.23 37.988 61.23C30.811 61.23 22.656 58.643 17.09 53.711C15.967 52.685 16.113 51.172 16.797 50.293C17.725 49.219 19.189 49.268 20.215 50.098C24.853 54.004 31.299 56.543 37.988 56.543C38.54 56.543 39.089 56.526 39.631 56.466C39.337 53.726 39.091 50.741 38.916 47.559H38.281C32.52 47.559 29.004 43.457 29.736 37.842C33.105 13.623 38.1 1.855 41.176 0H22.266C15.137 0 9.521 2.148 5.811 5.811C2.002 9.57 0 15.137 0 22.266V53.662C0 60.791 2.002 66.357 5.811 70.117C9.521 73.779 15.137 75.92767 22.266 75.92767H43.866C42.901 74.962 41.359 69.548 40.198 61.133ZM70.117 70.117C73.975 66.357 75.97649 60.791 75.97649 53.662V22.266C75.97649 15.137 73.975 9.57 70.117 5.811C66.357 2.1 60.84 0 53.662 0H52.114C43.325 0 38.135 16.504 35.693 37.256C35.303 40.478 36.865 41.894 39.404 41.894H44.238C44.496 46.833 44.791 51.437 45.197 55.561C49.163 54.484 52.803 52.563 55.762 50.098C56.787 49.268 58.252 49.219 59.18 50.293C59.863 51.172 60.01 52.685 58.887 53.711C55.273 56.912 50.57 59.126 45.749 60.267C47.047 69.895 49.274 75.92767 53.662 75.92767C60.84 75.92767 66.406 73.779 70.117 70.117ZM19.287 30.371V24.561C19.287 23.242 20.312 22.168 21.68 22.168C22.998 22.168 24.023 23.242 24.023 24.561V30.371C24.023 31.689 22.998 32.764 21.68 32.764C20.312 32.764 19.287 31.689 19.287 30.371ZM51.709 30.371V24.561C51.709 23.242 52.734 22.168 54.053 22.168C55.371 22.168 56.445 23.242 56.445 24.561V30.371C56.445 31.689 55.371 32.764 54.053 32.764C52.734 32.764 51.709 31.689 51.709 30.371Z"/></svg>
+          macOS 15 or later
+        </span>
+        <span class="stat" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg><b id="stat-downloads"></b></span>
+        <span class="stat" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.800l2.850 5.900 6.450.9-4.700 4.500 1.150 6.400L12 17.400l-5.750 3.100 1.150-6.400-4.700-4.500 6.450-.9z" fill="currentColor"/></svg><b id="stat-stars"></b></span>
+      </p>
+
+      <div class="install-box">
+        <code id="install-cmd">curl -fsSL https://originels.github.io/nook/install.sh | bash</code>
+        <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+      </div>
+    </section>
+
+    <section class="demo-stage" aria-label="Interactive Nook preview">
+      <div class="screen-kind" role="group" aria-label="Kind of screen">
+        <button type="button" data-kind="notch" aria-pressed="true">Notch</button>
+        <button type="button" data-kind="island" aria-pressed="false">Dynamic Island</button>
+      </div>
+      <div class="mac-bezel">
+        <div class="mac-notch"></div>
+        <div class="lock-screen" aria-hidden="true"><span id="lock-date"></span><b id="lock-time"></b></div>
+        <div class="notch-anchor">
+          <div id="notch-shell" class="notch-shell closed"></div>
+          <div class="notch-alert" id="notch-alert" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.200M7 2v4h4"/></svg><b>Claude usage has reset</b><span>5h</span></div>
+        </div>
+        <svg class="demo-cursor" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5.300-4.800 3.500 8.300 4.200-1.800-3.500-8.100H20z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div class="dock">
+          <button type="button" class="dock-app finder" onclick="play('clip')" title="Finder" aria-label="Finder"><svg viewBox="-14 -14 104 104" fill="currentColor" aria-hidden="true"><path d="M40.198 61.133C39.45 61.204 38.714 61.23 37.988 61.23C30.811 61.23 22.656 58.643 17.09 53.711C15.967 52.685 16.113 51.172 16.797 50.293C17.725 49.219 19.189 49.268 20.215 50.098C24.853 54.004 31.299 56.543 37.988 56.543C38.54 56.543 39.089 56.526 39.631 56.466C39.337 53.726 39.091 50.741 38.916 47.559H38.281C32.52 47.559 29.004 43.457 29.736 37.842C33.105 13.623 38.1 1.855 41.176 0H22.266C15.137 0 9.521 2.148 5.811 5.811C2.002 9.57 0 15.137 0 22.266V53.662C0 60.791 2.002 66.357 5.811 70.117C9.521 73.779 15.137 75.92767 22.266 75.92767H43.866C42.901 74.962 41.359 69.548 40.198 61.133ZM70.117 70.117C73.975 66.357 75.97649 60.791 75.97649 53.662V22.266C75.97649 15.137 73.975 9.57 70.117 5.811C66.357 2.1 60.84 0 53.662 0H52.114C43.325 0 38.135 16.504 35.693 37.256C35.303 40.478 36.865 41.894 39.404 41.894H44.238C44.496 46.833 44.791 51.437 45.197 55.561C49.163 54.484 52.803 52.563 55.762 50.098C56.787 49.268 58.252 49.219 59.18 50.293C59.863 51.172 60.01 52.685 58.887 53.711C55.273 56.912 50.57 59.126 45.749 60.267C47.047 69.895 49.274 75.92767 53.662 75.92767C60.84 75.92767 66.406 73.779 70.117 70.117ZM19.287 30.371V24.561C19.287 23.242 20.312 22.168 21.68 22.168C22.998 22.168 24.023 23.242 24.023 24.561V30.371C24.023 31.689 22.998 32.764 21.68 32.764C20.312 32.764 19.287 31.689 19.287 30.371ZM51.709 30.371V24.561C51.709 23.242 52.734 22.168 54.053 22.168C55.371 22.168 56.445 23.242 56.445 24.561V30.371C56.445 31.689 55.371 32.764 54.053 32.764C52.734 32.764 51.709 31.689 51.709 30.371Z"/></svg></button>
+          <button type="button" class="dock-app safari" onclick="play('vault')" title="Safari" aria-label="Safari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#1f8fff" stroke="#fff" stroke-width="1.2"/><path d="M17.2 6.800l-3.800 6.600-2.800-2.800z" fill="#ff5147"/><path d="M6.800 17.200l6.600-3.800-2.800-2.800z" fill="#fff"/></svg></button>
+          <button type="button" class="dock-app nook" onclick="play('calendar')" title="Nook" aria-label="Nook"><svg viewBox="-4 -5 48 44" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.6" y="16.2" width="4.6" height="6.2" rx="2.3"/><rect x="22.8" y="16.2" width="4.6" height="6.2" rx="2.3"/></svg></button>
+          <button type="button" class="dock-app spotify" onclick="play('music')" title="Spotify" aria-label="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.800" fill="#1ed760"/><path d="M7 9.800c3.600-1 7.200-.7 10.200.9M7.600 12.700c3-.8 5.900-.5 8.500.8M8.100 15.400c2.400-.6 4.700-.4 6.800.7" fill="none" stroke="#000" stroke-width="1.500" stroke-linecap="round"/></svg></button>
+          <button type="button" class="dock-app terminal" onclick="play('code')" title="Terminal" aria-label="Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 8l3.500 3.200-3.500 3.200M12 15.500h5"/></svg></button>
+        </div>
+      </div>
+      <p class="demo-label" id="demo-label" aria-live="polite">Select a feature</p>
+      <div class="demo-tiles" id="demo-tiles"></div>
+      <p class="demo-hint">Drag the closed notch along any edge of the screen. In the app, right-click it first to unlock it.</p>
+    </section>
+
+    <section class="tour" id="notch-tour" data-step="6" data-screen="notch">
+      <div class="tour-stage">
+        <div class="tour-titles">
+          <h2 class="for-notch" data-at="0">This is your MacBook.</h2>
+          <h2 class="for-island" data-at="0">This is the new MacBook Pro.</h2>
+          <h2 class="for-notch" data-at="1">This is the notch.</h2>
+          <h2 class="for-island" data-at="1">This is its Dynamic Island.</h2>
+          <h2 data-at="2">Up close, here is what’s inside.</h2>
+          <h2 class="for-notch" data-at="3">A camera and its sensors. <span>Nothing else lives in the notch.</span></h2>
+          <h2 class="for-island" data-at="3">Just one camera. <span>The island grows around it.</span></h2>
+        </div>
+        <svg class="tour-draw for-notch" viewBox="0 0 800 430" fill="none" stroke="currentColor" role="img" aria-label="Drawing of the MacBook notch: 179 points wide, 12% of the screen, and 32 points high, with the ambient light sensor, the camera and the indicator light">
+          <defs>
+            <pattern id="tour-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#fff" stroke-opacity="0.06"/></pattern>
+            <pattern id="tour-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#fff" stroke-opacity="0.16"/></pattern>
+          </defs>
+          <rect x="90" width="620" height="430" fill="url(#tour-grid)" stroke="none"/>
+          <g class="tour-guides" stroke-dasharray="3 4" stroke-opacity="0.4"><path d="M211 146L383 290M589 146L417 290"/></g>
+          <g class="tour-mac">
+            <path d="M262 440V302a14 14 0 0 1 14-14H524a14 14 0 0 1 14 14V440"/>
+            <path d="M267 440V303a10 10 0 0 1 10-10H383v4a2 2 0 0 0 2 2H415a2 2 0 0 0 2-2v-4H523a10 10 0 0 1 10 10V440" stroke-opacity="0.6"/>
+            <path class="tour-spot" d="M383 293v4a2 2 0 0 0 2 2H415a2 2 0 0 0 2-2v-4z" fill="#fff" stroke="none"/>
+          </g>
+          <g class="tour-notch">
+            <path d="M130 62H670V80H589V131a14 14 0 0 1-14 14H225a14 14 0 0 1-14-14V80H130z" fill="url(#tour-hatch)" stroke="none"/>
+            <path d="M130 62H670M130 80H211V131a14 14 0 0 0 14 14H575a14 14 0 0 0 14-14V80H670"/>
+            <path d="M130 54v10l-4 3 8 5-4 3v13M670 54v10l-4 3 8 5-4 3v13"/>
+            <rect x="322" y="94" width="156" height="31" rx="7" fill="#000" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+          </g>
+          <g class="tour-size" stroke-opacity="0.75">
+            <path d="M211 32V56M589 32V56M211 40H589M211 40l7-3v6zM589 40l-7-3v6z"/>
+            <path d="M598 80H630M598 145H630M622 80V145M622 80l-3 7h6zM622 145l-3-7h6z"/>
+            <text x="400" y="30" text-anchor="middle">179 pt · 12%</text>
+            <text x="634" y="117">32 pt</text>
+          </g>
+          <g class="tour-part" data-part="3">
+            <circle cx="400" cy="109.500" r="12" fill="#000"/><circle cx="400" cy="109.500" r="7"/><circle cx="400" cy="109.500" r="2.500" fill="#fff"/>
+            <path d="M400 123V167"/><circle cx="400" cy="176" r="9" fill="#000"/><text x="400" y="180" text-anchor="middle">1</text>
+          </g>
+          <g class="tour-part" data-part="4">
+            <circle cx="446" cy="109.500" r="4" fill="#4ade80" stroke="none"/><circle class="tour-glow" cx="446" cy="109.500" r="8" stroke="#4ade80" stroke-opacity="0.5"/>
+            <path d="M446 119V167"/><circle cx="446" cy="176" r="9" fill="#000"/><text x="446" y="180" text-anchor="middle">2</text>
+          </g>
+          <g class="tour-part" data-part="5">
+            <rect x="346" y="105" width="16" height="9" rx="2.500" fill="#000"/><path d="M351 109.500H357"/>
+            <path d="M354 114V167"/><circle cx="354" cy="176" r="9" fill="#000"/><text x="354" y="180" text-anchor="middle">3</text>
+          </g>
+          <g class="tour-nook">
+            <path d="M356 293v9a7 7 0 0 0 7 7H437a7 7 0 0 0 7-7v-9z" fill="#000" stroke-opacity="0.6"/>
+            <g transform="translate(360.500 294.500) scale(.32)" stroke="none"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300" fill="#000"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300" fill="#000"/></g>
+            <text x="428" y="303.500" text-anchor="middle" class="tour-word">Nook</text>
+          </g>
+        </svg>
+        <ol class="tour-list for-notch">
+          <li data-part="3"><b>FaceTime camera</b>1080p, or 12 MP with Center Stage on recent models. The reason the notch exists.</li>
+          <li data-part="4"><b>Indicator light</b>The green dot. The camera can’t turn on without it.</li>
+          <li data-part="5"><b>Ambient light sensor</b>Reads the light in the room for auto-brightness and True Tone.</li>
+        </ol>
+        <p class="tour-end for-notch">All that space around it was doing nothing. Nook puts it to work.</p>
+        <svg class="tour-draw for-island" viewBox="0 0 800 430" fill="none" stroke="currentColor" role="img" aria-label="Drawing of the MacBook Pro’s Dynamic Island: a small black pill just below the top of the screen, with the camera on its right, that grows on both sides">
+          <defs>
+            <pattern id="island-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#fff" stroke-opacity="0.06"/></pattern>
+            <pattern id="island-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#fff" stroke-opacity="0.16"/></pattern>
+          </defs>
+          <rect x="90" width="620" height="430" fill="url(#island-grid)" stroke="none"/>
+          <g class="tour-guides" stroke-dasharray="3 4" stroke-opacity="0.4"><path d="M334 134L391 304M466 134L409 304"/></g>
+          <g class="tour-mac">
+            <path d="M262 440V302a14 14 0 0 1 14-14H524a14 14 0 0 1 14 14V440"/>
+            <path d="M267 440V303a10 10 0 0 1 10-10H523a10 10 0 0 1 10 10V440" stroke-opacity="0.6"/>
+            <rect class="tour-spot" x="389.500" y="296" width="21" height="11.300" rx="5.650" fill="#fff" stroke="none"/>
+          </g>
+          <g class="tour-notch">
+            <path d="M130 42H670"/>
+            <path d="M130 162H670" stroke-opacity="0.25"/>
+            <path d="M130 34v10l-4 3 8 5-4 3v115M670 34v10l-4 3 8 5-4 3v115" stroke-opacity="0.6"/>
+            <rect x="322" y="62" width="156" height="84" rx="42" fill="#000" stroke="none"/>
+            <rect x="322" y="62" width="156" height="84" rx="42" fill="url(#island-hatch)"/>
+          </g>
+          <g class="tour-part" data-part="3">
+            <circle cx="434" cy="104" r="18" fill="#000"/><circle cx="434" cy="104" r="11"/><circle cx="434" cy="104" r="4" fill="#fff"/>
+            <path d="M434 122V187"/><circle cx="434" cy="196" r="9" fill="#000"/><text x="434" y="200" text-anchor="middle">1</text>
+          </g>
+          <g class="tour-part" data-part="4">
+            <circle cx="366" cy="104" r="14" fill="#000"/><circle cx="364.500" cy="102.500" r="5.500"/><path d="M368.500 106.500L373 111"/>
+            <path d="M366 118V187"/><circle cx="366" cy="196" r="9" fill="#000"/><text x="366" y="200" text-anchor="middle">2</text>
+          </g>
+          <g class="tour-part" data-part="5">
+            <path d="M322 62H262a42 42 0 0 0 0 84H322M478 62H538a42 42 0 0 1 0 84H478" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+            <path d="M306 104H244M244 104l7-3v6zM494 104H556M556 104l-7-3v6z"/>
+            <path d="M538 146V187"/><circle cx="538" cy="196" r="9" fill="#000"/><text x="538" y="200" text-anchor="middle">3</text>
+          </g>
+          <g class="tour-nook">
+            <rect x="356" y="296" width="88" height="13" rx="6.500" fill="#000" stroke-opacity="0.6"/>
+            <g transform="translate(362 297) scale(.32)" stroke="none"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300" fill="#000"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300" fill="#000"/></g>
+            <text x="427" y="305" text-anchor="middle" class="tour-word">Nook</text>
+          </g>
+        </svg>
+        <ol class="tour-list for-island">
+          <li data-part="3"><b>Camera</b>12 MP with Center Stage. No Face ID here: the Mac unlocks with Touch ID.</li>
+          <li data-part="4"><b>Spotlight and Siri AI</b>Search and questions now open from the island.</li>
+          <li data-part="5"><b>Live Activities</b>Music, calls, AirDrop: the island grows to show them.</li>
+        </ol>
+        <p class="tour-end for-island">On a Mac without a notch, Nook draws its own island.</p>
+      </div>
+    </section>
+
+    <section class="touchbar-part" id="touch-bar">
+      <h2 class="big-title">On the Touch Bar too. <span>Same cat, same look.</span></h2>
+      <div class="deck" id="deck">
+        <div class="deck-keys">
+          <div class="key-row top"><i class="word" aria-hidden="true">esc</i><div class="touchbar" id="touchbar" role="group" aria-label="Interactive Touch Bar preview"></div><i class="touch-id" aria-hidden="true"></i></div>
+          <div class="key-row" aria-hidden="true"><i class="two"><span>~</span><span>`</span></i><i class="two"><span>!</span><span>1</span></i><i class="two"><span>@</span><span>2</span></i><i class="two"><span>#</span><span>3</span></i><i class="two"><span>$</span><span>4</span></i><i class="two"><span>%</span><span>5</span></i><i class="two"><span>^</span><span>6</span></i><i class="two"><span>&amp;</span><span>7</span></i><i class="two"><span>*</span><span>8</span></i><i class="two"><span>(</span><span>9</span></i><i class="two"><span>)</span><span>0</span></i><i class="two"><span>_</span><span>-</span></i><i class="two"><span>+</span><span>=</span></i><i class="word end" style="flex-grow:1.55">delete</i></div>
+          <div class="key-row" aria-hidden="true"><i class="word" style="flex-grow:1.55">tab</i><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i><i class="two"><span>{</span><span>[</span></i><i class="two"><span>}</span><span>]</span></i><i class="two"><span>|</span><span>\</span></i></div>
+          <div class="key-row" aria-hidden="true"><i class="word" style="flex-grow:1.85">caps lock</i><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i><i class="two"><span>:</span><span>;</span></i><i class="two"><span>&quot;</span><span>'</span></i><i class="word end" style="flex-grow:1.85">return</i></div>
+        </div>
+        <div class="finger" aria-hidden="true"></div>
+      </div>
+      <p class="demo-label" id="bar-label" aria-live="polite">Select a feature</p>
+      <div class="demo-tiles" id="bar-tiles"></div>
+      <p class="demo-hint">For the 13-inch MacBook Pro with M1 or M2. Pick the pieces and their order in Nook Hub.</p>
+    </section>
+
+    <h2 id="features" class="big-title">Built for daily focus. <span>Everything is one swipe away.</span></h2>
+    <div class="features">
+      <div><span class="feature-icon" data-icon="quota"></span><h3>AI quotas, live</h3><p>Claude Code, Codex, Gemini, Antigravity and Copilot. See what’s left, right beside the camera.</p></div>
+      <div><span class="feature-icon" data-icon="mixer"></span><h3>A volume for each app</h3><p>Turn one app down without touching the others, with a 10-band EQ when you want it.</p></div>
+      <div><span class="feature-icon" data-icon="vault"></span><h3>Your passwords, one touch away</h3><p>Open your KeePassXC vault and use your passkeys with Touch ID.</p></div>
+      <div><span class="feature-icon" data-icon="mirror"></span><h3>Music, calendar, mirror</h3><p>What’s playing, what’s next today, and a quick look at yourself before the call.</p></div>
+      <div><span class="feature-icon" data-icon="clip"></span><h3>Copy, capture, swipe</h3><p>Clipboard history, screenshots, color picker and clips. Three fingers to change page.</p></div>
+      <div><span class="feature-icon" data-icon="hub"></span><h3>One place to set it all</h3><p>Nook Hub has every setting, and shows which permissions are on.</p></div>
+    </div>
+
+    <h2 id="compare" class="big-title">How Nook compares. <span>Including what it doesn’t do yet.</span></h2>
+    <div class="versus-wrap">
+      <table class="versus">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us"><svg viewBox="3 1 34 32" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300"/></svg>Nook</th><th scope="col"><a href="https://macnotch.io/">MacNotch</a></th><th scope="col"><a href="https://getnotchnook.com/">NotchNook Pro</a></th><th scope="col"><a href="https://tryalcove.com/">Alcove</a></th><th scope="col"><a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a></th><th scope="col"><a href="https://getatoll.app/">Atoll</a></th><th scope="col"><a href="https://www.dynamiclake.com/">DynamicLake Pro</a></th></tr></thead>
+        <tbody>
+          <tr class="group"><th scope="rowgroup">The basics</th><td class="us"></td><td colspan="6"></td></tr>
+          <tr><th scope="row">Price</th><td class=us>Free</td><td>$22.99 once<small>$3.99 mo</small></td><td>18 CHF once</td><td>$14.99 once</td><td>Free</td><td>Free</td><td>$13.99 once</td></tr>
+          <tr><th scope="row">Minimum macOS</th><td class=us>15</td><td>14</td><td>14.6</td><td>15</td><td>14</td><td>14</td><td>14</td></tr>
+          <tr><th scope="row">License or trial</th><td class=us>MIT</td><td>14-day trial</td><td>48-hour trial</td><td>Free download</td><td>GPL-3.0</td><td>GPL-3.0</td><td>30-day refund</td></tr>
+          <tr><th scope="row">Open source</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td></tr>
+          <tr><th scope="row">Languages</th><td class=us>4</td><td>11</td><td>32</td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td>Multiple</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup">The notch</th><td class="us"></td><td colspan="6"></td></tr>
+          <tr><th scope="row">Pure black, with a pill on other screens</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Liquid Glass look</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg><small>macOS 26</small></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg><small>Beta</small></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Modules you can turn off</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td>19, optional</td><td>Widgets</td><td>Limited</td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Works without a notch</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Several displays</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td>Per display</td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Lock Screen widgets</th><td class=us><span class="soon">Soon</span></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup">Coding</th><td class="us"></td><td colspan="6"></td></tr>
+          <tr><th scope="row">AI agents and quotas</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg><small>Beta</small></td><td>Approvals</td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Pull request review</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup">Sound and camera</th><td class="us"></td><td colspan="6"></td></tr>
+          <tr><th scope="row">Now Playing controls</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Per-app mixer and 10-band EQ</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td>App volume</td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Volume and brightness HUD</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Camera mirror</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Speech to text on your Mac</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Teleprompter</th><td class=us><span class="soon">Soon</span></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group"><th scope="rowgroup">Every day</th><td class="us"></td><td colspan="6"></td></tr>
+          <tr><th scope="row">KeePassXC, passkeys and Touch ID</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Calendar and reminders</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Clipboard history</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Screenshot, color picker, recording</th><td class=us><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">File shelf</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Notifications</th><td class=us><span class="soon">Soon</span></td><td>Inline &amp; voice</td><td>iMessage</td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td></tr>
+          <tr><th scope="row">Bluetooth battery</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td>Alerts</td></tr>
+          <tr><th scope="row">System stats</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Window snapping</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Screen Time</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Health and breaks</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+          <tr><th scope="row">Shortcuts</th><td class=us><span class="soon">Soon</span></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td><td><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="versus-key"><span><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg> Yes</span><span><svg class="nope" viewBox="0 0 20 20" role="img" aria-label="No"><path d="M6 6l8 8M14 6l-8 8"/></svg> No</span><span><svg class="unlisted" viewBox="0 0 20 20" role="img" aria-label="Not listed"><path d="M7 10h6"/></svg> Not listed by its maker</span><span><i class="soon">Soon</i> Planned for Nook</span></p>
+
+    <h2 class="big-title">Opening Nook the first time. <span>Three steps, once.</span></h2>
+    <ol class="steps">
+      <li><b>Open Nook</b>macOS says it can’t check the developer. That’s expected: Nook doesn’t have Apple’s paid certificate.</li>
+      <li><b>Go to Privacy &amp; Security</b>It’s in System Settings. Scroll down to the message about Nook.</li>
+      <li><b>Click Open Anyway</b>Confirm, and Nook starts. The install command at the top of this page works too.</li>
+    </ol>
+
+    <section class="license" id="license">
+      <div>
+        <h2>Free, and yours to change. <span>MIT License.</span></h2>
+        <ul>
+          <li><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg> Use it anywhere, even at work</li>
+          <li><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg> Change the code and make it yours</li>
+          <li><svg class="yes" viewBox="0 0 20 20" role="img" aria-label="Yes"><path d="M4.500 10.500l3.800 3.800L15.500 6"/></svg> Share it, or even sell it</li>
+          <li class="only"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v4.500M10 6.300v.2"/></svg> Just keep the license text with it. It comes without warranty.</li>
+        </ul>
+        <a class="btn" href="https://github.com/originels/nook/blob/main/LICENSE">Read the license</a>
+        <p>© 2026 originels</p>
+      </div>
+      <svg class="license-draw" viewBox="0 0 320 300" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs><pattern id="license-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="scale(.156) rotate(45)"><path d="M0 0V7" stroke="#fff" stroke-opacity="0.13"/></pattern></defs>
+        <g transform="translate(24 46) scale(6.400)"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="url(#license-hatch)" vector-effect="non-scaling-stroke"/><g fill="#fff" stroke="none"><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300"/></g></g>
+        <g stroke-opacity="0.45"><path d="M57 26v18M247 26v18M57 34H247M57 34l8-3v6zM247 34l-8-3v6z" /><path d="M268 60h24M268 245h24M280 60V245M280 60l-3 8h6zM280 245l-3-8h6z"/><path d="M152 46V262M40 162H262" stroke-dasharray="3 5"/></g>
+        <text x="152" y="22" text-anchor="middle">MIT</text><text x="152" y="284" text-anchor="middle">Mark, 2026</text>
+      </svg>
+    </section>
+
+    <h2 class="big-title">Thank you. <span>Nook stands on these projects.</span></h2>
+    <div class="thanks">
+      <a href="https://github.com/Louis-CFM/coucou"><b>Coucou</b><span>Where Nook comes from: the notch, the companion and the hooks.</span><small>MIT</small></a>
+      <a href="https://github.com/TheBoredTeam/boring.notch"><b>boring.notch</b><span>Inspiration for the notch shape, the tabs and the music card.</span><small>GPL-3.0</small></a>
+      <a href="https://github.com/vinzdg/codenotch"><b>CodeNotch</b><span>The way the real AI quotas are read.</span><small>MIT</small></a>
+      <a href="https://github.com/frostbar/frost"><b>Frost</b><span>The menu bar icon manager.</span><small>MIT</small></a>
+      <a href="https://github.com/Toxblh/MTMR"><b>MTMR</b><span>Ideas for the Touch Bar.</span><small>MIT</small></a>
+      <a href="https://keepassxc.org"><b>KeePassXC</b><span>The vault format and its browser protocol.</span></a>
+      <a href="https://github.com/facebook/zstd"><b>Zstandard</b><span>Reads compressed files.</span><small>BSD-3-Clause</small></a>
+      <div><b>Parakeet</b><span>Speech to text, on your Mac.</span></div>
+    </div>
+
+    <footer>
+      <a class="foot-brand" href="#"><svg viewBox="3 1 34 32" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300"/></svg>Nook</a>
+      <nav><a href="https://github.com/originels/nook">GitHub</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="#license">License</a></nav>
+      <p class="facts">
+        <span hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8.500l9.500 9.500-8.500 8.500L3 11.500z"/><circle cx="7.500" cy="7.500" r="1" fill="currentColor"/></svg><b id="stat-version"></b></span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM8.7 6.7h4.6a3.6 3.6 0 0 1 0 7.3h-2.4v3.3H8.7zM10.9 8.9v2.9h2.4a1.45 1.45 0 0 0 0-2.9z"/></svg>
+          On Product Hunt
+        </span>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const LANG = document.documentElement.lang;
+    const shell = document.getElementById("notch-shell");
+    // The page opens on a locked Mac, unless the visitor asked for less motion.
+    let mode = matchMedia("(prefers-reduced-motion: reduce)").matches ? "idle" : "locked";
+    let openTab = "home";
+    let isPlaying = true;
+    let mirrorOpen = false;
+    const today = new Date();
+    let selectedDay = 0;
+    let vaultLocked = false;
+    const vol = { master: 72, mic: 53, spotify: 100, browser: 68 };
+    let allApps = false;
+    let selectedPassIdx = 0;
+    let selectedClipIdx = 0;
+    let copiedFeedback = "";
+    let micMuted = false;
+    let pinned = false;
+    let shuffleOn = false;
+    let repeatOn = false;
+    let toolActive = "";
+    let pickedAction = null;
+    let devScroll = null;
+
+    const EARS_HTML = `
+      <svg class="notch-ear left" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0 L20 0 L20 20 Q20 0 0 0 Z" fill="currentColor"/></svg>
+      <svg class="notch-ear right" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0 L20 0 L20 20 Q20 0 0 0 Z" fill="currentColor"/></svg>
+    `;
+
+    const MARK_SVG = `
+      <svg class="mark-mochi" viewBox="0 0 40 34" aria-hidden="true">
+        <path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#FFFFFF"/>
+        <rect class="mark-eye" x="12.6" y="16.2" width="4.6" height="6.2" rx="2.3" fill="#0A0B0E"/>
+        <rect class="mark-eye" x="22.8" y="16.2" width="4.6" height="6.2" rx="2.3" fill="#0A0B0E"/>
+      </svg>
+    `;
+
+    const ARTWORK_SVG = `
+      <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <linearGradient id="artBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#090d1a"/>
+            <stop offset="55%" stop-color="#1a1033"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <radialGradient id="artGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#ec4899" stop-opacity="0.55"/>
+            <stop offset="50%" stop-color="#6366f1" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="64" height="64" fill="url(#artBg)"/>
+        <rect width="64" height="64" fill="url(#artGlow)"/>
+        <g fill="#f43f5e" opacity="0.72">
+          <rect x="8" y="10" width="4" height="2" rx="1"/>
+          <rect x="16" y="14" width="4" height="2" rx="1" fill="#38bdf8"/>
+          <rect x="26" y="9" width="4" height="2" rx="1" fill="#f59e0b"/>
+          <rect x="38" y="13" width="4" height="2" rx="1" fill="#a855f7"/>
+          <rect x="49" y="10" width="4" height="2" rx="1"/>
+          <rect x="12" y="20" width="4" height="2" rx="1" fill="#a855f7"/>
+          <rect x="23" y="19" width="4" height="2" rx="1"/>
+          <rect x="34" y="22" width="4" height="2" rx="1" fill="#38bdf8"/>
+          <rect x="46" y="18" width="4" height="2" rx="1" fill="#f59e0b"/>
+        </g>
+        <rect x="4" y="34" width="56" height="20" rx="2" fill="#e5e7eb"/>
+        <g fill="#111827">
+          <rect x="9" y="34" width="3.5" height="12" rx="0.8"/>
+          <rect x="16" y="34" width="3.5" height="12" rx="0.8"/>
+          <rect x="26" y="34" width="3.5" height="12" rx="0.8"/>
+          <rect x="33" y="34" width="3.5" height="12" rx="0.8"/>
+          <rect x="40" y="34" width="3.5" height="12" rx="0.8"/>
+          <rect x="50" y="34" width="3.5" height="12" rx="0.8"/>
+        </g>
+      </svg>
+    `;
+
+    // Every icon is drawn here, on a 24 × 24 grid.
+    const icon = (size, body, line = 2) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${line}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const solid = (size, body) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${body}</svg>`;
+    const PADLOCK = `<path d="M7 10V7.5a5 5 0 0 1 10 0V10h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0V10z"/>`;
+    const ICONS = {
+      home: solid(14, `<path d="M12 3.2L3 10.6c-.4.3-.2 1 .3 1H5v8.2c0 .6.4 1 1 1h4v-5.5c0-.8.7-1.5 1.5-1.5h1c.8 0 1.5.7 1.5 1.5v5.5h4c.6 0 1-.4 1-1v-8.2h1.7c.5 0 .7-.7.3-1L12 3.2z"/>`),
+      mixer: solid(14, `<rect x="4" y="3" width="2" height="18" rx="1"/><rect x="2.3" y="6" width="5.4" height="3.2" rx="1.4"/><rect x="11" y="3" width="2" height="18" rx="1"/><rect x="9.3" y="14" width="5.4" height="3.2" rx="1.4"/><rect x="18" y="3" width="2" height="18" rx="1"/><rect x="16.3" y="9" width="5.4" height="3.2" rx="1.4"/>`),
+      vault: solid(14, PADLOCK),
+      clip: solid(14, `<path d="M9 2h6a1.5 1.5 0 0 1 1.5 1.5v1.3H18A2 2 0 0 1 20 6.8V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.800a2 2 0 0 1 2-2h1.500V3.500A1.500 1.500 0 0 1 9 2zM8 10h8v1.900H8V10zm0 4h5.500v1.900H8V14z"/>`),
+      code: icon(14, `<path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>`),
+      mirror: icon(14, `<circle cx="12" cy="10" r="7.5"/><circle cx="12" cy="10" r="3"/><path d="M9 17.500l-1 3.500h8l-1-3.500"/>`, 1.8),
+      gear: icon(14, `<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.200 2.200M16.900 16.900l2.200 2.200M4.900 19.100l2.200-2.200M16.900 7.100l2.200-2.200"/>`, 1.8),
+      pin: icon(13, `<path d="M12 15.500V23M8 2h8M9 2l.6 7.500L6 13v2.500h12V13l-3.600-3.500L15 2"/>`, 1.8),
+      up: icon(15, `<path d="M19 15.500l-7-7-7 7"/>`, 2.4),
+      down: icon(9, `<path d="M5 8.500l7 7 7-7"/>`, 3.2),
+      pick: icon(12, `<path d="M6 8.500L12 2.500l6 6M6 15.500l6 6 6-6"/>`),
+      out: icon(11, `<path d="M6 18L18 6M8 6h10v10"/>`, 2.2),
+      search: icon(12, `<circle cx="10.500" cy="10.500" r="7"/><path d="M21 21l-5.400-5.400"/>`),
+      speaker: icon(13, `<path d="M11 5L6.500 9H3v6h3.500l4.500 4z" fill="currentColor"/><path d="M15 9.200a4 4 0 0 1 0 5.600M18 6.500a8 8 0 0 1 0 11"/>`),
+      mute: icon(13, `<path d="M11 5L6.500 9H3v6h3.500l4.500 4z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>`),
+      mic: icon(13, `<rect x="8.800" y="2.500" width="6.400" height="11.500" rx="3.200" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7"/>`),
+      capture: icon(13, `<path d="M3 8V5.500A2.500 2.500 0 0 1 5.500 3H8M16 3h2.500A2.500 2.500 0 0 1 21 5.500V8M21 16v2.500a2.500 2.500 0 0 1-2.500 2.500H16M8 21H5.500A2.500 2.500 0 0 1 3 18.500V16"/><rect x="7" y="8.500" width="10" height="7.500" rx="1.500" fill="currentColor"/>`),
+      dropper: icon(13, `<path d="M13 6l5 5M14.500 7.500l3-3a2 2 0 0 1 2.800 2.800l-3 3" fill="currentColor"/><path d="M14 8l-9 9-1.500 3.500L7 19l9-9"/>`),
+      film: icon(13, `<rect x="2.500" y="4.500" width="19" height="15" rx="2"/><path d="M7 4.500v15M17 4.500v15M7 12h10M2.500 9.500H7M2.500 14.500H7M17 9.500h4.500M17 14.500h4.500"/>`, 1.8),
+      record: icon(13, `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>`),
+      lyrics: icon(13, `<path d="M4.500 3.500h15a1.500 1.500 0 0 1 1.500 1.500v10.500a1.500 1.500 0 0 1-1.500 1.500H12l-4.500 4v-4h-3A1.500 1.500 0 0 1 3 15.500V5a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M9 9v2M14 9v2" stroke-width="3"/>`, 1.8),
+      shuffle: icon(13, `<path d="M2 7h4l9 10h6M2 17h4l2.500-2.800M12.500 9.800L15 7h6M18.500 4L21.500 7l-3 3M18.500 14l3 3-3 3"/>`),
+      repeat: icon(13, `<path d="M3 12V9.500A2.500 2.500 0 0 1 5.500 7H17M14 4l3 3-3 3M21 12v2.500a2.500 2.500 0 0 1-2.500 2.500H7M10 14l-3 3 3 3"/>`),
+      back: solid(23, `<path d="M12 6.500v11L2 12zM22 6.500v11L12 12z"/>`),
+      forward: solid(23, `<path d="M2 6.500v11L12 12zM12 6.500v11L22 12z"/>`),
+      pause: solid(22, `<rect x="4.500" y="2" width="5.200" height="20" rx="1.600"/><rect x="14.300" y="2" width="5.200" height="20" rx="1.600"/>`),
+      play: solid(22, `<path d="M5 3.500c0-1 1-1.500 1.800-1L20.500 11c.8.500.8 1.500 0 2L6.800 21.500c-.8.500-1.800 0-1.800-1z"/>`),
+      refresh: icon(12, `<path d="M20 12a8 8 0 1 1-3-6.200M17 2v4h-4"/>`),
+      branch: icon(12, `<path d="M12 21v-8M12 13C12 9 5 10 5 4M12 13c0-4 7-3 7-9M2.500 6.500L5 3.500l2.500 3M16.500 6.500l2.500-3 2.500 3"/>`),
+      hide: icon(14, `<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/><path d="M4 4l16 16"/>`, 1.8),
+      doc: icon(13, `<path d="M13.500 2.500H6.500a1.500 1.500 0 0 0-1.500 1.500v16a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 20V8zM13.500 2.500V8H19M8.500 13h7M8.500 17h7"/>`, 1.7),
+      link: icon(13, `<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1.500 1.500M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1.500-1.500"/>`),
+      trash: icon(13, `<path d="M4 6h16M9 6V3.500h6V6M6 6l1 15h10l1-15M10 10v7M14 10v7"/>`, 1.7),
+      more: solid(13, `<circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/>`),
+      terminal: icon(14, `<rect x="2" y="4" width="20" height="16" rx="2.500"/><path d="M6 9l2.500 2L6 13M11 13.500h4"/>`, 1.7),
+      pencil: icon(13, `<path d="M4 20l1-4L17 4l3 3L8 19z" fill="currentColor"/>`, 1.2),
+      person: icon(13, `<circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="9.500" r="3"/><path d="M6 18.500c1.500-3 10.500-3 12 0"/>`, 1.7),
+      bubble: icon(13, `<path d="M4.500 3.500h15A1.500 1.500 0 0 1 21 5v10.500a1.500 1.500 0 0 1-1.500 1.500H12l-4.500 4v-4h-3A1.500 1.500 0 0 1 3 15.500V5a1.500 1.500 0 0 1 1.500-1.500zM7.500 8.500h9M7.500 12h6"/>`, 1.7),
+      check: `<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#34d399"/><path d="M7 12.500l3.500 3.500L17 9" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      face: icon(48, `<circle cx="12" cy="9" r="4"/><path d="M4 20c1.500-5 14.500-5 16 0"/>`, 1.2)
+    };
+
+    const USED = 42;
+    let used = USED;
+    const RAYS = Array.from({ length: 12 }, (_, i) => {
+      const a = (i * Math.PI) / 6;
+      return `M14 11.200L${(14 + 5 * Math.cos(a)).toFixed(2)} ${(11.2 + 5 * Math.sin(a)).toFixed(2)}`;
+    }).join("");
+    const gauge = () => `
+      <div class="gauge">
+        <svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="2.700">
+          <path d="M 4.900 16.500 A 10.500 10.500 0 1 1 23.100 16.500" stroke="rgba(255,255,255,0.18)"/>
+          <path d="M 4.900 16.500 A 10.500 10.500 0 1 1 23.100 16.500" pathLength="100" stroke-dasharray="${used} 100" stroke="${used ? "#22c55e" : "none"}"/>
+          <path d="${RAYS}" stroke="#ffffff" stroke-width="1.100"/>
+        </svg>
+        <b>${used}%</b>
+      </div>`;
+
+    const bars = (kind = "") => `<div class="waves ${kind} ${isPlaying ? "" : "paused"}"><i></i><i></i><i></i><i></i></div>`;
+    const slider = (key, label) =>
+      `<input class="nook-slider" type="range" min="0" max="100" value="${vol[key]}" style="--v:${vol[key]}" aria-label="${label}" oninput="setVol('${key}', this)" onchange="renderNotch()">`;
+    // The sound itself, in green up to the knob.
+    const sound = (key, label, playing) => slider(key, label).replace("nook-slider", "nook-slider sound" + (playing ? " live" : ""));
+    const percent = key => (vol[key] === 0 ? "MUTE" : vol[key] + "%");
+    const plus = n => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
+    const say = (date, part) => date.toLocaleDateString(LANG, part);
+
+    function homePage() {
+      const events = { 1: [["Team sync", "10:00"], ["Design review", "14:30"]], 3: [["Lunch", "12:30"]] }[selectedDay] || [];
+      const selected = plus(selectedDay);
+      const side = mirrorOpen
+        ? `<div class="home-mirror">${ICONS.face}</div>`
+        : `<div class="cal-top">
+             <div class="cal-month"><strong>${say(selected, { month: "short" }).toUpperCase()}</strong><span>${selected.getFullYear()}</span></div>
+             <div class="cal-days">${[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => `
+               <button type="button" class="cal-day ${n === selectedDay ? "selected" : ""} ${n === 0 ? "today" : ""}" onclick="selectedDay=${n};renderNotch()"><span>${say(plus(n), { weekday: "short" })}</span><b>${plus(n).getDate()}</b></button>`).join("")}
+             </div>
+           </div>
+           <div class="cal-list">${events.length
+             ? events.map(([name, hour]) => `<div class="cal-event">${name}<span>${hour}</span></div>`).join("")
+             : `<div class="cal-empty">No upcoming events</div>`}</div>`;
+      const tool = (key, label) => `<button type="button" class="round-btn ${toolActive === key ? "on" : ""}" onclick="flashTool('${key}', event)" title="${label}">${ICONS[key]}</button>`;
+      return `
+        <div class="home">
+          <div class="home-cards ${mirrorOpen ? "mirror-on" : ""}">
+            <div class="home-music">
+              <div class="home-art-wrap ${isPlaying ? "" : "paused"}">
+                <div class="home-art">${ARTWORK_SVG}</div>
+                <div class="home-art-appbadge">${icon(14, `<path d="M5 9c5-1.500 10-1 14 1.300M6 12.800c4-1.200 8-.8 11.500 1.200M7 16.300c3.200-.9 6.200-.6 9 1"/>`, 2.2)}</div>
+              </div>
+              <div class="home-track">
+                <div class="home-track-top">
+                  <div class="home-track-names">
+                    <div class="home-track-title">Beethoven Virus</div>
+                    <div class="home-track-sub">Ludwig van Beethoven · Beethoven Virus</div>
+                  </div>
+                  <span style="color:#4b4e55">${ICONS.lyrics}</span>
+                  ${bars()}
+                </div>
+                <div class="home-seek"><span>2:38</span><div class="home-seek-bar"><i style="width:85%"></i></div><span>-0:27</span></div>
+                <div class="home-transport">
+                  <button type="button" class="small-btn ${shuffleOn ? "on" : ""}" onclick="shuffleOn=!shuffleOn;renderNotch()" title="Shuffle">${ICONS.shuffle}</button>
+                  <div>
+                    <button type="button" title="Previous">${ICONS.back}</button>
+                    <button type="button" onclick="isPlaying=!isPlaying;renderNotch()" title="${isPlaying ? "Pause" : "Play"}">${isPlaying ? ICONS.pause : ICONS.play}</button>
+                    <button type="button" title="Next">${ICONS.forward}</button>
+                  </div>
+                  <button type="button" class="small-btn ${repeatOn ? "on" : ""}" onclick="repeatOn=!repeatOn;renderNotch()" title="Repeat">${ICONS.repeat}</button>
+                </div>
+              </div>
+            </div>
+            <div class="home-side">${side}</div>
+          </div>
+          <div class="home-strip">
+            <div class="vol-pill">
+              <button type="button" onclick="toggleMasterMute()" title="Mute">${vol.master === 0 ? ICONS.mute : ICONS.speaker}</button>
+              ${slider("master", "Volume")}
+              <output>${percent("master")}</output>
+            </div>
+            <div>
+              <button type="button" class="round-btn ${micMuted ? "" : "on"}" onclick="micMuted=!micMuted;renderNotch()" title="Microphone">${ICONS.mic}</button>
+              ${tool("capture", "Screenshot")}${tool("dropper", "Color picker")}${tool("film", "Replay clip")}${tool("record", "Screen recording")}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function mixerPage() {
+      const app = (key, name, logo, playing) => `
+        <div class="mixer-app">
+          <span class="mixer-app-icon">${logo}</span>
+          <div class="mixer-app-name">${name}${playing ? `<i></i>` : ""}<small>${playing ? bars("app") + `<span>Audio on</span>` : `<span>Sleeping</span>`}</small></div>
+          <span class="sq-btn fill" style="display:flex;align-items:center;justify-content:center;flex-shrink:0">${vol[key] === 0 ? ICONS.mute : ICONS.speaker}</span>
+          ${sound(key, name, playing)}
+          <output>${percent(key)}</output>
+          <div class="mixer-more"><span>1x ${ICONS.down}</span><span>${ICONS.branch}${ICONS.down}</span><span style="color:#7c828d">${ICONS.hide}</span></div>
+        </div>`;
+      return `
+        <div class="mixer">
+          <div class="mixer-devices">
+            <div class="mixer-device">
+              <button type="button" class="sq-btn" onclick="toggleMasterMute()" title="Mute">${vol.master === 0 ? ICONS.mute : ICONS.speaker}</button>
+              <span class="mixer-name">${ICONS.pick} MacBook Air Speakers ${ICONS.down}</span>
+              ${sound("master", "Speakers", isPlaying)}<output>${percent("master")}</output>
+            </div>
+            <div class="mixer-device">
+              <span class="sq-btn" style="display:flex;align-items:center;justify-content:center;flex-shrink:0">${ICONS.mic}</span>
+              <span class="mixer-name">${ICONS.pick} MacBook Air Microphone ${ICONS.down}</span>
+              ${sound("mic", "Microphone")}<output>${percent("mic")}</output>
+            </div>
+          </div>
+          <div class="mixer-sub">
+            <span>Apps (${allApps ? 2 : 1})</span>
+            <div>All <button type="button" class="mixer-toggle ${allApps ? "on" : ""}" onclick="allApps=!allApps;renderNotch()" aria-label="Show all apps"><i></i></button><span class="mixer-pill">EQ &amp; BT ${ICONS.out}</span>${ICONS.refresh}</div>
+          </div>
+          ${app("spotify", "Spotify", icon(13, `<path d="M5 9c5-1.500 10-1 14 1.300M6 12.800c4-1.200 8-.8 11.500 1.200M7 16.300c3.200-.9 6.200-.6 9 1"/>`), isPlaying)}
+          ${!allApps ? "" : app("browser", "Safari", icon(13, `<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z" fill="currentColor"/>`, 1.8), false)}
+        </div>`;
+    }
+
+    const toolbar = (text, buttons) => `
+      <div class="dense-bar">
+        <div class="dense-search">${ICONS.search}<span>${text}</span></div>
+        <span class="dense-filter">${ICONS.pick} All ${ICONS.down}</span>${buttons}
+        <span class="dense-btn" style="display:flex;align-items:center;justify-content:center" title="Open in Nook Hub">${ICONS.out}</span>
+      </div>`;
+
+    function vaultPage() {
+      if (vaultLocked) {
+        return `
+          <div class="vault-lock">
+            <div class="round">${solid(18, PADLOCK)}</div>
+            Passwords locked
+            <small>Vault.kdbx</small>
+            <button type="button" class="pill white" onclick="vaultLocked=false;renderNotch()">Unlock with Touch ID</button>
+          </div>`;
+      }
+      const entries = [["GitHub", "originels"], ["Product Hunt", "originels"], ["Cloudflare", "originels"]];
+      return `<div class="dense">${toolbar("Search passwords…", `<button type="button" class="dense-btn" onclick="vaultLocked=true;renderNotch()" title="Lock">${ICONS.vault}</button>`)}
+        ${entries.map(([name, user], i) => `
+          <div class="dense-row ${i === selectedPassIdx ? "selected" : ""}" onclick="selectedPassIdx=${i};renderNotch()">
+            <span class="dense-icon">${name[0]}</span><span class="dense-title">${name}</span>
+            ${i === selectedPassIdx ? `
+              <span class="kbd-chip">⌘${i + 1}</span>
+              <button type="button" class="pill" onclick="flashCopy('id-${i}', event)">${copiedFeedback === "id-" + i ? "Copied" : "Username"}</button>
+              <button type="button" class="pill white" onclick="flashCopy('pw-${i}', event)">${copiedFeedback === "pw-" + i ? "Copied" : "Password"}</button>
+              <span class="dense-more">${ICONS.more}${ICONS.down}</span>` : `<span class="dense-meta">${user}</span><span class="kbd-chip">⌘${i + 1}</span>`}
+          </div>`).join("")}</div>`;
+    }
+
+    function clipPage() {
+      const clips = [
+        [ICONS.doc, "Meeting tomorrow at 2 PM with the whole team", "Notes"],
+        [ICONS.link, "https://originels.github.io/nook/", "Safari"],
+        ["", "#F5F6F8", "Figma"]
+      ];
+      return `<div class="dense">${toolbar("Search clipboard…", `<span class="dense-btn" style="display:flex;align-items:center;justify-content:center" title="Clear">${ICONS.trash}</span><span class="dense-btn" style="display:flex;align-items:center;justify-content:center" title="Private mode">${ICONS.vault}</span>`)}
+        ${clips.map(([logo, text, app], i) => `
+          <div class="dense-row ${i === selectedClipIdx ? "selected" : ""}" onclick="selectedClipIdx=${i};renderNotch()">
+            ${logo ? `<span class="dense-icon">${logo}</span>` : `<span class="dense-icon color" style="background:${text}"></span>`}<span class="dense-title">${text}</span>
+            ${i === selectedClipIdx ? `
+              <span class="kbd-chip">⌘${i + 1}</span><span class="pin-btn" style="display:flex;align-items:center;justify-content:center">${ICONS.pin}</span>
+              <button type="button" class="pill white" onclick="flashCopy('clip-${i}', event)">${copiedFeedback === "clip-" + i ? "Pasted" : "Paste"}</button>
+              <span class="dense-more">${ICONS.more}${ICONS.down}</span>` : `<span class="dense-meta">${app} · now</span><span class="kbd-chip">⌘${i + 1}</span>`}
+          </div>`).join("")}</div>`;
+    }
+
+    // The agent's actions, oldest first. Click one to see it; the last one follows the work.
+    const FILE = `<span class="lang">TS</span>`;
+    const ACTIONS = [
+      { tab: "Your request", logo: ICONS.person, step: "Request", code: `<div class="wrap">Change the title of the home page</div>` },
+      { tab: "home.ts", logo: FILE, step: "Read", icon: ICONS.doc, file: true, code: `<div><em>const</em> title = <q>"Hello"</q></div><div><em>const</em> size = 12</div>` },
+      { tab: "npm test", logo: ICONS.terminal, step: "Bash", state: "Finished", code: `<div>$ npm test</div><div class="gray">12 tests passed</div>` },
+      { tab: "home.ts", logo: FILE, step: "Edit", icon: ICONS.pencil, file: true, edited: true, code: `<div class="old">1 - <s><em>const</em> title = <q>"Hello"</q></s></div><div class="old">2 - <s><em>const</em> size = 12</s></div><div class="new">1 + <em>const</em> title = <q>"Welcome"</q></div><div class="new">2 + <em>const</em> size = 14</div>` },
+      { tab: "title", logo: ICONS.search, step: "Search", state: "Finished", code: `<div>title</div><div class="gray">home.ts:1</div>` },
+      { tab: "npm run build", logo: ICONS.terminal, step: "Bash", state: "Finished", code: `<div>$ npm run build</div><div class="gray">Build finished</div>` },
+      { tab: "Reply", logo: ICONS.bubble, step: "Done", icon: ICONS.check, code: `<div class="wrap">The title now says “Welcome”, a little larger. The tests pass.</div>` }
+    ];
+
+    function codePage() {
+      const last = ACTIONS.length - 1;
+      const index = pickedAction === null ? last : pickedAction;
+      const shown = ACTIONS[index];
+      const steps = index === last
+        ? ["Read", "Edit", "Bash", "Done"].map(name => `<div class="dev-step ${name === "Done" ? "now" : ""}">${ICONS.check}${name}</div>`).join("")
+        : `<div class="dev-step now">${shown.icon || shown.logo}${shown.step}</div>${shown.state ? `<div class="dev-state">${shown.state}</div>` : ""}`;
+      return `
+        <div class="dev">
+          <div class="dev-side">${gauge()}<small>5h limit</small><strong>Resets in 2h13</strong><div class="dev-steps">${steps}</div></div>
+          <div class="dev-editor">
+            <div class="dev-bar">
+              <div class="dev-tabs" onscroll="devScroll=this.scrollLeft">${ACTIONS.map((action, i) => `
+                <button type="button" class="dev-tab ${i === index ? "active" : ""}" onclick="pickAction(${i})">${action.logo}${action.tab}${action.edited ? `<span class="dot"></span>` : ""}</button>`).join("")}
+              </div>
+              ${shown.file ? `<span class="dev-end">${ICONS.out}</span>` : shown.state ? `<span class="dev-end">${shown.state}</span>` : ""}
+            </div>
+            <div class="dev-lines">${shown.code}</div>
+          </div>
+        </div>`;
+    }
+
+    function pickAction(i) {
+      pickedAction = i === ACTIONS.length - 1 ? null : i;
+      renderNotch();
+    }
+
+    const PAGES = {
+      home: ["Home", ICONS.home, homePage],
+      mixer: ["Audio mixer", ICONS.mixer, mixerPage],
+      vault: ["Passwords", ICONS.vault, vaultPage],
+      clip: ["Clipboard", ICONS.clip, clipPage],
+      code: ["Live code", ICONS.code, codePage]
+    };
+    let lastDrawn = "";
+
+    // Where the notch is. 0 is the left or the top of its edge, 1 the right or the bottom.
+    const HOME = { edge: "top", along: 0.5 };
+    let spot = { ...HOME };
+    let screenKind = "notch";
+    let moving = false;
+    const isSide = () => spot.edge === "left" || spot.edge === "right";
+    const isHome = () => spot.edge === "top" && spot.along === 0.5;
+    // Without a notch on the screen, Nook floats just under the edge.
+    const isPill = () => screenKind === "island" && isHome();
+
+    function place() {
+      const screen = shell.closest(".mac-bezel");
+      const W = screen.clientWidth, H = screen.clientHeight, isOpen = mode === "open", small = W < 620;
+      const w = isOpen ? Math.min(602, W - (small ? 24 : 44)) : isSide() ? 42 : (small ? 240 : 281) + (mode === "unlocking" ? 18 : 0);
+      const h = isOpen ? 232 : isSide() ? 100 : 32;
+      const room = isOpen ? 20 : 46;
+      const along = (size, length) => Math.max(room, Math.min(length - size - room, spot.along * length - size / 2));
+      const centered = (W - w) / 2;
+      const x = spot.edge === "left" ? 0 : spot.edge === "right" ? W - w : isHome() || isOpen && small ? centered : along(w, W);
+      const y = spot.edge === "top" ? (isPill() ? 6 : 0) : spot.edge === "bottom" ? H - h : along(h, H);
+      Object.assign(shell.style, { width: w + "px", height: h + "px", left: x + "px", top: y + "px" });
+    }
+
+    // The notch lets go of the edge and becomes a drop; the other way, the edge takes it back.
+    const DROP = [{ transform: "none" }, { transform: "scale(0.93, 1.14)", offset: 0.28 }, { transform: "scale(1.03, 0.93)", offset: 0.6 }, { transform: "none" }];
+    const DOCK = [{ transform: "none" }, { transform: "scale(0.97, 1.1)", offset: 0.35 }, { transform: "scale(1.015, 0.97)", offset: 0.7 }, { transform: "none" }];
+    let morphing = 0;
+    function setScreen(kind) {
+      const changes = kind !== screenKind;
+      screenKind = kind;
+      document.querySelector(".mac-bezel").classList.toggle("no-notch", kind === "island");
+      document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+      // The drawing further down shows the same screen.
+      document.getElementById("notch-tour").dataset.screen = kind;
+      markKind();
+      if (!changes || calm.matches) return;
+      clearTimeout(morphing);
+      morphing = setTimeout(() => { morphing = 0; renderNotch(); }, 620);
+      if (mode !== "open") shell.animate(kind === "island" ? DROP : DOCK, { duration: 560, easing: "ease-in-out" });
+    }
+    function markKind() {
+      const on = document.querySelector('[data-kind][aria-pressed="true"]'), row = on.parentElement;
+      row.style.setProperty("--x", on.offsetLeft + "px");
+      row.style.setProperty("--w", on.offsetWidth + "px");
+    }
+
+    // The Touch Bar shares the music and the volume with the notch.
+    const deck = document.getElementById("deck");
+    const touchbar = document.getElementById("touchbar");
+    const finger = deck.querySelector(".finger");
+    const narrow = matchMedia("(max-width: 760px)");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let layout = "music";
+    let frontApp = "finder";
+    let timerLeft = 300;
+    let timerRuns = false;
+    vol.light = 62;
+
+    // The order of the pieces, and what fits on a phone.
+    const LAYOUTS = {
+      music: [["mark", "usage", "space", "track", "controls", "volume"], ["mark", "space", "track", "controls"]],
+      levels: [["mark", "usage", "space", "light", "volume"], ["light", "space", "volume"]],
+      timer: [["mark", "usage", "space", "timer", "capture", "battery", "clock"], ["mark", "space", "timer", "capture", "clock"]],
+      apps: [["mark", "usage", "apps", "space", "battery", "clock"], ["mark", "space", "apps"]],
+      own: [["mark", "space", "clips", "music-app", "shortcut", "site", "clock"], ["mark", "space", "clips", "music-app", "site"]],
+      ask: [["ask", "space", "deny", "allow"], ["ask", "space", "deny", "allow"]]
+    };
+    const SUN = icon(17, `<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/>`);
+    const TIMER = icon(15, `<circle cx="12" cy="13.500" r="8"/><path d="M12 13.500V9M9.500 2.500h5"/>`);
+    const BATTERY = `<svg width="25" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x="0.700" y="0.700" width="19" height="10.600" rx="3" fill="none" stroke="currentColor" stroke-width="1.300"/><rect x="2.600" y="2.600" width="10" height="6.800" rx="1.500" fill="currentColor"/><path d="M21.500 4v4" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>`;
+    const WAND = icon(15, `<path d="M4 20L14.500 9.500M17.500 3v4M15.500 5h4M20 11v3M18.500 12.500h3M9 3.500v3M7.500 5h3"/>`);
+    const APPS = [...document.querySelectorAll(".dock-app")].map(app => ({ name: app.title, key: app.classList[1], logo: app.innerHTML }));
+    const tap = (act, label, logo, cls = "") => `<button type="button" data-tap="${act}" class="${cls}" title="${label}" aria-label="${label}">${logo}</button>`;
+    const level = (key, label) => `<span class="tb-icon"></span><input type="range" min="0" max="100" aria-label="${label}" data-level="${key}">`;
+    const app = ({ name, key, logo }, act) => tap(act, name, `<span class="dock-app ${key}">${logo}</span>`, "tb-app");
+    const clockText = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const PIECES = {
+      mark: () => tap("mark", "Open the notch", MARK_SVG, "tb-mark"),
+      usage: gauge,
+      space: () => "",
+      track: () => `<span class="tb-art">${ARTWORK_SVG}</span><span class="tb-track"><b>Beethoven Virus</b>Ludwig van Beethoven</span>${bars()}`,
+      controls: () => tap("back", "Previous", ICONS.back) + tap("play", isPlaying ? "Pause" : "Play", isPlaying ? ICONS.pause : ICONS.play) + tap("next", "Next", ICONS.forward),
+      volume: () => level("master", "Volume"),
+      light: () => level("light", "Brightness"),
+      timer: () => tap("timer", timerRuns ? "Pause the timer" : "Start the timer",
+        `${timerRuns ? ICONS.pause : timerLeft < 300 ? ICONS.play : TIMER}${String(Math.floor(timerLeft / 60)).padStart(2, "0")}:${String(timerLeft % 60).padStart(2, "0")}`, "tb-pill"),
+      capture: () => tap("capture", "Screenshot", ICONS.capture, "tb-chip"),
+      battery: () => `${BATTERY}66%`,
+      clock: clockText,
+      apps: () => APPS.map(a => app(a, "app-" + a.key)).join(""),
+      clips: () => tap("clips", "Clipboard page", ICONS.clip, "tb-chip"),
+      "music-app": () => app(APPS.find(a => a.key === "spotify"), "own"),
+      shortcut: () => tap("own", "A Shortcut", WAND + "Start work", "tb-pill"),
+      site: () => tap("own", "A website", ICONS.link + "github.com", "tb-pill"),
+      ask: () => `${ICONS.terminal}<b>Bash</b><code>npm run build</code>`,
+      deny: () => tap("answer-no", "Deny", "Deny", "tb-answer"),
+      allow: () => tap("answer-yes", "Allow", "Allow", "tb-answer yes-answer")
+    };
+
+    const slots = new Map();
+    function renderBar() {
+      const keys = LAYOUTS[layout][narrow.matches ? 1 : 0];
+      const here = new Map([...touchbar.children].map(slot => [slot, slot.getBoundingClientRect().left]));
+      const wanted = keys.map(key => {
+        if (!slots.has(key)) {
+          const made = document.createElement("div");
+          made.className = "tb-piece";
+          made.dataset.piece = key;
+          slots.set(key, made);
+        }
+        const slot = slots.get(key), html = PIECES[key]();
+        // Only what changed is drawn again: a slider under the finger stays the same one.
+        if (slot.drawn !== html) { slot.innerHTML = html; slot.drawn = html; }
+        return slot;
+      });
+      const changed = wanted.length !== here.size || wanted.some((slot, i) => touchbar.children[i] !== slot);
+      if (changed) touchbar.replaceChildren(...wanted);
+      wanted.forEach(slot => {
+        const range = slot.querySelector("[data-level]");
+        if (range) {
+          const value = vol[range.dataset.level];
+          range.value = value;
+          range.style.setProperty("--l", value + "%");
+          const logo = range.dataset.level === "light" ? SUN : value ? ICONS.speaker : ICONS.mute;
+          if (range.logo !== logo) { range.previousElementSibling.innerHTML = logo; range.logo = logo; }
+        }
+        slot.querySelectorAll(".tb-app").forEach(button => {
+          if (slot.dataset.piece === "apps") button.classList.toggle("front", button.dataset.tap === "app-" + frontApp);
+        });
+      });
+      if (!changed || !here.size || calm.matches) return;
+      wanted.forEach(slot => {
+        const ease = { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+        if (here.has(slot)) {
+          const gap = here.get(slot) - slot.getBoundingClientRect().left;
+          if (Math.abs(gap) > 1) slot.animate([{ transform: `translateX(${gap}px)` }, { transform: "none" }], ease);
+        } else slot.animate([{ opacity: 0, transform: "scale(0.86)" }, { opacity: 1, transform: "none" }], ease);
+      });
+    }
+
+    const TAPS = {
+      play: () => { isPlaying = !isPlaying; renderNotch(); },
+      timer: () => { timerRuns = !timerRuns; },
+      // Answered, the bar goes back to what it was.
+      "answer-yes": () => { layout = "music"; },
+      "answer-no": () => { layout = "music"; },
+      mark: byHand => {
+        if (!byHand) return;
+        stopScene();
+        mode = "open";
+        openTab = "home";
+        renderNotch();
+        document.querySelector(".demo-stage").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+      },
+      clips: byHand => {
+        if (!byHand) return;
+        TAPS.mark(true);
+        openTab = "clip";
+        renderNotch();
+      }
+    };
+    function press(act, byHand) {
+      if (act.startsWith("app-")) frontApp = act.slice(4);
+      TAPS[act]?.(byHand);
+      renderBar();
+    }
+    setInterval(() => {
+      if (timerRuns && --timerLeft <= 0) { timerRuns = false; timerLeft = 300; }
+      if (timerRuns || layout === "timer" || layout === "apps" || layout === "own") renderBar();
+    }, 1000);
+    narrow.addEventListener("change", renderBar);
+
+    const LOCK_SVG = `<svg class="padlock" width="15" height="18" viewBox="0 0 15 18" aria-hidden="true"><path class="shackle" d="M3.800 9V5.200a3.700 3.700 0 0 1 7.400 0V9" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/><rect x="1.200" y="7.800" width="12.600" height="9.200" rx="2.400" fill="currentColor"/></svg>`;
+
+    function closedNotch() {
+      const wings = {
+        idle: [MARK_SVG, `<span class="idle-word">Nook</span>`],
+        music: [`<div class="closed-art-wrap"><div class="closed-art">${ARTWORK_SVG}</div><div class="mini-waves-badge">${bars("mini")}</div></div>`, gauge()],
+        quota: [MARK_SVG, gauge()],
+        locked: [MARK_SVG, LOCK_SVG],
+        unlocking: [MARK_SVG, LOCK_SVG.replace("padlock", "padlock opening")],
+        battery: [MARK_SVG, `<svg class="batt-alert" width="22" height="12" viewBox="0 0 22 12" aria-label="Low battery"><rect x="0.800" y="0.800" width="17.400" height="10.400" rx="3" fill="none" stroke="currentColor" stroke-width="1.500"/><rect x="2.800" y="2.800" width="4" height="6.400" rx="1.200" fill="currentColor"/><path d="M20 4v4c1-.3 1.500-1.100 1.500-2S21 4.300 20 4z" fill="currentColor"/></svg>`]
+      }[mode];
+      return `<div class="notch-closed-row"><div class="notch-wing">${wings[0]}</div><div class="notch-wing">${wings[1]}</div></div>`;
+    }
+
+    function openNotch() {
+      const fresh = lastDrawn !== openTab ? "fresh" : "";
+      return `
+        <div class="notch-open-wrap">
+          <div class="notch-header">
+            <div class="notch-tabs">${Object.entries(PAGES).map(([id, [name, logo]]) => `
+              <button type="button" class="notch-icon-tab ${openTab === id ? "active" : ""}" onclick="openTab='${id}';renderNotch()" title="${name}">${logo}</button>`).join("")}
+            </div>
+            <div class="notch-header-right">
+              <button type="button" class="notch-hdr-btn ${mirrorOpen && openTab === "home" ? "active" : ""}" onclick="toggleMirror()" title="Camera mirror">${ICONS.mirror}</button>
+              <button type="button" class="notch-hdr-btn extra" title="Settings">${ICONS.gear}</button>
+              <button type="button" class="notch-hdr-btn extra ${pinned ? "active" : ""}" onclick="pinned=!pinned;renderNotch()" title="Keep open">${ICONS.pin}</button>
+              <button type="button" class="notch-hdr-btn" onclick="toggleNotch()" title="Close">${ICONS.up}</button>
+            </div>
+          </div>
+          <div class="notch-stage-body ${fresh}">${PAGES[openTab][2]()}</div>
+        </div>`;
+    }
+
+    shell.innerHTML = EARS_HTML + `<div class="notch-surface"></div>`;
+    const surface = shell.lastElementChild;
+
+    function renderNotch() {
+      const isOpen = mode === "open";
+      const days = shell.querySelector(".cal-days");
+      const dayScroll = days ? days.scrollLeft : 0;
+      shell.className = "notch-shell " + (isOpen ? "open" : "closed") + (isPill() ? " pill" : "") + (moving ? " moving" : "") + (morphing ? " morph" : "");
+      shell.dataset.edge = spot.edge;
+      place();
+      renderBar();
+      shell.title = isOpen ? "" : "Click to open Nook";
+      shell.onclick = isOpen ? null : toggleNotch;
+      // The corners stay the same elements: they grow and shrink with the notch.
+      surface.innerHTML = isOpen ? openNotch() : closedNotch();
+      lastDrawn = isOpen ? openTab : "";
+
+      const newDays = shell.querySelector(".cal-days");
+      if (newDays) newDays.scrollLeft = dayScroll;
+      const tabs = shell.querySelector(".dev-tabs");
+      if (!tabs) return;
+      // Where the row was, moved just enough to show the whole tab.
+      tabs.scrollLeft = devScroll === null ? tabs.scrollWidth : devScroll;
+      const tab = tabs.querySelector(".active");
+      const left = tab.offsetLeft - tabs.offsetLeft;
+      if (left < tabs.scrollLeft) tabs.scrollLeft = left - 7;
+      else if (left + tab.offsetWidth > tabs.scrollLeft + tabs.clientWidth) tabs.scrollLeft = left + tab.offsetWidth - tabs.clientWidth + 7;
+    }
+
+    function flashTool(key, ev) {
+      ev.stopPropagation();
+      toolActive = key;
+      renderNotch();
+      setTimeout(() => {
+        if (toolActive === key) {
+          toolActive = "";
+          renderNotch();
+        }
+      }, 900);
+    }
+
+    // One tile, one scene. Each scene is [delay in ms, what changes]; the notch stays clickable.
+    const open = (tab, more) => () => {
+      mode = "open";
+      openTab = tab;
+      mirrorOpen = false;
+      if (more) more();
+    };
+    const closed = kind => () => { mode = kind; };
+    const goTo = (edge, along) => () => { spot = { edge, along }; };
+    const line = body => icon(40, body, 1.5);
+    function lock() {
+      spot = { ...HOME };
+      mode = "locked";
+      document.getElementById("lock-date").textContent = today.toLocaleDateString(LANG, { weekday: "long", month: "long", day: "numeric" });
+      document.getElementById("lock-time").textContent = clockText();
+      document.querySelector(".mac-bezel").classList.add("locked");
+    }
+    function unlock() {
+      if (mode === "locked" || mode === "unlocking") mode = "idle";
+      document.querySelector(".mac-bezel").classList.remove("locked");
+    }
+    const SCENES = {
+      unlock: ["Unlock", line(`<rect x="4.500" y="10.500" width="15" height="11" rx="2.500"/><path d="M8 10.500V6.500a4 4 0 0 1 7.700-1.500M12 15v2.500"/>`),
+        [[0, lock], [1100, closed("unlocking")], [1750, unlock]]],
+      music: ["Music", line(`<path d="M9 18V5.500l10-2V16"/><ellipse cx="6.500" cy="18" rx="2.500" ry="2.200" fill="currentColor"/><ellipse cx="16.500" cy="16" rx="2.500" ry="2.200" fill="currentColor"/>`),
+        [[0, closed("music")], [1000, open("home", () => { selectedDay = 0; isPlaying = true; })]]],
+      calendar: ["Calendar", line(`<rect x="3" y="4.500" width="18" height="16.500" rx="2.500"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/><text x="12" y="17.800" text-anchor="middle" font-size="7" font-weight="600" fill="currentColor" stroke="none">${today.getDate()}</text>`),
+        [[500, open("home", () => { selectedDay = 0; })], [1300, () => { selectedDay = 1; }]]],
+      code: ["Live code", line(`<path d="M7.500 7L2.500 12l5 5M16.500 7l5 5-5 5M14 4.500l-4 15"/>`),
+        [[500, open("code", () => { devScroll = null; pickedAction = 0; })], ...[1, 3, 5, null].map((step, i) => [1300 + i * 800, () => { pickedAction = step; }])]],
+      vault: ["Passwords", line(`<rect x="4.500" y="10.500" width="15" height="11" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 15v2.500"/>`),
+        [[500, open("vault", () => { vaultLocked = true; })], [1700, () => { vaultLocked = false; }]]],
+      clip: ["Clipboard", line(`<rect x="4.500" y="4" width="15" height="17.500" rx="2.500"/><rect x="8.500" y="2" width="7" height="4" rx="1.300"/><path d="M8.500 11h7M8.500 15h4.500"/>`),
+        [[500, open("clip", () => { selectedClipIdx = 0; })], [1300, () => { selectedClipIdx = 1; }], [2000, () => { copiedFeedback = "clip-1"; }], [3200, () => { copiedFeedback = ""; }]]],
+      mixer: ["Audio mixer", line(`<path d="M5 3v18M12 3v18M19 3v18"/><rect x="3" y="6" width="4" height="3.500" rx="1.500" fill="currentColor"/><rect x="10" y="14" width="4" height="3.500" rx="1.500" fill="currentColor"/><rect x="17" y="9" width="4" height="3.500" rx="1.500" fill="currentColor"/>`),
+        [[500, open("mixer", () => { vol.spotify = 100; })], ...[85, 70, 55, 40].map((level, i) => [1300 + i * 90, () => { vol.spotify = level; }])]],
+      mirror: ["Camera mirror", line(`<circle cx="12" cy="10" r="7.500"/><circle cx="12" cy="10" r="3"/><path d="M9 17.500L8 21.500h8l-1-4"/>`),
+        [[500, open("home")], [1200, () => { mirrorOpen = true; }]]],
+      quota: ["AI quotas", line(`<path d="M5 19a9.500 9.500 0 1 1 14 0M12 13l4-4.500"/><circle cx="12" cy="13" r="1.300" fill="currentColor"/>`), [[0, closed("quota")]]],
+      reset: ["Usage reset", line(`<path d="M4 12a8 8 0 1 0 2.600-5.900M6.500 2v4.300h4.300"/><path d="M12 8v4.500l3 1.800"/>`),
+        [[0, () => { mode = "quota"; used = 100; }], [1100, () => { used = 0; alertBox.classList.add("there"); }], [5200, () => { alertBox.classList.remove("there"); }]]],
+      battery: ["Low battery", line(`<rect x="2" y="7" width="17.500" height="10" rx="3"/><path d="M22 10.800v2.400"/><rect x="4.500" y="9.500" width="3.500" height="5" rx="1" fill="currentColor"/>`), [[0, closed("battery")]]],
+      move: ["Any edge of the screen", line(`<path d="M12 3v18M3 12h18M9.500 5.500L12 3l2.500 2.500M9.500 18.500L12 21l2.500-2.500M5.500 9.500L3 12l2.500 2.500M18.500 9.500L21 12l-2.500 2.500"/>`),
+        [[0, () => { mode = "idle"; }], ...[["top", 0.82], ["right", 0.3], ["right", 0.7], ["bottom", 0.85], ["left", 0.7], ["left", 0.3], ["top", 0.18], ["top", 0.5]].map(([edge, along], i) => [350 + i * 620, goTo(edge, along)])]]
+    };
+
+    const HUB_ICON = line(`<rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2" fill="currentColor"/>`);
+    document.querySelectorAll("[data-icon]").forEach(spot => {
+      const scene = SCENES[spot.dataset.icon];
+      spot.innerHTML = scene ? scene[1] : HUB_ICON;
+    });
+
+    const bezel = document.querySelector(".mac-bezel");
+    const alertBox = document.getElementById("notch-alert");
+    const tiles = document.getElementById("demo-tiles");
+    const label = document.getElementById("demo-label");
+    tiles.innerHTML = Object.entries(SCENES).map(([key, [name, logo]]) =>
+      `<button type="button" class="demo-tile" data-scene="${key}" aria-label="${name}">${logo}</button>`).join("");
+    let timers = [];
+    let playing = "";
+
+    function stopScene() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      bezel.classList.remove("pointing", "reached");
+      alertBox.classList.remove("there");
+      used = USED;
+      unlock();
+    }
+
+    function play(key) {
+      const [name, , steps] = SCENES[key];
+      stopScene();
+      playing = key;
+      copiedFeedback = "";
+      label.textContent = name;
+      tiles.querySelectorAll(".demo-tile").forEach(t => t.classList.toggle("active", t.dataset.scene === key));
+      // The pointer goes up to the notch only when the notch has to open.
+      if (mode !== "open" && steps.length > 1 && !["move", "unlock", "reset"].includes(key) && isHome()) {
+        bezel.classList.add("pointing");
+        timers.push(setTimeout(() => bezel.classList.add("reached"), 30), setTimeout(() => bezel.classList.remove("pointing", "reached"), 2400));
+      }
+      steps.forEach(([delay, change]) => timers.push(setTimeout(() => { change(); renderNotch(); }, delay)));
+    }
+
+    // A mouse plays a scene by resting on a tile; a finger or the keyboard by pressing it.
+    function onTiles(row, current, start) {
+      let resting;
+      row.addEventListener("pointerover", e => {
+        const tile = e.target.closest(".demo-tile");
+        clearTimeout(resting);
+        if (tile && e.pointerType === "mouse" && tile.dataset.scene !== current()) resting = setTimeout(() => start(tile.dataset.scene), 110);
+      });
+      row.addEventListener("pointerleave", () => clearTimeout(resting));
+      row.addEventListener("click", e => {
+        const tile = e.target.closest(".demo-tile");
+        clearTimeout(resting);
+        if (tile && (e.detail === 0 || tile.dataset.scene !== current())) start(tile.dataset.scene);
+      });
+    }
+    onTiles(tiles, () => playing, play);
+    // As soon as the visitor takes over, the scene stops.
+    shell.addEventListener("pointerdown", stopScene, true);
+
+    // Dragged by its closed form, or open by its top strip, like in the app.
+    let grab = null;
+    let dropped = 0;
+    shell.addEventListener("pointerdown", e => {
+      if (e.button || e.target.closest("button, input") || mode === "open" && !e.target.closest(".notch-header")) return;
+      grab = { x: e.clientX, y: e.clientY };
+    });
+    addEventListener("pointermove", e => {
+      if (!grab) return;
+      if (!moving) {
+        if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 6) return;
+        moving = true;
+        if (mode === "open") mode = "idle";
+        label.textContent = "Any edge of the screen";
+      }
+      const box = bezel.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)), y = Math.max(0, Math.min(1, (e.clientY - box.top) / box.height));
+      const away = { top: y * box.height, bottom: (1 - y) * box.height, left: x * box.width, right: (1 - x) * box.width };
+      // The edge it is on keeps it a little longer: no flickering between two of them.
+      away[spot.edge] -= 40;
+      const edge = Object.keys(away).sort((a, b) => away[a] - away[b])[0];
+      spot = { edge, along: edge === "top" || edge === "bottom" ? x : y };
+      // Near the Mac's own notch, it goes back to it.
+      if (edge === "top" && Math.abs(x - 0.5) * box.width < 90) spot = { ...HOME };
+      renderNotch();
+    });
+    const letGo = () => {
+      grab = null;
+      if (!moving) return;
+      moving = false;
+      dropped = Date.now();
+      renderNotch();
+    };
+    addEventListener("pointerup", letGo);
+    addEventListener("pointercancel", letGo);
+    addEventListener("resize", () => { place(); markKind(); });
+    markKind();
+    document.querySelectorAll("[data-kind]").forEach(b => b.addEventListener("click", () => {
+      stopScene();
+      spot = { ...HOME };
+      setScreen(b.dataset.kind);
+      renderNotch();
+    }));
+
+    // The Touch Bar's scenes: a finger comes down on the pieces, as a visitor's would.
+    const FINGER_AT = act => touchbar.querySelector(`[data-tap="${act}"], [data-level="${act}"]`);
+    function reach(act, part = 0.5) {
+      const target = FINGER_AT(act);
+      if (!target || calm.matches) return;
+      const at = target.getBoundingClientRect(), box = deck.getBoundingClientRect();
+      finger.style.left = at.left - box.left + at.width * part + "px";
+      finger.style.top = at.top - box.top + at.height / 2 + "px";
+      finger.classList.add("there");
+    }
+    const show = kind => [0, () => { layout = kind; }];
+    const touch = (at, act) => [[at, () => reach(act)], [at + 520, () => { reach(act); finger.classList.add("down"); }],
+      [at + 640, () => press(act)], [at + 800, () => finger.classList.remove("down")]];
+    const slide = (at, key, from, to) => [[at, () => reach(key, from / 100)], [at + 520, () => finger.classList.add("down", "sliding")],
+      ...Array.from({ length: 24 }, (_, i) => [at + 560 + i * 24, () => {
+        const t = (i + 1) / 24;
+        vol[key] = Math.round(from + (to - from) * t * t * (3 - 2 * t));
+        reach(key, vol[key] / 100);
+        renderNotch();
+      }]), [at + 1260, () => finger.classList.remove("down", "sliding")]];
+    const lift = at => [at, () => finger.classList.remove("there")];
+    const BAR_SCENES = {
+      music: ["Music", SCENES.music[1], () => [show("music"), [0, () => { isPlaying = true; renderNotch(); }], ...touch(700, "play"), ...touch(2100, "play"), lift(3200)]],
+      ask: ["An AI asks", line(`<path d="M4.500 3.500h15A1.500 1.500 0 0 1 21 5v10.500a1.500 1.500 0 0 1-1.500 1.500H12l-4.500 4v-4h-3A1.500 1.500 0 0 1 3 15.500V5a1.500 1.500 0 0 1 1.500-1.500z"/><path d="M8.500 10.500l2.500 2.500 4.500-5"/>`),
+        () => [show("ask"), ...touch(1300, "answer-yes"), lift(2500)]],
+      levels: ["Volume and brightness", line(`<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/>`),
+        () => [show("levels"), ...slide(600, "light", vol.light, vol.light > 50 ? 30 : 85), ...slide(2000, "master", vol.master, vol.master > 50 ? 35 : 72), lift(3500)]],
+      timer: ["Timer", line(`<circle cx="12" cy="13.500" r="8"/><path d="M12 13.500V9M9.500 2.500h5"/>`),
+        () => [show("timer"), [0, () => { timerRuns = false; timerLeft = 300; }], ...touch(700, "timer"), lift(1900)]],
+      apps: ["Open apps", line(`<rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/>`),
+        () => [show("apps"), [0, () => { frontApp = "finder"; }], ...touch(700, "app-safari"), ...touch(1900, "app-terminal"), lift(3000)]],
+      own: ["Your own buttons", line(`<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>`),
+        () => [show("own"), ...touch(900, "own"), lift(2000)]]
+    };
+    const barTiles = document.getElementById("bar-tiles");
+    const barLabel = document.getElementById("bar-label");
+    barTiles.innerHTML = Object.entries(BAR_SCENES).map(([key, [name, logo]]) =>
+      `<button type="button" class="demo-tile" data-scene="${key}" aria-label="${name}">${logo}</button>`).join("");
+    let barTimers = [];
+    let barPlaying = "";
+
+    function stopBar() {
+      barTimers.forEach(clearTimeout);
+      barTimers = [];
+      finger.classList.remove("there", "down", "sliding");
+    }
+    function playBar(key) {
+      stopBar();
+      barPlaying = key;
+      barLabel.textContent = BAR_SCENES[key][0];
+      barTiles.querySelectorAll(".demo-tile").forEach(t => t.classList.toggle("active", t.dataset.scene === key));
+      BAR_SCENES[key][2]().forEach(([delay, change]) => {
+        const go = () => { change(); renderBar(); };
+        if (delay) barTimers.push(setTimeout(go, delay)); else go();
+      });
+    }
+    onTiles(barTiles, () => barPlaying, playBar);
+
+    // The visitor's own finger.
+    touchbar.addEventListener("pointerdown", stopBar, true);
+    touchbar.addEventListener("click", e => {
+      const button = e.target.closest("[data-tap]");
+      if (button) press(button.dataset.tap, true);
+    });
+    touchbar.addEventListener("input", e => {
+      vol[e.target.dataset.level] = +e.target.value;
+      renderNotch();
+    });
+
+    function toggleNotch() {
+      if (Date.now() - dropped < 250) return;
+      stopScene();
+      playing = "";
+      mode = mode === "open" ? "idle" : "open";
+      label.textContent = "Select a feature";
+      tiles.querySelectorAll(".active").forEach(t => t.classList.remove("active"));
+      renderNotch();
+    }
+
+    function toggleMirror() {
+      mirrorOpen = openTab === "home" ? !mirrorOpen : true;
+      openTab = "home";
+      renderNotch();
+    }
+
+    function toggleMasterMute() {
+      vol.master = vol.master === 0 ? 72 : 0;
+      renderNotch();
+    }
+
+    function setVol(key, el) {
+      vol[key] = +el.value;
+      el.style.setProperty("--v", el.value);
+      el.parentElement.querySelector("output").textContent = percent(key);
+    }
+
+    function flashCopy(key, ev) {
+      ev.stopPropagation();
+      copiedFeedback = key;
+      renderNotch();
+      setTimeout(() => {
+        if (copiedFeedback === key) {
+          copiedFeedback = "";
+          renderNotch();
+        }
+      }, 1200);
+    }
+
+    function copyInstall() {
+      const text = document.getElementById("install-cmd").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const b = document.querySelector(".copy-btn");
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = "Copy"), 1500);
+      });
+    }
+
+    // The first scene starts once the notch is really in sight.
+    if (mode === "locked") {
+      lock();
+      new IntersectionObserver(([seen], watch) => {
+        if (!seen.isIntersecting) return;
+        watch.disconnect();
+        if (mode === "locked" && !playing) play("unlock");
+      }, { threshold: 1, rootMargin: "0px 0px -70px 0px" }).observe(shell);
+    }
+    renderNotch();
+
+    // Real numbers, read from GitHub. If GitHub doesn't answer, the line stays hidden.
+    async function showStats() {
+      const KEY = "nook-stats";
+      let stats = null;
+      try { stats = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+      if (!stats || Date.now() - stats.at > 600000) {
+        const ask = async path => {
+          const answer = await fetch("https://api.github.com/repos/originels/nook" + path);
+          if (!answer.ok) throw new Error(answer.status);
+          return answer.json();
+        };
+        const [repo, releases] = await Promise.all([ask(""), ask("/releases?per_page=100")]);
+        const apps = releases.flatMap(release => release.assets).filter(file => /\.(dmg|zip)$/.test(file.name));
+        stats = {
+          at: Date.now(),
+          stars: repo.stargazers_count,
+          downloads: apps.reduce((sum, file) => sum + file.download_count, 0),
+          version: releases.find(release => !release.prerelease && !release.draft)?.tag_name || ""
+        };
+        try { sessionStorage.setItem(KEY, JSON.stringify(stats)); } catch {}
+      }
+      const count = (n, one, many) => n.toLocaleString(LANG) + " " + (new Intl.PluralRules(LANG).select(n) === "one" ? one : many);
+      document.getElementById("stat-downloads").textContent = count(stats.downloads, "download", "downloads");
+      document.getElementById("stat-stars").textContent = count(stats.stars, "star", "stars");
+      document.getElementById("stat-version").textContent = stats.version;
+      document.getElementById("stat-version").parentElement.hidden = !stats.version;
+      document.querySelectorAll(".stat").forEach(item => { item.hidden = false; });
+    }
+    showStats().catch(() => {});
+
+    // Beside the comparison, the bar steps aside: the apps' names hold the top of the screen.
+    const versus = document.querySelector(".versus");
+    const topBar = document.querySelector("header.nav");
+    const besideTable = () => {
+      const box = versus.getBoundingClientRect();
+      const within = box.bottom > 76;
+      topBar.classList.toggle("away", box.top < 72 && within);
+      versus.classList.toggle("stuck", box.top < 0 && within);
+      const sideways = versus.parentElement.scrollWidth > versus.parentElement.clientWidth;
+      versus.style.setProperty("--drop", (sideways ? Math.max(0, Math.min(-box.top, box.height - 76)) : 0) + "px");
+    };
+    addEventListener("scroll", besideTable, { passive: true });
+    addEventListener("resize", besideTable);
+    besideTable();
+
+    // The notch tour: how far down its section we are picks the step, the CSS does the rest.
+    const tour = document.getElementById("notch-tour");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      tour.classList.add("scrolls");
+      let waiting = false;
+      const follow = () => {
+        waiting = false;
+        const box = tour.getBoundingClientRect();
+        const done = -box.top / (box.height - innerHeight);
+        const step = String(Math.max(0, Math.min(6, Math.floor(done * 7.500))));
+        if (tour.dataset.step !== step) tour.dataset.step = step;
+      };
+      const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(follow); } };
+      addEventListener("scroll", ask, { passive: true });
+      addEventListener("resize", ask);
+      follow();
+    }
+  </script>
+</body>
+</html>
