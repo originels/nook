@@ -12,18 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      # The same build as on a Mac: swiftc, ad-hoc signed when no signing identity is there.
+      - name: Build Nook
+        run: bash scripts/build_app.sh
 
-      - name: Generate project
-        run: cd NotchBuddy && xcodegen
-
-      - name: Build
+      - name: Check the app
         run: |
-          xcodebuild \
-            -project NotchBuddy/NotchBuddy.xcodeproj \
-            -scheme NotchBuddy \
-            -configuration Release \
-            build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+          test -x apps/mac/build/Nook.app/Contents/MacOS/Nook
+          codesign --verify --deep --strict apps/mac/build/Nook.app
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' apps/mac/build/Nook.app/Contents/Info.plist
