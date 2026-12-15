@@ -64,9 +64,8 @@ struct HelloCanvasView: View {
         let layout = size == .small
             ? AnyLayout(VStackLayout(spacing: gap)) : AnyLayout(HStackLayout(spacing: gap))
         layout {
-            BotCanvasView(state: state, smile: true)
-                .frame(width: cat / 0.6, height: cat / 0.6)
-                .frame(width: cat * 1.15, height: cat * 1.15)
+            // the same white cat as in the closed notch, only bigger
+            MarkMochiAvatar(size: cat, smile: true)
             HelloShape()
                 .trim(from: 0, to: drawn)
                 .stroke(Color(hex: "#F5F6F8"), style: StrokeStyle(lineWidth: line, lineCap: .round, lineJoin: .round))

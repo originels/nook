@@ -252,6 +252,37 @@ extension IslandWindowController {
             self.expand(to: view)
         }
 
+        // Filming the README's demos: only with `defaults write io.github.originels.nook nook.demo -bool true`,
+        // another process can open a page ("audioMixer"), say hello ("hello") or close ("close").
+        if UserDefaults.standard.bool(forKey: "nook.demo") {
+            DistributedNotificationCenter.default().addObserver(forName: .init("io.github.originels.nook.demo"), object: nil, queue: .main) { [weak self] note in
+                guard let self, let what = note.object as? String else { return }
+                MainActor.assumeIsolated {
+                    switch what {
+                    case "close": self.collapse(force: true)
+                    case "hello": self.fsm.launch()
+                    case "lock": LockScreenNotch.shared.demoLock()
+                    case "unlock": LockScreenNotch.shared.demoUnlock()
+                    case "recStart": ReplayBufferManager.shared.demoRecord(true)
+                    case "recStop": ReplayBufferManager.shared.demoRecord(false)
+                    case _ where what.hasPrefix("capture:"):
+                        ScreenCapture.shared.demoShow(URL(fileURLWithPath: String(what.dropFirst(8))))
+                    case "island", "notch":
+                        // as if Nook went to a screen without a notch, or back
+                        let toIsland = what == "island"
+                        UserDefaults.standard.set(toIsland, forKey: "nook.demo.noNotch")
+                        withAnimation(toIsland ? .spring(response: 0.5, dampingFraction: 0.62) : .easeIn(duration: 0.26)) {
+                            self.relocate(to: IslandWindowController.islandScreen())
+                        }
+                    default:
+                        guard let view = IslandView(rawValue: what) else { return }
+                        self.fsm.openedExternally(autoClose: false)
+                        self.expand(to: view)
+                    }
+                }
+            }
+        }
+
         // Hook server compact reveal (non-alert work events: session start, tool use, etc.)
         NotificationCenter.default.addObserver(forName: .hookReveal, object: nil, queue: .main) { [weak self] _ in
             guard let self else { return }

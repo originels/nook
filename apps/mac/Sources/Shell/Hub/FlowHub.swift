@@ -311,6 +311,8 @@ final class FlowHubController {
         return ProcessInfo.processInfo.systemUptime < 180
     }
 
+    static let hubSize = NSSize(width: 1100, height: 720)
+
     func show(_ page: HubPage? = nil) {
         if let page { router.page = page }
         NSApp.setActivationPolicy(.regular)
@@ -319,8 +321,8 @@ final class FlowHubController {
             NSApp.activate(ignoringOtherApps: true)
             return
         }
-        let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 720),
-                           styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+        let win = NSWindow(contentRect: NSRect(origin: .zero, size: Self.hubSize),
+                           styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
                            backing: .buffered, defer: false)
         win.title = "Nook"
         win.titlebarAppearsTransparent = true
@@ -344,10 +346,14 @@ final class FlowHubController {
                 }
             }
         }
-        win.contentMinSize = NSSize(width: 940, height: 600)
         win.isReleasedWhenClosed = false
         win.setFrameAutosaveName("CoucouFlowWindow")
-        if !win.setFrameUsingName("CoucouFlowWindow") { win.center() }
+        // One size only: the Hub can't be resized. Only where it was is remembered.
+        if win.setFrameUsingName("CoucouFlowWindow") {
+            win.setContentSize(Self.hubSize)
+        } else {
+            win.center()
+        }
         window = win
         win.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)

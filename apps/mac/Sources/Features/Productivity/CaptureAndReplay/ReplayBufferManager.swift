@@ -313,6 +313,13 @@ final class ReplayBufferManager: NSObject, ObservableObject {
         }
     }
 
+    /// Filming the README: the Rec button shows it records, with nothing written.
+    func demoRecord(_ on: Bool) {
+        isDirectRecording = on
+        recordingElapsedSeconds = 0
+        if on { startRecordTimer() } else { recordElapsedTimer?.invalidate(); recordElapsedTimer = nil }
+    }
+
     private func startRecordTimer() {
         recordElapsedTimer?.invalidate()
         let t = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in

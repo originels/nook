@@ -32,6 +32,22 @@ Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC pas
 
 ---
 
+## See it in action
+
+<div align="center">
+
+<img src="docs/assets/demo/ai-at-work.gif" width="720" alt="Nook following Claude Code live in the notch, then a screenshot, the clipboard and a screen recording">
+
+**Watch your AI work from the notch**: live code edits, screenshots, clipboard and screen recording.
+
+<br><br>
+
+<img src="docs/assets/demo/nook-loop.gif" width="720" alt="Nook unlocking, saying hello, then turning into a Dynamic Island and back">
+
+**Notch or Dynamic Island**: unlock, a hello from Mark, and a liquid switch on Macs without a notch.
+
+</div>
+
 ## Highlights
 
 - **Pure black notch UI**: Matches the physical MacBook notch seamlessly with smooth concave/convex curves, an animated companion (**Mark** by default, customizable in Nook Hub), **Nook** shown on the idle right wing, and a Dynamic Island-style low-battery warning (`≤ 20%`).

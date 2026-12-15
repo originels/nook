@@ -97,6 +97,31 @@ final class LockScreenNotch {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: fade)
     }
 
+    // MARK: Demo (filming the README, `nook.demo` on)
+
+    /// The locked notch drawn in Nook's own window, without locking the Mac.
+    let demoMotion = LockNotchMotion()
+
+    func demoLock() {
+        demoMotion.phase = .locked
+        demoMotion.faded = false
+        demoMotion.shown = true
+    }
+
+    /// The same steps as a real unlock.
+    func demoUnlock() {
+        guard demoMotion.shown else { return }
+        let m = demoMotion
+        withAnimation(.spring(duration: 0.45, bounce: 0.3)) { m.phase = .open }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+            withAnimation(.spring(duration: 0.5, bounce: 0.12)) { m.phase = .retracted }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            withAnimation(.easeOut(duration: 0.28)) { m.faded = true }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) { m.shown = false; m.phase = .locked }
+    }
+
     private func cancelUnlock() {
         unlockWork.forEach { $0.cancel() }
         unlockWork = []
@@ -155,10 +180,27 @@ final class LockScreenNotch {
 final class LockNotchMotion: ObservableObject {
     enum Phase { case locked, open, retracted }
     @Published var phase = Phase.locked
+    /// Demo only: drawn over the island, and fading away.
+    @Published var shown = false
+    @Published var faded = false
+}
+
+/// Demo only: the locked notch over the island, as if the Mac were locked.
+struct DemoLockOverlay: View {
+    @ObservedObject var state: AppState
+    @ObservedObject var motion = LockScreenNotch.shared.demoMotion
+
+    var body: some View {
+        if motion.shown {
+            LockedNotchView(state: state, motion: motion)
+                .opacity(motion.faded ? 0 : 1)
+                .allowsHitTesting(false)
+        }
+    }
 }
 
 /// The closed notch while locked: Mark or the music, and the padlock.
-private struct LockedNotchView: View {
+struct LockedNotchView: View {
     @ObservedObject var state: AppState
     @ObservedObject var motion: LockNotchMotion
     @ObservedObject private var media = NotchMediaCenter.shared

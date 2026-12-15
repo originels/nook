@@ -6,6 +6,8 @@ import SwiftUI
 struct MarkMochiAvatar: View {
     var size: CGFloat = 24
     var viewOverride: IslandView? = nil
+    /// Smiles as soon as he shows up (the hello when Nook starts).
+    var smile = false
 
     @ObservedObject private var state = AppState.shared
     @ObservedObject private var audio = AudioManager.shared
@@ -86,6 +88,11 @@ struct MarkMochiAvatar: View {
             if viewOverride != nil {
                 engine.tgYaw = 0.08
                 engine.tgPitch = -0.05
+            }
+            if smile {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [engine] in
+                    engine.triggerEmote(.happy, duration: 2.6, silent: true)
+                }
             }
         }
         .onChange(of: botState) { _, newState in

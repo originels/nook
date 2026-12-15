@@ -53,6 +53,7 @@ struct IslandRootView: View {
                 .animation(.smooth(duration: 0.25), value: media.sneakPeekActive)
             }
         }
+        .overlay(alignment: .top) { DemoLockOverlay(state: state) }
         .ignoresSafeArea()
     }
 
@@ -1133,3 +1134,4 @@ extension IslandView {
 #endif
 
 // MARK: - Compact mini mochi grid (2×2 to the right of the notch)
+

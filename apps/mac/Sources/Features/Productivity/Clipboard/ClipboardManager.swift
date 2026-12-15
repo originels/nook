@@ -128,7 +128,9 @@ final class ClipboardManager: ObservableObject {
     @Published private(set) var deviceAuthAvailable: Bool = true
     @Published private(set) var sharedAutoLockMinutes: Int = UserDefaults.standard.object(forKey: ClipboardManager.keepassAutoLockKey) as? Int ?? 15
 
-    var isLocked: Bool { lockEnabled && !isUnlocked }
+    var isLocked: Bool { lockEnabled && !isUnlocked && !Self.demo }
+    /// Filming the README: made-up items, the real history is neither read nor written.
+    private static let demo = UserDefaults.standard.bool(forKey: "nook.demo")
     var autoLockLabel: String { sharedAutoLockMinutes > 0 ? "\(sharedAutoLockMinutes) min" : tr("Jamais") }
 
     private var timer: Timer?
@@ -165,6 +167,17 @@ final class ClipboardManager: ObservableObject {
     }
 
     private init() {
+        if Self.demo {
+            let now = Date()
+            history = [
+                ClipboardItem(kind: .text, text: "git commit -m \"Say hello from the notch\"", sourceAppName: "Terminal", timestamp: now.addingTimeInterval(-40)),
+                ClipboardItem(kind: .link, text: "https://originels.github.io/nook", sourceAppName: "Safari", timestamp: now.addingTimeInterval(-180)),
+                ClipboardItem(kind: .color, text: "#F5A623", sourceAppName: "Figma", timestamp: now.addingTimeInterval(-420)),
+                ClipboardItem(kind: .text, text: "Meeting moved to 3 pm, see you there!", sourceAppName: "Notes", timestamp: now.addingTimeInterval(-900), isPinned: true),
+                ClipboardItem(kind: .text, text: "struct Greeting: View { var body: some View { Text(\"Hello\") } }", sourceAppName: "Xcode", timestamp: now.addingTimeInterval(-1500)),
+            ]
+            return
+        }
         loadHistory()
         refreshAuthAvailability()
         checkPasteboard(forceInitial: true)
@@ -636,6 +649,7 @@ final class ClipboardManager: ObservableObject {
     }
 
     private func saveHistory() {
+        guard !Self.demo else { return }
         guard let data = try? JSONEncoder().encode(history) else { return }
         try? data.write(to: historyFileURL, options: .atomic)
     }

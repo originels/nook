@@ -103,6 +103,12 @@ final class ScreenCapture: ObservableObject {
         }
     }
 
+    /// Filming the README: a made-up picture lands as if it was just taken.
+    func demoShow(_ file: URL) {
+        guard let picture = NSImage(contentsOf: file) else { return }
+        show(file, picture)
+    }
+
     /// Done with it: the card closes.
     func dismiss() {
         url = nil

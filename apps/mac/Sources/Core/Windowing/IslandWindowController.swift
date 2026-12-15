@@ -1041,7 +1041,9 @@ extension IslandWindowController {
         let menuBarHeight = visibleMenuBarHeight > 0
             ? visibleMenuBarHeight : NSStatusBar.system.thickness
         return IslandScreenGeometry(
-            screenWidth: screen.frame.width, safeAreaTop: screen.safeAreaInsets.top,
+            // `nook.demo.noNotch` films the Dynamic Island on a Mac that has a notch
+            screenWidth: screen.frame.width,
+            safeAreaTop: UserDefaults.standard.bool(forKey: "nook.demo.noNotch") ? 0 : screen.safeAreaInsets.top,
             auxiliaryLeftWidth: screen.auxiliaryTopLeftArea?.width,
             auxiliaryRightWidth: screen.auxiliaryTopRightArea?.width,
             menuBarHeight: menuBarHeight

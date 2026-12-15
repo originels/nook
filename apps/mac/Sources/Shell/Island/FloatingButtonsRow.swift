@@ -7,7 +7,8 @@ struct FloatingButtonsRow: View {
     @ObservedObject private var layout = NotchLayout.shared
 
     var body: some View {
-        let shown = floating.isShown
+        // nothing under the notch while it says hello
+        let shown = floating.isShown && !(state.mode == .expanded && state.view == .greeting)
         ZStack {
             if shown && IslandPlacement.isOnSide {
                 // Beside the notch, one above the other: EdgeLayout places them.
