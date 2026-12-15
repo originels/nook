@@ -110,6 +110,11 @@ private func straightIslandSize(mode: IslandMode, view: IslandView, isSplit: Boo
         if !corner && isSplit && AppState.splitEligibleViews.contains(view) && view != .confused && view != .greeting {
             return (IslandConst.splitWidth, IslandConst.splitHeight)
         }
+        if view == .greeting {
+            // Mark and "Hello" side by side, or one above the other in the small notch
+            let size = NotchLayout.shared.currentSize
+            return (size.width, size == .small ? 214 : MarkTheme.NotchTemplate.compactHeight)
+        }
         if view == .prompt {
             return (IslandConst.expandedWidth, min(MarkTheme.NotchTemplate.atelierHeight, MarkTheme.NotchTemplate.standardHeight + CGFloat(chatCount) * 24))
         }

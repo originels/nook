@@ -15,7 +15,7 @@ Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC pas
 [![Stars](https://img.shields.io/github/stars/originels/nook?style=flat&label=stars&color=000000&logo=github)](https://github.com/originels/nook/stargazers)
 [![Version](https://img.shields.io/github/v/release/originels/nook?label=version&color=000000)](https://github.com/originels/nook/releases/latest)
 [![Swift 5 / SwiftUI](https://img.shields.io/badge/Swift-5%20%2F%20SwiftUI-F05138?logo=swift&logoColor=white)](https://originels.github.io/nook)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 [![Download DMG](https://img.shields.io/badge/Download-Nook.dmg-38BDF8)](https://github.com/originels/nook/releases/latest/download/Nook.dmg)
 
 <br>
@@ -98,11 +98,10 @@ Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC pas
 - Voice dictation
 - Voice assistant, with optional ElevenLabs voices
 - Call notes with on-device transcription (Parakeet)
-- Memory: search, graph, recurrences and usage
 
 ### Agents & developer tools
 - Agent activity and approval cards in the notch
-- Agent team, room and desktop companions
+- Mark’s room and desktop companion
 - System vitals and developer tools
 
 ### Phone
@@ -198,4 +197,5 @@ All **Nook** app icons, menu bar icons, room backdrop assets and synthesized UI 
 
 ## License
 
-- **Code:** [MIT License](LICENSE)
+- **Code:** © 2026 originels, all rights reserved ([LICENSE](LICENSE)). Free to download and use, the code is here to read. Copying, changing, sharing or selling it needs written permission.
+- **Earlier versions:** up to 0.24.7, Nook was published under the MIT License, and copies of those versions keep it.

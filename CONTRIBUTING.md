@@ -31,3 +31,7 @@ Never edit `Nook.xcodeproj` by hand: edit `apps/mac/project.yml` and run `xcodeg
 
 - Keep PRs focused on one topic and include screenshots or a short recording for UI changes.
 - Verify `bash scripts/build_app.sh` succeeds cleanly before opening a PR.
+
+## License of contributions
+
+Nook is not open source: its code is © originels, all rights reserved (see [LICENSE](LICENSE)). By sending a pull request or an issue, you agree that originels may use, change and publish your contribution as part of Nook, under this license or any other, without payment.

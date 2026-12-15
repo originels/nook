@@ -1365,16 +1365,20 @@ footer .facts { width: 100%; margin: 20px 0 0; }
 .screen-kind::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 999px; background: #ffffff; mix-blend-mode: difference; pointer-events: none; z-index: 1; transform: translateX(var(--x, 0)); transition: transform 0.4s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.3s ease; }
 .screen-kind button { transition: color 0.25s ease; }
 .screen-kind button[aria-pressed="true"] { background: transparent; color: #ffffff; }
+/* Back to the notch: the island shoots up faster and faster, hits the top edge, flattens
+   against it like a drop of liquid, and the ears spread out a bit too far before settling.
+   The squash itself is SPLASH in index.html, timed to the hit. */
 .notch-shell.morph {
   transition:
     left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.26s cubic-bezier(0.55, 0, 0.9, 0.5),
     width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.3s ease,
-    box-shadow 0.35s ease,
-    --ear 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    border-radius 0.1s ease-out 0.22s,
+    box-shadow 0.2s ease,
+    --ear 0.42s cubic-bezier(0.3, 2.2, 0.45, 1) 0.24s;
 }
+.mac-bezel:not(.no-notch) .mac-notch { transition-delay: 0.12s; }
 .notch-shell.pill.morph {
   transition:
     left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1441,3 +1445,4 @@ footer .facts { width: 100%; margin: 20px 0 0; }
 }
 @media (max-width: 680px) { .mac-notch { width: 144px; margin-left: -72px; } }
 .tour-titles h2, .tour-titles h2 span { text-wrap: balance; }
+.license .nope { stroke: #77777c; stroke-width: 2.3; stroke-linecap: round; }

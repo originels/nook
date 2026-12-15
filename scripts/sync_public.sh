@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
+# Publishes the project as one new commit on the public repository.
+# Usage: sync_public.sh ["commit message"]   (default: "Nook <version>")
+# The history already there is kept: never force-push from here.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PUBLIC_REMOTE="${1:-https://github.com/originels/nook.git}"
+PUBLIC_REMOTE="${NOOK_PUBLIC_REMOTE:-https://github.com/originels/nook.git}"
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$REPO_ROOT/apps/mac/Resources/Info.plist")"
+MESSAGE="${1:-Nook $VERSION}"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -29,13 +34,21 @@ if rg -n -i "fr\.louisraille|louis-cfm|raillelouis|/Users/mark|/Users/louis|SAVE
   exit 1
 fi
 
+# Take the public history, and put the staged files on top of it.
+HISTORY="$(mktemp -d)"
+trap 'rm -rf "$STAGE" "$HISTORY"' EXIT
+git clone -q --no-tags --single-branch --branch main "$PUBLIC_REMOTE" "$HISTORY/nook"
+mv "$HISTORY/nook/.git" "$STAGE/.git"
+
 cd "$STAGE"
-git init -q -b main
 git config user.name "${GIT_PUBLIC_NAME:-originels}"
 git config user.email "${GIT_PUBLIC_EMAIL:-originels@users.noreply.github.com}"
 git add -A
-git commit -q -m "Nook public release snapshot"
-git remote add origin "$PUBLIC_REMOTE"
-git push -u origin main --force
+if git diff --cached --quiet; then
+  echo "✓ Nothing new to publish"
+  exit 0
+fi
+git commit -q -m "$MESSAGE"
+git push origin main
 
-echo "✓ Clean public snapshot pushed to $PUBLIC_REMOTE"
+echo "✓ \"$MESSAGE\" pushed to $PUBLIC_REMOTE"

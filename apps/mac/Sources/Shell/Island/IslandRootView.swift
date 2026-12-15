@@ -43,7 +43,7 @@ struct IslandRootView: View {
                 VStack(spacing: FloatingButtons.gap) {
                     IslandContainer(state: state)
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, state.hasNotch ? 0 : 6)
+                        .padding(.top, IslandPlacement.topGap)
                     FloatingButtonsRow(state: state)
 
                     messages
@@ -149,6 +149,8 @@ struct IslandContainer: View {
 
     private let openSpring = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
     private let closeEase  = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0)
+    /// A Dynamic Island opens with a little more bounce.
+    private let islandSpring = Animation.spring(response: 0.44, dampingFraction: 0.72, blendDuration: 0)
 
     private var chatPromptHeight: CGFloat {
         let base: CGFloat = 216
@@ -183,7 +185,8 @@ struct IslandContainer: View {
 
         let notchTopCurve = state.mode == .expanded ? IslandConst.openedTopCorner : IslandConst.closedTopCorner
         let notchBotCurve = state.mode == .expanded ? IslandConst.expandedCorner : IslandConst.roundedCorner
-        let pillCorner = state.mode == .expanded ? IslandConst.expandedCorner : max(14, islandHeight / 2)
+        // without a notch: a capsule at rest, a big rounded card when open, like a Dynamic Island
+        let pillCorner = state.mode == .expanded ? IslandConst.islandOpenCorner : islandHeight / 2
         let isGlass = wantsGlass && NotchGlass.isAvailable && !reduceTransparency && state.mode == .expanded
         let black = NotchGlass.black(isGlass, view: state.view, edge: NotchGlass.edge)
 
@@ -225,9 +228,8 @@ struct IslandContainer: View {
             // Expanded Content (scale + opacity unfold/fold)
             if state.mode == .expanded {
                 if greetingActive {
-                    GreetingCanvasView(state: state)
-                        .frame(width: IslandConst.expandedWidth, height: 150)
-                        .offset(x: (islandWidth - IslandConst.expandedWidth) / 2)
+                    HelloCanvasView(state: state)
+                        .frame(width: islandWidth, height: islandHeight)
                         .transition(.opacity)
                 } else if uploadActive {
                     ZStack(alignment: .topLeading) {
@@ -320,7 +322,7 @@ struct IslandContainer: View {
         // Behind what is cut to the shape: cut too, the glass could not see the screen under it.
         .background {
             if isGlass {
-                NotchGlassPane(edge: NotchGlass.edge, corner: isCorner ? cornerRadius : IslandConst.expandedCorner,
+                NotchGlassPane(edge: NotchGlass.edge, corner: isCorner ? cornerRadius : state.hasNotch ? IslandConst.expandedCorner : pillCorner,
                                inset: edgeShape != nil ? IslandPlacement.edgeFlare : state.hasNotch && !isCorner ? notchTopCurve : 0)
                     .transition(.opacity)
             }
@@ -328,7 +330,7 @@ struct IslandContainer: View {
         .animation(.easeOut(duration: 0.28), value: isGlass)
         .onChange(of: state.mode) { oldMode, newMode in
             let shrinking = modeOrder(newMode) < modeOrder(oldMode)
-            let anim = shrinking ? closeEase : openSpring
+            let anim = shrinking ? closeEase : state.hasNotch || isCorner ? openSpring : islandSpring
             let (w, h) = islandSize(mode: newMode, view: state.view,
                                     isSplit: state.isSplitMode,
                                     chatCount: state.chatHistory.count,

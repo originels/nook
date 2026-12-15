@@ -74,7 +74,6 @@ enum IslandView: String, CaseIterable {
     case update       // a new version card
     case whatsNew     // What's new card
     case launch       // Session Launcher (⌃⌥N)
-    case mochi        // A Mochi scheduled agent finished card
 
     /// Single flat Notch navigation bar (Home, Mixer, Passwords, Clipboard — no AI, no Shelf/AirDrop)
     static let notchMainTabs: [IslandView] = [
@@ -126,7 +125,6 @@ enum IslandView: String, CaseIterable {
         case .update:            return tr("Mise à jour")
         case .whatsNew:          return tr("Nouveautés")
         case .launch:            return tr("Lancer Session")
-        case .mochi:             return tr("Agent %1$@", FeatureConfigManager.currentAvatarName)
         }
     }
 
@@ -173,7 +171,6 @@ enum IslandView: String, CaseIterable {
         case .listening, .voiceResult: return "waveform.and.mic"
         case .capture:           return "camera.viewfinder"
         case .launch:            return "terminal.fill"
-        case .mochi:             return "sparkles.rectangle.stack.fill"
         default:                 return "sparkles"
         }
     }
@@ -418,6 +415,7 @@ enum IslandConst {
     static let earRadius: CGFloat   = 6
     static let roundedCorner: CGFloat = 14    // closed notch bottom radius
     static let expandedCorner: CGFloat = 24   // opened notch bottom radius
+    static let islandOpenCorner: CGFloat = 34 // opened Dynamic Island (no notch), all four corners
     static let openedTopCorner: CGFloat = 19  // opened notch top concave flare
     static let closedTopCorner: CGFloat = 6   // closed notch top concave flare
 
@@ -453,7 +451,7 @@ enum IslandConst {
         .replayClip:     ViewLayout(height: 232, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .systemOverview: ViewLayout(height: MarkTheme.NotchTemplate.atelierHeight, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .integrationEvent: ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
-        // Greeting: bot drawn by GreetingCanvasView; no BotPlacement needed
+        // Greeting: "Hello" drawn by HelloCanvasView; no bot
         .greeting:       ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 320, botY: 90, botDiameter: 0, agentMode: .none, showBot: false),
         .wardrobe:       ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 68, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .recap:          ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 62, botY: nil, botDiameter: 0, agentMode: .column, showBot: false),
@@ -463,7 +461,6 @@ enum IslandConst {
         .launch:         ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 58, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .update:         ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 62, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .whatsNew:       ViewLayout(height: MarkTheme.NotchTemplate.standardHeight, botX: 62, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
-        .mochi:          ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 62, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
     ]
 
     // Project colors — keyed by lowercase display name or slug

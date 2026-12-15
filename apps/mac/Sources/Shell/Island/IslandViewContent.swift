@@ -37,7 +37,7 @@ struct IslandViewContent: View {
         case .result:           ResultView(state: state)
         case .note:             NoteView(state: state)
         case .settings:         SettingsIslandView(state: state)
-        case .greeting:         EmptyView()  // GreetingCanvasView overlaid in IslandRootView
+        case .greeting:         EmptyView()  // HelloCanvasView overlaid in IslandRootView
         case .wardrobe:         WardrobeView(state: state)
         case .recap:            WeeklyRecapCardView(state: state)
         case .listening:
@@ -73,12 +73,6 @@ struct IslandViewContent: View {
         case .launch:
             #if !APPSTORE
             LaunchView(state: state)
-            #else
-            EmptyView()
-            #endif
-        case .mochi:
-            #if !APPSTORE
-            MochiResultCardView()
             #else
             EmptyView()
             #endif

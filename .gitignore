@@ -5,8 +5,6 @@ apps/mac/Mark
 NotchBuddy/Mark
 Mark.app/
 *.app/
-services/brain/node_modules/
-services/brain/dist/
 brain/node_modules/
 brain/dist/
 apps/mac/NotchBuddy.xcodeproj/project.xcworkspace/xcuserdata/

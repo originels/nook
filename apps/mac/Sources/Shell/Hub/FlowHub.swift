@@ -11,15 +11,13 @@ enum HubPage: String, CaseIterable, Identifiable {
     case captures
     /// The texts you copy, to keep (ClipKeeper.swift).
     case clips
-    case memorySearch, memoryGraph, memoryRecurrences, memoryUsage
-    case mochisTeam, mochisResults, mochisCloud, room
+    case room
     /// The people who built Mark: a hidden page (seven clicks on Mochi at the top of the sidebar)
     case crew
     // Centralized Mark Tools & Security pages (same Coucou Hub experience)
     case vaultKeePass, markSystem
     case markAudioMixer, markAudioDevices, markAudioEQ, markReplayClip
     case markChatAI, markTranslate, markAIUsage, markClipboard, markNotes
-    case phoneAndMail
     /// What the notch shows when it opens, and in which order.
     case notchHome
     /// Which icons the Mac's menu bar shows.
@@ -34,19 +32,19 @@ enum HubPage: String, CaseIterable, Identifiable {
     /// Every agent on one page (kept for links from the notch; the Settings menu lists them one by one).
     case agents
     case chat, integrations
-    case memorySettings
 
     var id: String { rawValue }
 
     static let dailyPages: [HubPage] = [.dictation, .markClipboard, .captures, .vaultKeePass]
-    static let macPages: [HubPage]   = [.notchHome, .menuBar] + (NookTouchBar.isAvailable ? [.touchBar] : []) + [.markAudioMixer, .markSystem, .phoneAndMail]
-    static let aiPages: [HubPage]    = [.markChatAI, .mochisTeam, .memorySearch]
+    static let macPages: [HubPage]   = [.notchHome, .menuBar] + (NookTouchBar.isAvailable ? [.touchBar] : []) + [.markAudioMixer, .markSystem]
+    static let aiPages: [HubPage]    = [.markChatAI, .markAIUsage, .agents]
+    static let markPages: [HubPage]  = [.room]
 
     static let agentPages: [HubPage] = [.agentClaude, .agentCodex, .agentGemini, .agentAntigravity, .agentCopilot,
                                         .agentMuse, .agentOpenCode, .agentAmp, .agentHermes]
 
     /// A page of the Settings menu: the sidebar shows the Settings menu while it is open.
-    var isSettings: Bool { HubSettingsGroup.all.contains { $0.pages.contains(self) } || self == .agents }
+    var isSettings: Bool { HubSettingsGroup.all.contains { $0.pages.contains(self) } }
 
     /// The section of Settings this page shows ("agents.codex": the Codex box of the agents).
     var settingsSection: String? {
@@ -78,7 +76,7 @@ enum HubPage: String, CaseIterable, Identifiable {
         switch section {
         case "general":      return .general
         case "activepills":  return .pills
-        case "agents":       return .agentClaude
+        case "agents":       return .agents
         case "chat":         return .chat
         case "integrations": return .integrations
         case "voice":        return .voice
@@ -111,7 +109,6 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .modules:      return tr("Modules & Nook")
         case .privacy:      return String(localized: "hub.settings.privacy")
         case .devices:      return String(localized: "hub.settings.devices")
-        case .phoneAndMail:     return tr("Téléphone & Mail")
         case .notchHome:        return tr("Organiser l’encoche")
         case .menuBar:          return tr("Barre des menus")
         case .touchBar:         return "Touch Bar"
@@ -137,7 +134,7 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .agentAmp:         return "Amp"
         case .agentHermes:      return "Hermes"
         case .pills:        return String(localized: "Active pills")
-        case .agents:       return String(localized: "Agents")
+        case .agents:       return tr("Agents de code")
         case .chat:         return String(localized: "Chat")
         case .integrations: return String(localized: "Integrations")
         case .voice:        return String(localized: "Voice")
@@ -151,16 +148,8 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .captures:   return "Captures & Clips"
         case .clips:      return String(localized: "hub.page.clips")
         case .settings:   return String(localized: "hub.page.dictation")
-        case .memorySearch:      return tr("Mémoire & Galaxie")
-        case .memoryGraph:       return String(localized: "hub.page.memory-graph")
-        case .memoryRecurrences: return String(localized: "hub.page.memory-recurrences")
-        case .mochisTeam:        return tr("Agents %1$@", FeatureConfigManager.currentAvatarName)
-        case .mochisResults:     return String(localized: "hub.page.mochis-results")
-        case .mochisCloud:       return String(localized: "hub.page.mochis-cloud")
-        case .room:              return String(localized: "room.title")
+        case .room:              return tr("Apparence & chambre")
         case .crew:              return String(localized: "hub.crew.title")
-        case .memoryUsage:       return String(localized: "hub.page.memory-usage")
-        case .memorySettings:    return String(localized: "hub.page.memory-settings")
         }
     }
 
@@ -181,7 +170,6 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .modules:      return "square.grid.2x2.fill"
         case .privacy:      return "hand.raised"
         case .devices:      return "iphone"
-        case .phoneAndMail:     return "iphone"
         case .notchHome:        return "rectangle.topthird.inset.filled"
         case .menuBar:          return "menubar.rectangle"
         case .touchBar:         return "rectangle.and.hand.point.up.left.fill"
@@ -205,16 +193,8 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .integrations: return "puzzlepiece.extension"
         case .voice:        return "waveform"
         case .shortcuts:    return "keyboard"
-        case .memorySearch:      return "point.3.connected.trianglepath.dotted"
-        case .memoryGraph:       return "point.3.connected.trianglepath.dotted"
-        case .memoryRecurrences: return "arrow.trianglehead.2.counterclockwise.rotate.90"
-        case .mochisTeam:        return "person.2"   // only where an SF Symbol is required; lists draw MochiCrewIcon
-        case .mochisResults:     return "tray.full"
-        case .mochisCloud:       return "cloud"
         case .room:              return "bed.double.fill"
         case .crew:              return "heart"
-        case .memoryUsage:       return "chart.bar.xaxis"
-        case .memorySettings:    return "archivebox"
         }
     }
 }
@@ -464,20 +444,11 @@ struct FlowHubView: View {
         case .settings:          HubSettingsPage(part: .dictation)
         case .notetakerSettings: HubSettingsPage(part: .notetaker)
         case .privacy:           HubSettingsPage(part: .privacy)
-        case .phoneAndMail:      HubPhoneAndMailPage(router: router)
         case .notchHome:         HubNotchHomePage()
         case .menuBar:           HubMenuBarPage()
         case .touchBar:          HubTouchBarPage()
         #if !APPSTORE
-        case .memorySearch:      HubMemoryUnifiedPage(router: router, tab: .search)
-        case .memoryGraph:       HubMemoryUnifiedPage(router: router, tab: .graph)
-        case .memoryRecurrences: HubMemoryUnifiedPage(router: router, tab: .recurrences)
-        case .memoryUsage:       HubMemoryUnifiedPage(router: router, tab: .usage)
-        case .mochisTeam:        HubMochisUnifiedPage(router: router, tab: .team)
-        case .mochisResults:     HubMochisUnifiedPage(router: router, tab: .results)
-        case .mochisCloud:       HubMochisUnifiedPage(router: router, tab: .team)
-        case .room:              HubMochisUnifiedPage(router: router, tab: .room)
-        case .memorySettings:    HubMemorySettingsPage()
+        case .room:              HubRoomPage(router: router).environment(\.hubPage, .room)
         #endif
         case .vaultKeePass:
             HubKeePassPage()
@@ -667,7 +638,8 @@ private struct HubSidebarSection: Identifiable {
         [
             HubSidebarSection(id: "daily", title: tr("Au quotidien"),   pages: HubPage.dailyPages),
             HubSidebarSection(id: "mac",   title: tr("Encoche & Mac"),  pages: HubPage.macPages),
-            HubSidebarSection(id: "ai",    title: tr("IA & agents"),    pages: HubPage.aiPages),
+            HubSidebarSection(id: "ai",    title: tr("IA"),             pages: HubPage.aiPages),
+            HubSidebarSection(id: "mark",  title: FeatureConfigManager.currentAvatarName, pages: HubPage.markPages),
         ]
     }
 }
@@ -680,10 +652,8 @@ struct HubSettingsGroup: Identifiable {
 
     static let all: [HubSettingsGroup] = [
         HubSettingsGroup(id: "general", title: String(localized: "General"),
-                         pages: [.app, .setupPermissions, .general, .modules, .pills, .shortcuts, .privacy, .devices]),
-        HubSettingsGroup(id: "agents", title: String(localized: "Agents"), pages: HubPage.agentPages + [.chat]),
+                         pages: [.app, .setupPermissions, .general, .modules, .pills, .shortcuts, .privacy, .devices, .chat]),
         HubSettingsGroup(id: "integrations", title: String(localized: "Integrations"), pages: [.integrations]),
-        HubSettingsGroup(id: "memory", title: String(localized: "hub.section.memory"), pages: [.memorySettings]),
     ]
 }
 
@@ -870,42 +840,7 @@ extension HubPage {
     /// same line weight.
     @ViewBuilder
     func icon(size: CGFloat) -> some View {
-        if self == .mochisTeam {
-            MochiCrewIcon().frame(width: size * 1.45, height: size * 1.05)
-        } else {
-            Image(systemName: symbol).font(.system(size: size, weight: .medium))
-        }
-    }
-}
-
-/// Two Mochis: a big one in outline and a little solid one beside it, both with their eyes — the
-/// icon of the Mochis page. Drawn in the current foreground colour, like an SF Symbol.
-struct MochiCrewIcon: View {
-    var body: some View {
-        Canvas { ctx, size in
-            let k = size.width / 20, line = max(1.2, 1.45 * k)
-            func eyes(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ eyeW: CGFloat, _ eyeH: CGFloat) -> Path {
-                var p = Path()
-                let cy = (y + h * 0.5) * k, gap = w * 0.18 * k
-                for dx in [-gap, gap] {
-                    p.addRoundedRect(in: CGRect(x: (x + w / 2) * k + dx - eyeW * k / 2, y: cy - eyeH * k / 2, width: eyeW * k, height: eyeH * k),
-                                     cornerSize: CGSize(width: eyeW * k / 2, height: eyeW * k / 2))
-                }
-                return p
-            }
-            func body(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> Path {
-                Path(roundedRect: CGRect(x: x * k, y: y * k, width: w * k, height: h * k), cornerRadius: h * 0.4 * k, style: .continuous)
-            }
-            // the big one: outline + eyes
-            ctx.stroke(body(0.9, 2.5, 11.6, 9.4), with: .foreground, lineWidth: line)
-            ctx.fill(eyes(0.9, 2.5, 11.6, 9.4, 1.5, 2.7), with: .foreground)
-            // the little one: solid, its eyes cut out
-            ctx.drawLayer { l in
-                l.fill(body(13.6, 5.8, 6.2, 5.4), with: .foreground)
-                l.blendMode = .destinationOut
-                l.fill(eyes(13.6, 5.8, 6.2, 5.4, 1.1, 1.8), with: .color(.black))
-            }
-        }
+        Image(systemName: symbol).font(.system(size: size, weight: .medium))
     }
 }
 
@@ -950,6 +885,38 @@ extension HubPageScaffold where Trailing == EmptyView {
 }
 
 /// Compact OLED monochrome card matching Clipboard & Passwords surfaces.
+/// At the bottom of Settings: asks for a star on the GitHub repository. Opens the page, nothing else.
+struct HubStarCard: View {
+    static let url = URL(string: "https://github.com/originels/nook")!
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "star")
+                .font(.system(size: 17, weight: .medium))
+                .foregroundColor(HubTheme.text)
+                .frame(width: 34, height: 34)
+                .background(Circle().strokeBorder(HubTheme.line))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tr("Nook te plaît ?"))
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(HubTheme.text)
+                Text(tr("Une étoile sur GitHub aide d’autres personnes à le trouver."))
+                    .font(.system(size: 11.5))
+                    .foregroundColor(HubTheme.secondary)
+            }
+            Spacer(minLength: 10)
+            Button {
+                NSWorkspace.shared.open(Self.url)
+            } label: {
+                Label(tr("Mettre une étoile"), systemImage: "star.fill")
+            }
+            .buttonStyle(HubButtonStyle(primary: true))
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(HubTheme.line))
+    }
+}
+
 struct HubCard<Content: View>: View {
     var padding: CGFloat = 12
     @ViewBuilder var content: () -> Content

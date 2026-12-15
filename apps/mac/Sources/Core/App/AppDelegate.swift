@@ -172,7 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openPhoneDevices() {
         if AppState.shared.mode == .expanded { islandController?.collapse() }
-        FlowHubController.shared.show(.phoneAndMail)
+        FlowHubController.shared.show(.devices)
     }
 
     @objc private func toggleCallRecording() {
@@ -485,10 +485,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Island setup
 
+    /// When Nook opens, the notch opens, writes "Hello" and closes. Not before the first-run
+    /// setup is done, and not on the lock screen.
+    private func sayHello() {
+        #if !APPSTORE
+        guard UserDefaults.standard.bool(forKey: OnboardingCenter.doneKey),
+              !FaceUnlockManager.screenIsLocked() else { return }
+        #endif
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
+            self?.islandController?.fsm.launch()
+        }
+    }
+
     private func setupIsland() {
         islandController = IslandWindowController()
         islandController?.showWindow(nil)
         islandController?.fsm.reveal()
+        sayHello()
         HookServer.shared.start()
         #if !APPSTORE
         ServiceWatcher.shared.start()
@@ -522,7 +535,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         LockScreenNotch.shared.start()
         MacUpdater.shared.start()
         ClaudeDesktopChatWatcher.shared.start()
-        MochiCenter.shared.start()
         #endif
     }
 }

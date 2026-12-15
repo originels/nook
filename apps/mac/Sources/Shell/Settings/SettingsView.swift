@@ -225,6 +225,8 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 18) {
                             if let top { top }
                             sectionContent
+                            // at the end of every page of Settings in the Hub: a star on GitHub
+                            if embeddedSection != nil { HubStarCard().padding(.top, 14) }
                         }
                         .padding(.horizontal, embeddedSection == nil ? 20 : 28)
                         .padding(.top, embeddedSection == nil ? 0 : 20)

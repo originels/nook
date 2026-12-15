@@ -64,7 +64,7 @@ License or trial|Licence ou essai|Lizenz oder Testphase|Licencia o prueba
 48-hour trial|Essai de 48 heures|48 Stunden testen|Prueba de 48 horas
 Free download|Téléchargement gratuit|Kostenloser Download|Descarga gratis
 30-day refund|Remboursé sous 30 jours|30 Tage Rückgabe|Reembolso en 30 días
-Open source|Open source|Open Source|Código abierto
+Public source code|Code source public|Öffentlicher Quellcode|Código fuente público
 Languages|Langues|Sprachen|Idiomas
 Multiple|Plusieurs|Mehrere|Varios
 The notch|L’encoche|Die Notch|El notch
@@ -117,12 +117,12 @@ Go to Privacy &amp; Security|Va dans Confidentialité et sécurité|Geh zu Daten
 It’s in System Settings. Scroll down to the message about Nook.|C’est dans Réglages Système. Descends jusqu’au message sur Nook.|Das findest du in den Systemeinstellungen. Scrolle bis zur Meldung über Nook.|Está en Ajustes del Sistema. Baja hasta el mensaje sobre Nook.
 Click Open Anyway|Clique sur Ouvrir quand même|Klicke auf Dennoch öffnen|Haz clic en Abrir igualmente
 Confirm, and Nook starts. The install command at the top of this page works too.|Confirme, et Nook démarre. La commande d’installation en haut de la page marche aussi.|Bestätige, und Nook startet. Der Installationsbefehl oben auf dieser Seite geht auch.|Confirma y Nook se abre. El comando de instalación de arriba también sirve.
-Free, and yours to change.|Gratuit, et tu peux le modifier.|Kostenlos, und du darfst es ändern.|Gratis, y puedes cambiarlo.
-MIT License.|Licence MIT.|MIT-Lizenz.|Licencia MIT.
-Use it anywhere, even at work|Utilise-le partout, même au travail|Nutze es überall, auch bei der Arbeit|Úsalo en cualquier sitio, incluso en el trabajo
-Change the code and make it yours|Change le code et fais-en ta version|Ändere den Code und mach es zu deinem|Cambia el código y hazlo tuyo
-Share it, or even sell it|Partage-le, ou même vends-le|Teile es oder verkaufe es sogar|Compártelo o incluso véndelo
-Just keep the license text with it. It comes without warranty.|Garde juste le texte de la licence avec. Il est fourni sans garantie.|Lass nur den Lizenztext dabei. Es gibt keine Garantie.|Solo conserva el texto de la licencia. Se ofrece sin garantía.
+Free to use.|Gratuit à utiliser.|Kostenlos nutzbar.|Gratis para usar.
+All rights reserved.|Tous droits réservés.|Alle Rechte vorbehalten.|Todos los derechos reservados.
+Use it for free, even at work|Utilise-le gratuitement, même au travail|Nutze es kostenlos, auch bei der Arbeit|Úsalo gratis, incluso en el trabajo
+Read all the code, to see what it does|Lis tout le code, pour voir ce qu’il fait|Lies den ganzen Code, um zu sehen, was er tut|Lee todo el código para ver qué hace
+Copy, change or share the code|Copier, modifier ou partager le code|Den Code kopieren, ändern oder teilen|Copiar, cambiar o compartir el código
+Ask first to reuse any part of it. Versions up to 0.24.7 stay under MIT.|Demande d’abord pour en réutiliser une partie. Les versions jusqu’à la 0.24.7 restent sous MIT.|Frag vorher, wenn du etwas davon nutzen willst. Versionen bis 0.24.7 bleiben unter MIT.|Pregunta antes de reutilizar cualquier parte. Las versiones hasta la 0.24.7 siguen bajo MIT.
 Read the license|Lire la licence|Lizenz lesen|Leer la licencia
 Thank you.|Merci.|Danke.|Gracias.
 Nook stands on these projects.|Nook s’appuie sur ces projets.|Nook baut auf diesen Projekten auf.|Nook se apoya en estos proyectos.
@@ -258,3 +258,4 @@ Search and questions now open from the island.|La recherche et les questions s�
 Live Activities|Activités en direct|Live-Aktivitäten|Actividades en directo
 Music, calls, AirDrop: the island grows to show them.|Musique, appels, AirDrop : elle s’agrandit pour les montrer.|Musik, Anrufe, AirDrop: Sie wächst, um sie zu zeigen.|Música, llamadas, AirDrop: crece para mostrarlos.
 On a Mac without a notch, Nook draws its own island.|Sur un Mac sans encoche, Nook dessine la sienne.|Auf einem Mac ohne Notch zeichnet Nook seine eigene.|En un Mac sin notch, Nook dibuja la suya.
+Sell it, or put it in another app|Le vendre, ou le mettre dans une autre app|Es verkaufen oder in eine andere App einbauen|Venderlo o meterlo en otra app

@@ -314,15 +314,6 @@ final class ClaudeService {
             state.stateOverride = nil
             return
         }
-        #if !APPSTORE
-        // "@Night Shift …": that Mochi answers or acts (MochiTalk.swift), the chat's model isn't asked
-        if query.hasPrefix("@"), let reply = await MochiTalk.notch(query) {
-            state.chatHistory.append(ChatMessage(role: .assistant, content: reply))
-            state.stateOverride = nil
-            state.view = .prompt
-            return
-        }
-        #endif
         extraSystem = ""
         #if !APPSTORE
         // "Use my subscription": the provider's own terminal tool answers, signed in with

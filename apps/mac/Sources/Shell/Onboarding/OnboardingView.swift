@@ -1025,13 +1025,6 @@ struct OnboardingView: View {
             }
         })
         .onAppear { store.begin() }
-        // Prod Watch's addresses, before it is hired
-        .sheet(item: $store.askingURLs) { p in
-            MochiURLsSheet(preset: p) { urls in
-                store.askingURLs = nil
-                if let urls { store.hire(p, urls: urls) }
-            }
-        }
     }
 
     private var accent: Color {
@@ -1042,7 +1035,6 @@ struct OnboardingView: View {
         case .hooks:   return Color(hex: "#F7B32B")
         case .pills:    return Color(hex: "#A78BFA")
         case .services: return Color(hex: "#7C5CFF")
-        case .mochis:   return Color(hex: "#F5B82E")
         case .feature:  return Color(hex: store.currentFeature?.color ?? "#F472B6")
         case .troupe:   return Color(hex: "#34D399")
         }
@@ -1142,44 +1134,6 @@ struct OnboardingView: View {
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
             .strokeBorder(on ? Color(hex: color).opacity(0.55) : Color.white.opacity(0.07)))
         .animation(.easeOut(duration: 0.2), value: on)
-    }
-
-    /// A ready-made Mochi: in its outfit, its name, what it does, « Hire » (or hired).
-    private func presetCard(_ p: BrainMochiPreset) -> some View {
-        HStack(alignment: .center, spacing: 10) {
-            HubLiveMochi(color: p.color, size: 30, state: .idle, look: p.outfit)
-                .frame(width: 40, height: 44)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: p.name).font(.system(size: 12.5, weight: .bold)).lineLimit(1)
-                Text(verbatim: p.pitch)
-                    .font(.system(size: 10.5))
-                    .foregroundColor(HubTheme.secondary)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 4)
-            if p.added != nil {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 15))
-                    .foregroundColor(Color(hex: p.color))
-            } else if store.hiring == p.id {
-                ProgressView().controlSize(.small)
-            } else {
-                Button { store.hire(p) } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "plus").font(.system(size: 9, weight: .bold))
-                        Text(String(localized: "hub.mochis.preset-add"))
-                    }
-                }
-                .buttonStyle(MochiSmallButtonStyle(tint: Color(hex: p.color)))
-                .disabled(store.hiring != nil)
-            }
-        }
-        .padding(.horizontal, 10)
-        .frame(width: 262, height: 66)
-        .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(HubTheme.card))
-        .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous)
-            .strokeBorder(p.added != nil ? Color(hex: p.color).opacity(0.5) : Color.white.opacity(0.07)))
     }
 
     /// A pill on screen 5: its colour, its name; chosen, it lights up (four at most).
@@ -1308,8 +1262,6 @@ struct OnboardingView: View {
     private static func bullets(_ id: String) -> [(String, String)] {
         switch id {
         case "notetaker": return [("person.slash", "onboarding.f.notetaker.b1"), ("trash", "onboarding.f.notetaker.b2")]
-        case "memory":    return [("magnifyingglass", "onboarding.f.memory.b1"), ("sparkles", "onboarding.f.memory.b2")]
-        case "mochis":    return [("calendar.badge.clock", "onboarding.f.mochis.b1"), ("bell", "onboarding.f.mochis.b2")]
         case "iphone":    return [("lock.iphone", "onboarding.f.iphone.b1"), ("hand.tap", "onboarding.f.iphone.b2"),
                                   ("link", "onboarding.f.iphone.b3")]
         case "desktop":   return [("hand.draw", "onboarding.f.desktop.b1"), ("cursorarrow.click.2", "onboarding.f.desktop.b2"),
@@ -1429,8 +1381,6 @@ struct OnboardingView: View {
             primary(String(localized: "onboarding.next")) { store.confirmPills() }
         case .services:
             primary(String(localized: "onboarding.next")) { store.leaveServices() }
-        case .mochis:
-            primary(String(localized: "onboarding.next")) { store.leaveMochis() }
         case .feature:
             primary(String(localized: "onboarding.next")) { store.nextFeature() }
         case .troupe:
@@ -1584,17 +1534,6 @@ struct OnboardingView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "lock.fill").font(.system(size: 10))
                     Text(String(localized: "onboarding.services.keychain")).font(.system(size: 11.5))
-                }
-                .foregroundColor(HubTheme.secondary)
-            }
-        case .mochis:
-            VStack(spacing: 12) {
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(262), spacing: 10), count: 3), spacing: 10) {
-                    ForEach(store.presets) { p in presetCard(p) }
-                }
-                HStack(spacing: 6) {
-                    Image(systemName: "power").font(.system(size: 10, weight: .semibold))
-                    Text(String(localized: "onboarding.mochis.off")).font(.system(size: 11.5))
                 }
                 .foregroundColor(HubTheme.secondary)
             }

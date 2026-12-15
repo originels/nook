@@ -125,17 +125,6 @@ final class SettingsSearch: ObservableObject {
               ["shortcut.screenshot", "shortcut.capture", "shortcut.screenshot.detail"]),
             e("shortcuts.global", .shortcuts, "shortcut.group.global"),
             e("shortcuts.island", .shortcuts, "shortcut.group.island"),
-            // Memory
-            e("memory.search", .memorySearch, "hub.page.memory-search", ["hub.memory.search.placeholder"]),
-            e("memory.graph", .memoryGraph, "hub.page.memory-graph"),
-            e("memory.recurrences", .memoryRecurrences, "hub.page.memory-recurrences"),
-            // Mochis
-            e("mochis.team", .mochisTeam, "hub.page.mochis-team", ["hub.mochis.run-now", "hub.mochis.turn-on"]),
-            e("mochis.results", .mochisResults, "hub.page.mochis-results", ["hub.mochis.result"]),
-            e("memory.usage", .memoryUsage, "hub.page.memory-usage", ["hub.memory.usage.useful", "hub.memory.usage.never", "hub.memory.usage.archived"]),
-            e("memory.settings", .memorySettings, "hub.page.memory-settings",
-              ["hub.memory.settings.sources", "hub.memory.settings.depth", "hub.memory.settings.privacy",
-               "hub.memory.settings.wipe", "hub.memory.settings.open-folder"]),
         ]
         #if !PHONE_LINK
         list.removeAll { $0.id == "general.iphone" }

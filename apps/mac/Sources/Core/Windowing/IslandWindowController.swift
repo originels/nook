@@ -128,6 +128,7 @@ final class IslandWindowController: NSWindowController {
         AppState.shared.notchWidth  = notchW
         AppState.shared.notchHeight = notchH
         AppState.shared.hasNotch = hasNotch
+        IslandPlacement.topGap = hasNotch ? 0 : IslandScreenGeometry.islandGap
 
         let contentSize = panel.contentRect(forFrameRect: panel.frame).size
 
@@ -223,7 +224,7 @@ final class IslandWindowController: NSWindowController {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] newView in
                 guard let self else { return }
-                let transient: Set<IslandView> = [.greeting, .confused, .upload, .uploading, .choose, .approval, .question, .error, .finished, .update, .whatsNew, .mochi, .listening, .voiceResult,
+                let transient: Set<IslandView> = [.greeting, .confused, .upload, .uploading, .choose, .approval, .question, .error, .finished, .update, .whatsNew, .listening, .voiceResult,
                                                   .empty, .note, .integrationEvent, .passkeyPrompt]
                 if !transient.contains(newView) {
                     self.state.lastUserView = newView
@@ -284,6 +285,7 @@ final class IslandWindowController: NSWindowController {
         AppState.shared.notchWidth  = notchW
         AppState.shared.notchHeight = notchH
         AppState.shared.hasNotch = hasNotch
+        IslandPlacement.topGap = hasNotch ? 0 : IslandScreenGeometry.islandGap
         Self.currentScreen = screen
 
         let size = panel.frame.size

@@ -15,8 +15,8 @@ PAGES = ["index.html", "support.html", "privacy.html"]
 GLOBE = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>')
 # The first visit follows the browser's language. A choice made in the menu always wins.
-FOLLOW = ('<script>try { const kept = localStorage.getItem("nook-lang"), asked = kept || navigator.language.slice(0, 2); '
-          'if (["fr", "de", "es"].includes(asked)) location.replace(asked + "/" + location.hash); } catch {}</script>')
+FOLLOW = ('<script>try {{ const kept = localStorage.getItem("nook-lang"), asked = kept || navigator.language.slice(0, 2); '
+          'if (["fr", "de", "es"].includes(asked)) location.replace(asked + "/{page}" + location.hash); }} catch {{}}</script>')
 
 CLOSE = ('<script>document.addEventListener("pointerdown", e => { const menu = document.querySelector(".lang"); '
          'if (!menu.contains(e.target)) menu.open = false; });</script>')
@@ -50,8 +50,8 @@ def dress(html, lang, page):
     head = f'<link rel="canonical" href="{address(lang, page)}">'
     head += "".join(f'<link rel="alternate" hreflang="{code}" href="{address(code, page)}">' for code, _ in LANGS)
     head += f'<link rel="alternate" hreflang="x-default" href="{address("en", page)}">'
-    if lang == "en" and page == "index.html":
-        head += FOLLOW
+    if lang == "en":
+        head += FOLLOW.format(page=target)
     links = ""
     for code, name in LANGS:
         href = (up + ("" if code == "en" else code + "/") + target) or "./"

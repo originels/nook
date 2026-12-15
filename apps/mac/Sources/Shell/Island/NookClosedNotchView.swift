@@ -178,6 +178,8 @@ struct NookClosedNotchView: View {
     let physicalNotchWidth: CGFloat
     /// On the lock screen: Mark, or the music, on the left and the padlock on the right.
     var locked = false
+    /// The Mac has just been unlocked: the padlock opens.
+    var unlocking = false
     /// On the left or right edge of the screen: one half above the other.
     var vertical = false
 
@@ -343,7 +345,7 @@ struct NookClosedNotchView: View {
                 .id("right-battery")
                 .transition(Self.rightWingTransition)
         } else if locked {
-            LockedPadlock()
+            LockedPadlock(unlocking: unlocking)
                 .id("right-locked")
                 .transition(Self.rightWingTransition)
         } else {
@@ -435,6 +437,7 @@ struct BlinkingBattery: View {
 
 /// The padlock of the lock screen, in turn with the Touch ID mark on a Mac that has the sensor set up.
 struct LockedPadlock: View {
+    var unlocking = false
     var touchID = Self.hasTouchID
 
     private static var hasTouchID: Bool {
@@ -444,11 +447,13 @@ struct LockedPadlock: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 3)) { context in
-            let finger = touchID && Int(context.date.timeIntervalSinceReferenceDate / 3) % 2 == 1
-            Image(systemName: finger ? "touchid" : "lock.fill")
+            let finger = !unlocking && touchID && Int(context.date.timeIntervalSinceReferenceDate / 3) % 2 == 1
+            Image(systemName: unlocking ? "lock.open.fill" : finger ? "touchid" : "lock.fill")
                 .font(.system(size: finger ? 15 : 13, weight: .semibold))
                 .foregroundColor(Color(hex: "#F5F6F8"))
-                .contentTransition(.symbolEffect(.replace))
+                // unlocked: the shackle swings open, with a small bounce
+                .contentTransition(.symbolEffect(.replace.magic(fallback: .downUp.byLayer)))
+                .symbolEffect(.bounce.up, value: unlocking)
                 .animation(.smooth(duration: 0.35), value: finger)
         }
         .accessibilityLabel(tr("Mac verrouillé"))

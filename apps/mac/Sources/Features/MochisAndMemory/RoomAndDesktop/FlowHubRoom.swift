@@ -121,6 +121,8 @@ struct HubRoomPage: View {
             .settingsAnchor("room.settings", cornerRadius: 14)
             .frame(maxWidth: .infinity)
 
+            HubMarkLookCard()
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -680,4 +682,28 @@ private struct RoomIntroLine: View {
         }
     }
 }
+/// Mark's look: his name, and his outfit (the wardrobe opens in the notch).
+private struct HubMarkLookCard: View {
+    @ObservedObject private var config = FeatureConfigManager.shared
+
+    var body: some View {
+        HubCard(padding: 20) {
+            HubLabel(tr("Apparence"))
+            HubRow(title: tr("Nom"), detail: tr("Affiché dans l’encoche au repos et dans les menus.")) {
+                TextField("Mark", text: $config.avatarName)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 130)
+            }
+            HubDivider()
+            HubRow(title: tr("Tenue"), detail: tr("Choisis sa tenue directement dans l’encoche.")) {
+                Button(tr("Ouvrir la garde-robe")) {
+                    NotificationCenter.default.post(name: .hookExpand, object: IslandView.wardrobe)
+                }
+                .buttonStyle(HubButtonStyle(primary: false))
+                .controlSize(.small)
+            }
+        }
+    }
+}
+
 #endif

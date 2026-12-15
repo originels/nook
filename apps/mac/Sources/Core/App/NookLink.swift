@@ -12,11 +12,7 @@ enum NookLink {
         let name = (url.host ?? url.path).trimmingCharacters(in: CharacterSet(charactersIn: "/")).lowercased()
         switch name {
         case "setup", "permissions":       return .setupPermissions
-        case "cloud":                      return .mochisTeam
-        case "agents", "mochis", "team", "hire":     return .mochisTeam
-        case "results":                    return .mochisResults
-        case "memory":                     return .memorySearch
-        case "devices", "android", "phone": return .phoneAndMail
+        case "devices", "android", "phone": return .devices
         case "keepass", "vault":           return .vaultKeePass
         case "audio", "mixer":             return .markAudioMixer
         case "translate":                  return .markTranslate

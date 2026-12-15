@@ -3,8 +3,11 @@ import Foundation
 /// Resting island dimensions, using a physical notch only when the screen has one.
 struct IslandScreenGeometry {
     static let fallbackNotchWidth: CGFloat = 184
-    private static let noNotchWidth: CGFloat = 80
-    private static let noNotchHeight: CGFloat = 24
+    /// Without a notch Nook is a Dynamic Island: a black pill floating just under the top edge.
+    static let islandWidth: CGFloat = 126
+    static let islandHeight: CGFloat = 30
+    /// The space between the top of the screen and the island.
+    static let islandGap: CGFloat = 5
 
     let hasNotch: Bool
     let width: CGFloat
@@ -28,8 +31,8 @@ struct IslandScreenGeometry {
             }
             height = safeAreaTop
         } else {
-            width = 185
-            height = min(32, menuBarHeight > 0 ? menuBarHeight : 32)
+            width = Self.islandWidth
+            height = Self.islandHeight
         }
     }
 }

@@ -57,6 +57,8 @@ enum IslandPlacement: String, CaseIterable, Sendable {
     /// The screen the island is on, and the size of its own notch (zero without one).
     nonisolated(unsafe) static var screen = CGRect.zero
     nonisolated(unsafe) static var realNotch = CGSize.zero
+    /// How far below the top the island floats: 0 under a notch, a few points as a Dynamic Island.
+    nonisolated(unsafe) static var topGap: CGFloat = 0
     /// The notch closed on the left or the right edge.
     static let sideSize = CGSize(width: 42, height: 100)
     static let edgeFlare: CGFloat = 10
@@ -214,7 +216,7 @@ enum IslandPlacement: String, CaseIterable, Sendable {
         if isLeft { x = Self.side }
         else if isRight { x = panelSize.width - Self.side - size.width }
         else { x = (panelSize.width - size.width) / 2 }
-        let y = isBottom ? 0 : panelSize.height - size.height
+        let y = isBottom ? 0 : panelSize.height - size.height - (self == .notch ? Self.topGap : 0)
         return CGRect(x: x, y: y, width: size.width, height: size.height)
     }
 

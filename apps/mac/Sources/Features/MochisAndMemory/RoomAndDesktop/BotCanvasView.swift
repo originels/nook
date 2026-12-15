@@ -11,6 +11,8 @@ struct BotCanvasView: View {
     var lookOriginOverride: CGPoint? = nil
     /// Not drawn while true (e.g. the notch copy while Mochi is on the desktop).
     var paused: Bool = false
+    /// Smiles as soon as he shows up (the hello when Nook starts).
+    var smile: Bool = false
 
     // One engine per view instance (main bot)
     @StateObject private var engine = BotEngine()
@@ -98,20 +100,7 @@ struct BotCanvasView: View {
                     if own != .none { outfit = own }
                 }
                 engine.agentLook = false
-                var accessory = Outfit.none
-                #if !APPSTORE
-                // A Mochi finished: in its card, Mochi wears that Mochi's skin (colour and outfit,
-                // its hat and its face accessory). One setOutfit per frame: two different ones
-                // would restart the fade every frame.
-                if state.mode == .expanded, state.view == .mochi, let skin = MochiCenter.shared.finished {
-                    engine.bodyColor = cgColorFromHex(skin.color)
-                    engine.agentLook = true
-                    let parts = Outfit.mochiParts(skin.outfit)
-                    outfit = parts.head
-                    accessory = parts.face
-                }
-                #endif
-                engine.accessory = accessory
+                engine.accessory = .none
                 engine.setOutfit(outfit, animated: state.view != .wardrobe)
 
                 #if !APPSTORE
@@ -223,6 +212,11 @@ struct BotCanvasView: View {
             let isFocusMain = state.focusId == state.mainPillId || state.focusId == nil
             let showOutfit = isFocusMain || state.mode != .expanded || isWardrobe
             engine.setOutfit(showOutfit ? state.resolvedOutfit : .none, animated: false)
+            if smile {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [engine] in
+                    engine.triggerEmote(.happy, duration: 2.6, silent: true)
+                }
+            }
         }
     }
 

@@ -184,7 +184,7 @@ final class OnboardingStore: ObservableObject {
 
     /// In the plan's order. The next steps join this list as they are built.
     enum Step: String, CaseIterable {
-        case wake, editors, agents, hooks, pills, services, feature, mochis, troupe
+        case wake, editors, agents, hooks, pills, services, feature, troupe
     }
 
     /// Screen 4's moments: what to plug in, the « try it » card, done.
@@ -261,7 +261,7 @@ final class OnboardingStore: ObservableObject {
         switch step {
         case .pills:   return (0.24, 0.62)
         // the feature pages: a mockup beside what to do, so Mochi waits small at the top
-        case .feature, .services, .mochis: return (0.19, 0.48)
+        case .feature, .services: return (0.19, 0.48)
         case .hooks:           return (0.32, 0.85)
         default:               return (0.38, 1)
         }
@@ -288,10 +288,8 @@ final class OnboardingStore: ObservableObject {
         if step == .hooks && next != .hooks { OnboardingCenter.shared.clearPretendApproval() }
         if next != .editors { stage.select(nil) }
         if next != .agents { stage.clearOrbs() }
-        if next != .mochis {
-            stage.sunTarget = 0
-            stage.moonTarget = 0
-        }
+        stage.sunTarget = 0
+        stage.moonTarget = 0
         // the screens with more in them need room: Mochi moves up and gets a little smaller there
         let layout = Self.heroLayout(next)
         stage.heroRatio = layout.ratio
@@ -328,8 +326,6 @@ final class OnboardingStore: ObservableObject {
             startFeatures()
         case .feature:
             advanceFeature()
-        case .mochis:
-            go(.troupe)
         case .troupe:
             finish()
         }
@@ -515,7 +511,7 @@ final class OnboardingStore: ObservableObject {
         case .feature:
             stage.placeHero()
             featureTried = false
-            guard let f = currentFeature else { go(.mochis); return }
+            guard let f = currentFeature else { go(.troupe); return }
             // no Mochi for a feature: the stage keeps the main Mochi and the four pills
             let line = f.id == "flow"
                 ? String(format: String(localized: String.LocalizationValue(f.detail)), FlowDictation.shared.key.label)
@@ -525,22 +521,6 @@ final class OnboardingStore: ObservableObject {
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(900))
                 guard step == .feature else { return }
-                ready = true
-            }
-        case .mochis:
-            stage.placeHero()
-            say(String(localized: "onboarding.mochis.intro"))
-            // a sunny day: the sun comes out from behind the notch and goes to the right
-            night = false
-            stage.moonTarget = 0
-            stage.sunTarget = 1
-            let e = epoch
-            Task { @MainActor in
-                // the ready-made Mochis come from brain; without it (Memory not set up), no page
-                let list = (try? await BrainRunner.shared.run(["mochi", "presets", "--json"], as: [BrainMochiPreset].self)) ?? []
-                guard epoch == e else { return }
-                if list.isEmpty { go(.troupe, remember: false); return }
-                presets = list
                 ready = true
             }
         case .troupe:
@@ -841,7 +821,7 @@ final class OnboardingStore: ObservableObject {
     private func startFeatures() {
         chosenFeatures = OnboardingFeature.all.map(\.id)
         featureIndex = 0
-        go(chosenFeatures.isEmpty ? .mochis : .feature)
+        go(chosenFeatures.isEmpty ? .troupe : .feature)
     }
 
     // MARK: Screen 6: one short screen per feature picked
@@ -921,60 +901,8 @@ final class OnboardingStore: ObservableObject {
             featureIndex += 1
             go(.feature)
         } else {
-            go(.mochis)
+            go(.troupe)
         }
-    }
-
-    // MARK: Screen 7: the ready-made Mochis
-
-    @Published private(set) var presets: [BrainMochiPreset] = []
-    /// Prod Watch asks for its addresses first.
-    @Published var askingURLs: BrainMochiPreset?
-    /// The one being added (brain is working).
-    @Published private(set) var hiring: String?
-    /// The ones hired on this page.
-    @Published private(set) var hired: [String] = []
-
-    /// « Hire »: the same as Coucou › Mochis (its repository or its addresses first), then its Mochi
-    /// joins the stage in its outfit. It joins the team switched off, as in the Hub.
-    func hire(_ p: BrainMochiPreset, urls: String? = nil) {
-        guard ready, step == .mochis, hiring == nil, p.added == nil else { return }
-        var args = ["mochi", "add", p.id, "--json"]
-        if p.needsRepo {
-            guard let repo = HubMochisTeamPage.pickRepository() else { return }
-            args += ["--repo", repo]
-        }
-        if p.kind == "watch" {
-            guard let urls else { askingURLs = p; return }
-            args += ["--urls", urls]
-        }
-        hiring = p.id
-        Task { @MainActor in
-            struct Reply: Decodable { let id: String?; let error: String? }
-            let r = try? await BrainRunner.shared.run(args, as: Reply.self)
-            hiring = nil
-            guard step == .mochis else { return }
-            if r == nil || r?.error != nil {
-                stage.hero.engine.triggerEmote(.annoyed, duration: 1.0, silent: true)
-                SoundEngine.shared.play("error")
-                say(r?.error ?? String(localized: "onboarding.mochis.error"))
-                return
-            }
-            hired.append(p.id)
-            presets = (try? await BrainRunner.shared.run(["mochi", "presets", "--json"], as: [BrainMochiPreset].self)) ?? presets
-            let staying = stage.staying.count
-            stage.join(color: p.color, slot: staying, of: staying + 1,
-                       outfit: Outfit(rawValue: p.outfit) ?? .none, tag: "mochi:" + p.id)
-            stage.regroup()
-            stage.hero.engine.triggerEmote(.wink, duration: 1.2, silent: true)
-            SoundEngine.shared.play("proud")
-            say(String(format: String(localized: "onboarding.mochis.hired %@"), p.name))
-        }
-    }
-
-    func leaveMochis() {
-        guard ready, step == .mochis, hiring == nil else { return }
-        go(.troupe)
     }
 
     @Published private(set) var night = false

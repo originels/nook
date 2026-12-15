@@ -28,10 +28,6 @@ struct OnboardingFeature: Identifiable, Equatable {
                   detail: "onboarding.f.notetaker.detail", color: "#3B9EFF", symbol: "record.circle"),
             .init(id: "voice", title: "OK Nook", localizedTitle: false, card: "onboarding.f.voice.card",
                   detail: "onboarding.f.voice.detail", color: "#F97316", symbol: "waveform"),
-            .init(id: "memory", title: "hub.section.memory", localizedTitle: true, card: "onboarding.f.memory.card",
-                  detail: "onboarding.f.memory.detail", color: "#22D3EE", symbol: "brain"),
-            .init(id: "mochis", title: "Mochis", localizedTitle: false, card: "onboarding.f.mochis.card",
-                  detail: "onboarding.f.mochis.detail", color: "#A78BFA", symbol: "person.2"),
         ]
         #if PHONE_LINK
         list.append(.init(id: "iphone", title: "iPhone", localizedTitle: false, card: "onboarding.f.iphone.card",
