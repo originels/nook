@@ -1446,3 +1446,4 @@ footer .facts { width: 100%; margin: 20px 0 0; }
 @media (max-width: 680px) { .mac-notch { width: 144px; margin-left: -72px; } }
 .tour-titles h2, .tour-titles h2 span { text-wrap: balance; }
 .license .nope { stroke: #77777c; stroke-width: 2.3; stroke-linecap: round; }
+.versus thead .app-icon { display: block; width: 22px; height: 22px; margin: 0 auto 4px; border-radius: 5px; }
