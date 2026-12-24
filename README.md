@@ -11,8 +11,6 @@
 
 Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC passwords & passkeys with Touch ID, swipe across clipboard, media, calendar and camera mirror, all directly from the notch.
 
-[![Downloads](https://img.shields.io/github/downloads/originels/nook/total?label=downloads&color=000000&logo=github)](https://github.com/originels/nook/releases)
-[![Stars](https://img.shields.io/github/stars/originels/nook?style=flat&label=stars&color=000000&logo=github)](https://github.com/originels/nook/stargazers)
 [![Version](https://img.shields.io/github/v/release/originels/nook?label=version&color=000000)](https://github.com/originels/nook/releases/latest)
 [![Swift 5 / SwiftUI](https://img.shields.io/badge/Swift-5%20%2F%20SwiftUI-F05138?logo=swift&logoColor=white)](https://originels.github.io/nook)
 [![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
