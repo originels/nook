@@ -21,23 +21,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build and package Nook
-        run: |
-          bash scripts/package_release.sh /tmp/nook-dist
-
-      - name: Publish GitHub Release
+      # A release made on a Mac with scripts/release.sh is already there, with Nook.zip.sig:
+      # its files are never replaced, or the signed update would stop matching.
+      - name: Check for an existing release
+        id: existing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
-          gh release create "$TAG" \
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already published: nothing to do."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and package Nook
+        if: steps.existing.outputs.found == 'false'
+        run: |
+          bash scripts/package_release.sh /tmp/nook-dist
+
+      - name: Publish GitHub Release
+        if: steps.existing.outputs.found == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.existing.outputs.tag }}" \
             /tmp/nook-dist/Nook.dmg \
             /tmp/nook-dist/Nook.zip \
             /tmp/nook-dist/checksums.txt \
-            --title "Nook $TAG" \
-            --generate-notes || \
-          gh release upload "$TAG" \
-            /tmp/nook-dist/Nook.dmg \
-            /tmp/nook-dist/Nook.zip \
-            /tmp/nook-dist/checksums.txt \
-            --clobber
+            --title "Nook ${{ steps.existing.outputs.tag }}" \
+            --generate-notes
