@@ -64,7 +64,7 @@ final class LockScreenNotch {
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 3)
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-        panel.contentView = NSHostingView(rootView: LockedNotchView(state: state, motion: motion).preferredColorScheme(.dark))
+        panel.contentView = NSHostingView(rootView: LockedNotchView(state: state, motion: motion).preferredColorScheme(.dark).liveLanguage())
         panel.orderFrontRegardless()
         if space == 0 { space = calls.makeSpace() }
         guard space != 0, calls.move(window: panel.windowNumber, to: space) else {

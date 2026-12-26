@@ -37,9 +37,9 @@ final class OnboardingCenter: NSObject, NSWindowDelegate {
         let s = AppState.shared
         guard !HookServer.shared.hasRealPendingApproval, s.pendingApproval == nil else { return false }
         SoundEngine.shared.play("approval")
-        s.pendingApproval = ApprovalInfo(sessionId: Self.pretendSession, tool: "Bash", command: "echo \"Coucou!\"",
-                                         inputKey: #"{"command":"echo \"Coucou!\""}"#, pillId: pill ?? s.mainPillId,
-                                         projectName: "Coucou")
+        s.pendingApproval = ApprovalInfo(sessionId: Self.pretendSession, tool: "Bash", command: "echo \"Hello!\"",
+                                         inputKey: #"{"command":"echo \"Hello!\""}"#, pillId: pill ?? s.mainPillId,
+                                         projectName: "Nook")
         s.isPinned = true
         NotificationCenter.default.post(name: .hookExpand, object: IslandView.approval)
         return true
@@ -130,7 +130,7 @@ final class OnboardingCenter: NSObject, NSWindowDelegate {
         let win = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                            styleMask: [.titled, .closable, .fullSizeContentView],
                            backing: .buffered, defer: false)
-        win.title = "Coucou"
+        win.title = "Nook"
         win.titlebarAppearsTransparent = true
         win.titleVisibility = .hidden
         win.isMovableByWindowBackground = true

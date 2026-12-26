@@ -3,7 +3,7 @@ import AppKit
 import SwiftUI
 
 /// Hides the menu bar icons you do not want to see. The work is done by a small program inside Nook
-/// (MenuBar/, from Frost), which only runs while this is on: it starts with Nook, and the icons come
+/// (MenuBar/), which only runs while this is on: it starts with Nook, and the icons come
 /// back as soon as it stops.
 @MainActor
 final class MenuBarManager: ObservableObject {
@@ -55,7 +55,7 @@ final class MenuBarManager: ObservableObject {
     }
 
     private func run() {
-        guard process == nil, let program = Self.program else { return }
+        guard process == nil, PluginRegistry.shared.isInstalled("menubar"), let program = Self.program else { return }
         let process = Process(), toProgram = Pipe(), fromProgram = Pipe()
         process.executableURL = program
         process.standardInput = toProgram

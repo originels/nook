@@ -43,6 +43,8 @@ struct LiveSession: Identifiable, Equatable {
     var lastActive: Date
     /// What it did last, oldest first.
     var items: [LiveItem] = []
+    /// The steps the AI set itself, when it keeps a list (AgentPlan).
+    var plan: [PlanStep] = []
 
     var provider: AIProviderID? { LiveCodeFeed.provider(for: pill) }
     /// A command typed in a terminal or started by an app, not by an agent.
@@ -168,6 +170,8 @@ final class LiveCodeFeed: ObservableObject {
             session.passed = []
             session.isWorking = true
             session.items = []
+            // A list all done belonged to the last request.
+            if session.plan.allSatisfy({ $0.status == .done }) { session.plan = [] }
             // Not the notes an app slips in as if the user had typed them.
             if let prompt = payload["prompt"] as? String, !prompt.isEmpty, !prompt.hasPrefix("<") {
                 session.items = [item(.prompt, tr("Ta demande"), LiveActivity.lines(prompt))]
@@ -177,6 +181,7 @@ final class LiveCodeFeed: ObservableObject {
             if let step = LiveStep(tool: tool) { session.reach(step) }
             session.isWorking = true
             let input = AgentEdits.toolInput(payload)
+            AgentPlan.apply(tool: tool, input: input, to: &session.plan)
             if let start = LiveActivity.start(tool: tool, input: input) {
                 var new = item(start.kind, start.title, LiveActivity.lines(start.text))
                 new.path = start.path.isEmpty || start.path.hasPrefix("/") || cwd.isEmpty ? start.path : "\(cwd)/\(start.path)"

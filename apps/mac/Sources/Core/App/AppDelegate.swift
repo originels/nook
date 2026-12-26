@@ -17,6 +17,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var updateHintWatch: AnyCancellable?
     #endif
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // Before any text is drawn: Nook's language can then change without relaunching.
+        _ = LiveLanguage.shared
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Ignore SIGPIPE — prevents crash when nb-hook closes socket before we write response
         signal(SIGPIPE, SIG_IGN)
@@ -26,6 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         // Warm up Keychain cache on main thread BEFORE any poller or view touches it
         _ = KeychainStore.shared
+        // Which plugins are installed and which of their features may run
+        _ = PluginRegistry.shared
         // Mark runs cleanly in background (accessory) until the user opens the Hub window
         #if APPSTORE
         NSApp.setActivationPolicy(.accessory)
@@ -53,8 +60,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = FeatureConfigManager.shared
         _ = ScreenShareManager.shared
         _ = ReplayBufferManager.shared
-        _ = LocalLLMService.shared
         _ = AIUsageManager.shared
+        // Stops a plugin's work the moment it is removed, wakes it when it is added
+        PluginLifecycle.shared.start()
         FeatureConfigManager.shared.syncEnabledModulesOnStartup()
         SystemMonitorManager.shared.runAutoLaunchOnStartupIfNeeded()
 
@@ -71,20 +79,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MachineVitals.shared.start()
         #if !APPSTORE
         // ClipboardManager.shared owns pasteboard history; avoid duplicate ClipKeeper polling.
-        #if PHONE_LINK
-        CloudProbe.shared.startIfEnabled()
-        #endif
-        AndroidLinkService.shared.startIfEnabled()
         if NookTouchBar.isAvailable {
             NotificationCenter.default.addObserver(self, selector: #selector(openNotchPage), name: .nookOpenNotch, object: nil)
             NookTouchBar.shared.start()
         }
         #endif
 
-        if !FeatureConfigManager.shared.hasCompletedSetup {
+        // `-nook.showInstaller YES` at launch shows the installer again, without forgetting setup.
+        if UserDefaults.standard.bool(forKey: "nook.showInstaller") {
+            #if !APPSTORE
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { PluginInstallerController.shared.show() }
+            #endif
+        } else if !FeatureConfigManager.shared.hasCompletedSetup {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
                 #if !APPSTORE
-                FlowHubController.shared.show(.setupPermissions)
+                // Choose the plugins, give their permissions, install: before anything else.
+                PluginInstallerController.shared.show()
                 #else
                 MarkWelcomeController.shared.show()
                 #endif
@@ -110,9 +120,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MenuBarManager.shared.stop()
         NoteTaker.shared.shutdown()
         SystemMute.shared.releaseNow()
+        // A checked update waiting: it takes this Nook's place for the next launch.
+        MacUpdater.shared.installOnQuit()
         #endif
         DemoEngine.shared.stop()
         HotKeyCenter.shared.unregisterAll()
+    }
+
+    /// The Dock's Quitter while the Hub is open closes the Hub only. A quit from the menu bar,
+    /// an update, or the Mac logging out still quits.
+    private var hubClosedByQuit = Date.distantPast
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        #if !APPSTORE
+        if let event = NSAppleEventManager.shared().currentAppleEvent,
+           event.eventClass == AEEventClass(kCoreEventClass), event.eventID == AEEventID(kAEQuitApplication),
+           event.attributeDescriptor(forKeyword: AEKeyword(kAEQuitReason)) == nil,
+           FlowHubController.shared.isWindowVisible,
+           Date().timeIntervalSince(hubClosedByQuit) > 10 {
+            // A second Quitter right after: that one quits.
+            hubClosedByQuit = Date()
+            FlowHubController.shared.hide()
+            return .terminateCancel
+        }
+        #endif
+        return .terminateNow
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -147,7 +179,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add(tr("Accueil Encoche (%1$@)", FeatureConfigManager.shared.displayAvatarName), #selector(openIsland))
         add("Nook Hub — Flow", #selector(openFlowHub))
         add("Nook Hub — Notetaker", #selector(openFlowNotes))
-        add(tr("Connecter Téléphone…"), #selector(openPhoneDevices))
         add(NoteTaker.shared.isRecording ? tr("Arrêter enregistrement appel") : tr("Enregistrer un appel"),
             #selector(toggleCallRecording))
         menu.addItem(.separator())
@@ -158,21 +189,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openFlowHub() {
         if AppState.shared.mode == .expanded { islandController?.collapse() }
-        FlowHubController.shared.show(.dictation)
+        FlowHubController.shared.show(.explorer)
     }
 
     @objc private func openFlowNotes() {
         FlowHubController.shared.show(.notes)
-    }
-
-    @objc private func openMochiRoomHub() {
-        if AppState.shared.mode == .expanded { islandController?.collapse() }
-        FlowHubController.shared.show(.room)
-    }
-
-    @objc private func openPhoneDevices() {
-        if AppState.shared.mode == .expanded { islandController?.collapse() }
-        FlowHubController.shared.show(.devices)
     }
 
     @objc private func toggleCallRecording() {
@@ -196,6 +217,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         button.image?.accessibilityDescription = "Nook"
         button.image?.isTemplate = true
 
+        buildStatusMenu()
+
+        #if !APPSTORE
+        updateHintWatch = MacUpdater.shared.$hintActive
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] on in
+                MainActor.assumeIsolated { self?.setMenuBarUpdateHint(on) }
+            }
+        #endif
+    }
+
+    /// The menu under Nook's icon, in the app's language (built again when the language changes).
+    func buildStatusMenu() {
         let menu = NSMenu()
         menu.delegate = self
 
@@ -214,13 +249,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if !APPSTORE
         menu.addItem(.sectionHeader(title: tr("Nook App (Hub complet)")))
         menu.addItem(withTitle: tr("Ouvrir Nook Hub"), action: #selector(openFlowHub), keyEquivalent: "")
-        menu.addItem(withTitle: tr("Nook IA & Traduction"), action: #selector(openHubAI), keyEquivalent: "")
+        menu.addItem(withTitle: tr("Usage IA & Traduction"), action: #selector(openHubAI), keyEquivalent: "")
         menu.addItem(withTitle: tr("Presse-papier & Notes"), action: #selector(openHubClipboardNotes), keyEquivalent: "")
         menu.addItem(withTitle: tr("Captures & Clips Vidéo"), action: #selector(openHubCaptures), keyEquivalent: "")
         menu.addItem(withTitle: "Audio Studio", action: #selector(openHubAudio), keyEquivalent: "")
         menu.addItem(withTitle: tr("Mots de passe"), action: #selector(openHubKeePass), keyEquivalent: "")
         menu.addItem(withTitle: tr("Système & Cleaner"), action: #selector(openHubDevSystem), keyEquivalent: "")
-        menu.addItem(withTitle: tr("Téléphone & Mail"), action: #selector(openPhoneDevices), keyEquivalent: "")
         menu.addItem(.separator())
         #endif
 
@@ -265,15 +299,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: tr("Quitter Nook"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         statusItem?.menu = menu
-
-        #if !APPSTORE
-        updateHintWatch = MacUpdater.shared.$hintActive
-            .removeDuplicates()
-            .receive(on: RunLoop.main)
-            .sink { [weak self] on in
-                MainActor.assumeIsolated { self?.setMenuBarUpdateHint(on) }
-            }
-        #endif
     }
 
     #if !APPSTORE
@@ -534,6 +559,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         FaceUnlockManager.shared.start()
         LockScreenNotch.shared.start()
         MacUpdater.shared.start()
+        // New plugin versions on GitHub, signed with the same key as Nook's updates.
+        PluginStore.shared.start()
         ClaudeDesktopChatWatcher.shared.start()
         #endif
     }

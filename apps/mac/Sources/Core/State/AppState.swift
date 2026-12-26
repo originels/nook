@@ -70,7 +70,7 @@ final class AppState: ObservableObject {
     ]
 
     var isInteractiveInputView: Bool {
-        let interactive: Set<IslandView> = [.menuGrid, .overview, .prompt, .keepass, .passkeyPrompt, .clipboard, .notes, .quickTranslate, .activity, .settings, .audioMixer, .audioDevices, .audioEQ, .replayClip, .systemOverview, .mail, .launch, .capture]
+        let interactive: Set<IslandView> = [.menuGrid, .overview, .prompt, .keepass, .passkeyPrompt, .clipboard, .notes, .quickTranslate, .stocks, .shelf, .weather, .activity, .settings, .audioMixer, .audioDevices, .audioEQ, .replayClip, .systemOverview, .mail, .launch, .capture]
         if interactive.contains(view) { return true }
         if isSplitMode && interactive.contains(secondaryView) { return true }
         return false
@@ -155,9 +155,7 @@ final class AppState: ObservableObject {
         pillOutfits = next
     }
     /// What a pill's Mochi wears (a session's own pill wears its client's).
-    func pillOutfit(for id: String) -> Outfit {
-        pillOutfits[PillCatalog.basePillId(id)] ?? .none
-    }
+    func pillOutfit(for id: String) -> Outfit { .none }
     /// Picks a colour for a pill's Mochi; nil, or the pill's own catalog colour, goes back to the default.
     func setPillColor(_ id: String, _ hex: String?) {
         guard let def = PillCatalog.definition(for: id) else { return }
@@ -168,7 +166,9 @@ final class AppState: ObservableObject {
     // Per-day seasonal cache — read on every Mochi frame: valid until the next midnight,
     // so a frame costs one date comparison instead of calendar math.
     private var _seasonalCache: (validUntil: Date, outfit: Outfit)?
-    var resolvedOutfit: Outfit {
+    /// Mark's outfit can no longer be changed: he wears nothing.
+    var resolvedOutfit: Outfit { .none }
+    private var formerResolvedOutfit: Outfit {
         if let preview = wardrobePreviewOutfit { return preview }
         guard mochiOutfitSelection == .auto else { return mochiOutfitSelection }
         let now = Date()
@@ -366,11 +366,7 @@ final class AppState: ObservableObject {
     }
 
     // Selected app language ("" = System, else BCP-47 code e.g. "fr")
-    @Published var appLanguage: String = {
-        let bundleId = Bundle.main.bundleIdentifier ?? "io.github.originels.nook"
-        let langs = UserDefaults.standard.persistentDomain(forName: bundleId)?["AppleLanguages"] as? [String]
-        return langs?.first ?? ""
-    }() {
+    @Published var appLanguage: String = AppState.storedLanguage {
         didSet {
             let bundleId = Bundle.main.bundleIdentifier ?? "io.github.originels.nook"
             var domain = UserDefaults.standard.persistentDomain(forName: bundleId) ?? [:]
@@ -383,7 +379,15 @@ final class AppState: ObservableObject {
             }
             UserDefaults.standard.setPersistentDomain(domain, forName: bundleId)
             UserDefaults.standard.synchronize()
+            LiveLanguage.shared.apply(appLanguage)
         }
+    }
+
+    /// The language picked in Nook's settings ("" = the Mac's), as saved for the next launch.
+    nonisolated static var storedLanguage: String {
+        let bundleId = Bundle.main.bundleIdentifier ?? "io.github.originels.nook"
+        let langs = UserDefaults.standard.persistentDomain(forName: bundleId)?["AppleLanguages"] as? [String]
+        return langs?.first ?? ""
     }
 
     @Published var aiCompletionSoundEnabled: Bool = UserDefaults.standard.object(forKey: "nook.ai.completionSoundEnabled") as? Bool ?? true {

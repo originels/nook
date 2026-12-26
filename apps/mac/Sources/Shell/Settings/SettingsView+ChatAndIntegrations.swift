@@ -368,23 +368,6 @@ extension SettingsView {
                             colorPalettePill = nil
                         }
                     )
-                    Divider()
-                    // its outfit, worn in the pill and on Mochi when the pill is open
-                    HStack(spacing: 8) {
-                        Text(String(localized: "hub.mochis.look-outfit"))
-                            .font(.system(size: 12))
-                            .foregroundColor(.secondary)
-                        Picker("", selection: Binding(
-                            get: { state.pillOutfits[def.id] ?? .none },
-                            set: { state.setPillOutfit(def.id, $0) }
-                        )) {
-                            ForEach(PillOutfits.choices, id: \.rawValue) { o in
-                                Text(o.displayName).tag(o)
-                            }
-                        }
-                        .labelsHidden()
-                        .fixedSize()
-                    }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 10)
                 }

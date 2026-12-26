@@ -8,11 +8,14 @@ DIST_DIR="/tmp/nook-release-$VERSION"
 PUBLIC_REPO="${NOOK_PUBLIC_REPO:-originels/nook}"
 
 bash "$REPO_ROOT/scripts/package_release.sh" "$DIST_DIR"
+# Nook installs an update only when Nook.zip matches this signature (key in the macOS Keychain).
+bash "$REPO_ROOT/scripts/sign_release.sh" --file "$DIST_DIR/Nook.zip"
 
 echo "→ Publishing release v$VERSION to $PUBLIC_REPO..."
 gh release create "v$VERSION" \
   "$DIST_DIR/Nook.dmg" \
   "$DIST_DIR/Nook.zip" \
+  "$DIST_DIR/Nook.zip.sig" \
   "$DIST_DIR/checksums.txt" \
   --repo "$PUBLIC_REPO" \
   --title "Nook v$VERSION" \

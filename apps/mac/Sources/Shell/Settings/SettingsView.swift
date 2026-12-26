@@ -148,12 +148,6 @@ struct SettingsView: View {
     }
     // Active pills: the pill whose colour palette is open, if any
     @State var colorPalettePill: String? = nil
-    #if PHONE_LINK
-    @AppStorage("iPhoneSyncEnabled") var iPhoneSyncEnabled = false
-    @AppStorage("iPhoneLiveActivityEnabled") var iPhoneLiveActivityEnabled = false
-    @AppStorage(LiveActivityRelay.unlockedKey) var iPhoneLiveActivityWhileUnlocked = false
-    @AppStorage("iPhoneInstructionsEnabled") var iPhoneInstructionsEnabled = false
-    #endif
     @AppStorage(ClaudeHost.terminalCardsKey) var terminalCardsEnabled = true
     @State var customSoundCount = SoundEngine.shared.customized.count
 

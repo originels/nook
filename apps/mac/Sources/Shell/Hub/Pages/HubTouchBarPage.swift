@@ -11,7 +11,7 @@ struct HubTouchBarPage: View {
     @State private var link = ""
     @State private var width: CGFloat = 0
 
-    private static let pages: [IslandView] = IslandView.notchMainTabs + [.notes, .quickTranslate]
+    private static let pages: [IslandView] = IslandView.notchMainTabs + [.notes, .quickTranslate, .stocks, .shelf, .weather]
 
     var body: some View {
         HubPageScaffold(title: "Touch Bar", subtitle: tr("Choisis ce que Nook y affiche et dans quel ordre.")) {

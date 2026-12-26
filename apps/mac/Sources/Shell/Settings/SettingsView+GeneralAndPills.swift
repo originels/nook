@@ -260,6 +260,9 @@ extension SettingsView {
         }
 
         if shows("general.app") {
+        CompanionNameSection()
+            .settingsAnchor("general.companion")
+
         GroupBox("Startup") {
             Toggle("Launch at Mac startup", isOn: $launchAtStartup)
                 .onChange(of: launchAtStartup) { _, on in toggleStartup(on) }
@@ -306,6 +309,8 @@ extension SettingsView {
                     }
                     UserDefaults.standard.synchronize()
                 }
+                // The GitHub build changes language at once (LiveLanguage).
+                #if APPSTORE
                 HStack(spacing: 8) {
                     Button(String(localized: "Restart Nook")) {
                         #if APPSTORE
@@ -331,74 +336,11 @@ extension SettingsView {
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
-            }
-            .padding(6)
-        }
-            .settingsAnchor("general.language")
-        }
-
-        if shows("general.devices") {
-        #if PHONE_LINK
-        GroupBox("iPhone") {
-            VStack(alignment: .leading, spacing: 6) {
-                Toggle(String(localized: "iphone.sync.toggle"), isOn: $iPhoneSyncEnabled)
-                    .onChange(of: iPhoneSyncEnabled) { _, on in CloudProbe.shared.setEnabled(on) }
-                Text(String(localized: "iphone.sync.description"))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Toggle(String(localized: "iphone.live-activity.toggle"), isOn: $iPhoneLiveActivityEnabled)
-                    .disabled(!iPhoneSyncEnabled)
-                    .onChange(of: iPhoneLiveActivityEnabled) { _, on in LiveActivityRelay.shared.setEnabled(on) }
-                Toggle(String(localized: "iphone.live-activity.unlocked"), isOn: $iPhoneLiveActivityWhileUnlocked)
-                    .disabled(!iPhoneSyncEnabled || !iPhoneLiveActivityEnabled)
-                    .padding(.leading, 18)
-                    .onChange(of: iPhoneLiveActivityWhileUnlocked) { _, on in LiveActivityRelay.shared.setWhileUnlocked(on) }
-                Text(String(localized: "iphone.live-activity.description"))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                #if !APPSTORE
-                Toggle(String(localized: "iphone.instruction.toggle"), isOn: $iPhoneInstructionsEnabled)
-                    .disabled(!iPhoneSyncEnabled)
-                    .onChange(of: iPhoneInstructionsEnabled) { _, on in InstructionRunner.shared.setEnabled(on) }
-                Text(String(localized: "iphone.instruction.description"))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
                 #endif
             }
             .padding(6)
         }
-            .settingsAnchor("general.iphone")
-        #else
-        GroupBox(tr("iPhone / Android — Connexion rapide")) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(tr("• Android (Wi-Fi local + QR code) : installez Coucou-Android-0.6.0.apk sur Android 11+, activez le toggle ci-dessous puis scannez le QR code."))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) {
-                    Button(tr("Releases Nook sur GitHub")) {
-                        if let url = URL(string: "https://github.com/originels/nook/releases") {
-                            NSWorkspace.shared.open(url)
-                        }
-                    }
-                }
-                Text(tr("Note iPhone (TestFlight / Dynamic Island) : la synchro iCloud CloudKit native nécessite un compte Apple Developer signé avec le même conteneur iCloud sur Mac + iPhone dans Xcode."))
-                    .font(.system(size: 10.5))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(6)
-        }
-            .settingsAnchor("general.iphone")
-        #endif
-
-        #if !APPSTORE
-        AndroidLinkSettingsBox()
-            .settingsAnchor("general.android")
-        #endif
+            .settingsAnchor("general.language")
         }
     }
 
@@ -450,4 +392,28 @@ extension SettingsView {
     }
 
 
+}
+
+
+/// The companion's name, shown in the closed notch and the menus.
+private struct CompanionNameSection: View {
+    @ObservedObject private var config = FeatureConfigManager.shared
+
+    var body: some View {
+        GroupBox(tr("Compagnon")) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(tr("Nom"))
+                    Text(tr("Affiché dans l’encoche au repos et dans les menus."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                TextField("Mark", text: $config.avatarName)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 140)
+            }
+            .padding(6)
+        }
+    }
 }

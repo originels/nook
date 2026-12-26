@@ -8,7 +8,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
     case toggleIsland
     case toggleClipboard
     case toggleKeePass
-    case togglePrompt
     case toggleNotes
     case toggleAudio
     case toggleMicMute
@@ -26,7 +25,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
         case .toggleIsland:    return tr("Ouvrir / Fermer Nook")
         case .toggleClipboard: return tr("Presse-papier")
         case .toggleKeePass:   return tr("Mots de passe")
-        case .togglePrompt:    return tr("Nook IA")
         case .toggleNotes:     return tr("Bloc-notes")
         case .toggleAudio:     return tr("Mixeur Audio")
         case .toggleMicMute:   return tr("Couper / Activer Micro")
@@ -44,7 +42,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
         case .toggleIsland:    return tr("Affiche ou replie l'encoche principale")
         case .toggleClipboard: return tr("Ouvre directement l'historique presse-papier")
         case .toggleKeePass:   return tr("Accès rapide à vos mots de passe et identifiants")
-        case .togglePrompt:    return tr("Ouvre Nook IA avec le contexte actif")
         case .toggleNotes:     return tr("Ouvre le bloc-notes Markdown et checklists")
         case .toggleAudio:     return tr("Ouvre le mixeur audio par app, sorties et EQ")
         case .toggleMicMute:   return tr("Coupe ou réactive le microphone par défaut")
@@ -62,7 +59,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
         case .toggleIsland:    return "macwindow"
         case .toggleClipboard: return "doc.on.clipboard"
         case .toggleKeePass:   return "lock.fill"
-        case .togglePrompt:    return "bubble.left.fill"
         case .toggleNotes:     return "note.text"
         case .toggleAudio:     return "waveform"
         case .toggleMicMute:   return "mic.slash.fill"
@@ -80,7 +76,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
         case .toggleIsland:    return .overview
         case .toggleClipboard: return .clipboard
         case .toggleKeePass:   return .keepass
-        case .togglePrompt:    return .prompt
         case .toggleNotes:     return .notes
         case .toggleAudio:     return .audioMixer
         case .toggleActivity:  return .activity
@@ -100,8 +95,6 @@ enum MarkShortcutAction: String, CaseIterable, Codable, Identifiable {
             return ShortcutBinding(enabled: true, modifiers: cmdShift, keyCode: ShortcutBinding.keyCode(for: "v", fallback: 9))
         case .toggleKeePass:
             return ShortcutBinding(enabled: true, modifiers: cmdShift, keyCode: ShortcutBinding.keyCode(for: "k", fallback: 40))
-        case .togglePrompt:
-            return ShortcutBinding(enabled: true, modifiers: cmdShift, keyCode: ShortcutBinding.keyCode(for: "i", fallback: 34))
         case .toggleNotes:
             return ShortcutBinding(enabled: true, modifiers: cmdShift, keyCode: ShortcutBinding.keyCode(for: "m", fallback: 41))
         case .toggleAudio:

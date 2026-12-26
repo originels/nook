@@ -62,6 +62,13 @@ enum IslandPlacement: String, CaseIterable, Sendable {
     /// The notch closed on the left or the right edge.
     static let sideSize = CGSize(width: 42, height: 100)
     static let edgeFlare: CGFloat = 10
+    /// At the bottom of the screen it floats: this far above the edge.
+    static let floatGap: CGFloat = 10
+    /// The Dock at the bottom of the screen: how far its bar is from the edge, and its height.
+    /// The closed notch at the bottom takes the same, so it sits beside the Dock like one of it.
+    nonisolated(unsafe) static var dockBar: (gap: CGFloat, height: CGFloat)?
+    /// The gap and the height of the closed notch at the bottom.
+    static var bottomGap: CGFloat { dockBar?.gap ?? floatGap }
     private static let edgeMargin: CGFloat = 8
 
     /// Open on a side edge, the buttons of the top strip are in two columns, in the middle of its left
@@ -107,7 +114,7 @@ enum IslandPlacement: String, CaseIterable, Sendable {
         case .left:   CGPoint(x: screen.minX, y: y)
         case .right:  CGPoint(x: screen.maxX - size.width, y: y)
         }
-        return CGRect(origin: origin, size: size)
+        return CGRect(origin: origin, size: size).offsetBy(dx: 0, dy: spot.edge == .bottom ? bottomGap : 0)
     }
 
     private static func edgePanelOrigin(_ panel: CGSize) -> CGPoint {

@@ -100,6 +100,13 @@ final class AudioManager: ObservableObject {
         }
     }
 
+    /// The Audio plugin was removed: every app's sound goes back to normal. The list of
+    /// apps playing (and the levels) keeps running for Musique and the rest of Nook.
+    func releaseTapsForPlugin() {
+        for tap in taps.values { tap.invalidate() }
+        taps.removeAll()
+    }
+
     func teardownAllTaps() {
         processPollTimer?.invalidate()
         processPollTimer = nil
@@ -572,6 +579,8 @@ final class AudioManager: ObservableObject {
 
     private func ensureTapIfNeeded(for app: AudioAppInfo) {
         let key = app.persistenceKey
+        // The Audio plugin: removed, no app's sound is touched.
+        guard PluginRegistry.shared.isInstalled("audio") else { return }
         guard !isFineTuneRunning, !store.ignoredKeys.contains(key), taps[app.pid] == nil else { return }
         guard kill(app.pid, 0) == 0 else { return }
         let appCfg = settings(forKey: key)

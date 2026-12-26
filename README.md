@@ -127,8 +127,8 @@ Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC pas
 ### Nook Hub
 - One place for modules, shortcuts, voice, privacy, devices and agent settings
 - Guided setup with a macOS permission checklist
-- App in English, French, German and Spanish
-- In-app updates
+- App in English, French, German and Spanish, switched without relaunching
+- In-app updates from GitHub, signed (see below)
 
 ---
 
@@ -150,6 +150,13 @@ Monitor AI quotas live, control per-app audio & 10-band EQ, unlock KeePassXC pas
 ```bash
 curl -fsSL https://originels.github.io/nook/install.sh | bash
 ```
+
+### Updates
+
+- **Automatic (default):** Nook downloads the new version on its own and installs it when you quit. A **Relaunch** button installs it right away.
+- **Off:** Nook only says "Nook X is available", with an **Update** button. The setting is in the Hub, under Settings, App.
+- **Security:** Nook only installs a release whose `Nook.zip` matches `Nook.zip.sig`, signed with the developer's key. A file changed on the way is refused.
+- **Privacy:** to check for a new version, Nook asks GitHub. GitHub sees your Mac's IP address, nothing about you or what you do in Nook.
 
 ---
 

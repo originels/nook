@@ -47,11 +47,13 @@ struct NotchPositionMenu: View {
     }
 }
 
-/// The notch's shape, turned towards the edge it hangs from.
+/// The notch's shape, turned towards the edge it hangs from. At the bottom of the screen it floats a
+/// little above the edge: a pill instead, its four corners rounded the same.
 struct EdgeNotchShape: Shape {
     var edge: NotchSpot.Edge
     var flare: CGFloat
     var corner: CGFloat
+    var floating = true
 
     var animatableData: AnimatablePair<CGFloat, CGFloat> {
         get { .init(flare, corner) }
@@ -59,6 +61,10 @@ struct EdgeNotchShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
+        if floating && edge == .bottom {
+            let r = min(corner, rect.width / 2, rect.height / 2)
+            return Path(roundedRect: rect, cornerRadius: r, style: .continuous)
+        }
         let side = edge == .left || edge == .right
         let size = side ? CGSize(width: rect.height, height: rect.width) : rect.size
         let notch = NookNotchShape(topCornerRadius: flare, bottomCornerRadius: corner).path(in: CGRect(origin: .zero, size: size))

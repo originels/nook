@@ -134,7 +134,7 @@ final class NookTouchBar: NSObject, ObservableObject, NSTouchBarDelegate {
     private var hiding: NSKeyValueObservation?
 
     func start() {
-        guard Self.isAvailable, isOn, tray == nil, let system = SystemTouchBar.shared else { return }
+        guard Self.isAvailable, isOn, tray == nil, PluginRegistry.shared.isInstalled("touchbar"), let system = SystemTouchBar.shared else { return }
         let item = NSCustomTouchBarItem(identifier: .nookMark)
         let button = NSButton(image: Self.markIcon, target: self, action: #selector(open))
         button.setAccessibilityLabel("Nook")

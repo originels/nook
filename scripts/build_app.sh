@@ -98,21 +98,21 @@ if [[ -f "$PROJ_DIR/Proxy/kpxc_proxy.swift" ]]; then
     -o "$MACOS_DIR/nook-kpxc-proxy"
 fi
 
-# The menu bar helper (from Frost, MIT): its own small app, for macOS 26 and later
+# The menu bar helper (MIT, see MenuBar/LICENSE): its own small app, for macOS 26 and later
 MENUBAR_DIR="$PROJ_DIR/MenuBar"
 HELPER="$CONTENTS_DIR/Helpers/NookMenuBar.app"
-FROST_LIB="$BUILD_DIR/FrostCore"
-mkdir -p "$HELPER/Contents/MacOS" "$HELPER/Contents/Resources" "$FROST_LIB"
-FROST_FILES=(); while IFS= read -r -d '' f; do FROST_FILES+=("$f"); done < <(find "$MENUBAR_DIR/FrostCore" -name "*.swift" -print0 | sort -z)
-HELPER_FILES=(); while IFS= read -r -d '' f; do HELPER_FILES+=("$f"); done < <(find "$MENUBAR_DIR/Frost" "$MENUBAR_DIR/App" -name "*.swift" -print0 | sort -z)
+CORE_LIB="$BUILD_DIR/MenuBarCore"
+mkdir -p "$HELPER/Contents/MacOS" "$HELPER/Contents/Resources" "$CORE_LIB"
+CORE_FILES=(); while IFS= read -r -d '' f; do CORE_FILES+=("$f"); done < <(find "$MENUBAR_DIR/MenuBarCore" -name "*.swift" -print0 | sort -z)
+HELPER_FILES=(); while IFS= read -r -d '' f; do HELPER_FILES+=("$f"); done < <(find "$MENUBAR_DIR/Helper" "$MENUBAR_DIR/App" -name "*.swift" -print0 | sort -z)
 swiftc -emit-module -emit-library -static -O -whole-module-optimization -parse-as-library \
-  -module-name FrostCore -target arm64-apple-macos26.0 -swift-version 6 "${FROST_FILES[@]}" \
-  -emit-module-path "$FROST_LIB/FrostCore.swiftmodule" -o "$FROST_LIB/libFrostCore.a"
+  -module-name MenuBarCore -target arm64-apple-macos26.0 -swift-version 6 "${CORE_FILES[@]}" \
+  -emit-module-path "$CORE_LIB/MenuBarCore.swiftmodule" -o "$CORE_LIB/libMenuBarCore.a"
 swiftc -O -whole-module-optimization -parse-as-library \
-  -module-name NookMenuBar -target arm64-apple-macos26.0 -swift-version 6 -I "$FROST_LIB" -L "$FROST_LIB" -lFrostCore \
+  -module-name NookMenuBar -target arm64-apple-macos26.0 -swift-version 6 -I "$CORE_LIB" -L "$CORE_LIB" -lMenuBarCore \
   "${HELPER_FILES[@]}" "$PROJ_DIR/Sources/Features/Productivity/MenuBar/MenuBarMessages.swift" -o "$HELPER/Contents/MacOS/NookMenuBar"
 cp "$MENUBAR_DIR/Resources/Info.plist" "$HELPER/Contents/Info.plist"
-cp -R "$MENUBAR_DIR/Resources/fr.lproj" "$MENUBAR_DIR/Resources/en.lproj" "$MENUBAR_DIR/LICENSE-Frost" "$HELPER/Contents/Resources/"
+cp -R "$MENUBAR_DIR/Resources/fr.lproj" "$MENUBAR_DIR/Resources/en.lproj" "$MENUBAR_DIR/LICENSE" "$HELPER/Contents/Resources/"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" -c "Set :CFBundleVersion $BUILD" "$HELPER/Contents/Info.plist"
 
 # Generate Info.plist with resolved variables
@@ -137,13 +137,6 @@ if [[ -d "$PROJ_DIR/Resources/Hooks" ]]; then
 fi
 if [[ -f "$PROJ_DIR/Resources/whats-new.json" ]]; then
   cp "$PROJ_DIR/Resources/whats-new.json" "$RESOURCES_DIR/whats-new.json"
-fi
-
-# Copy Room assets directly into Resources/Room (used without actool)
-ROOM_SRC="$PROJ_DIR/Assets.xcassets/Room"
-if [[ -d "$ROOM_SRC" ]]; then
-  mkdir -p "$RESOURCES_DIR/Room"
-  find "$ROOM_SRC" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.svg" \) -exec cp {} "$RESOURCES_DIR/Room/" \;
 fi
 
 # Convert Localizable.xcstrings and InfoPlist.xcstrings (macOS permission texts) into .lproj bundles

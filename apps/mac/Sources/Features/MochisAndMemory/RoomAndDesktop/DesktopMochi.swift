@@ -634,14 +634,6 @@ final class DesktopMochiController {
             }
         }
 
-        rightClickMonitor = NSEvent.addLocalMonitorForEvents(matching: .rightMouseDown) { [weak self] event in
-            guard let self else { return event }
-            MainActor.assumeIsolated {
-                guard event.window === self.panel else { return }
-                NotificationCenter.default.post(name: .openWardrobeFromDesktop, object: nil)
-            }
-            return event
-        }
     }
 
     // MARK: - Click / drag helpers

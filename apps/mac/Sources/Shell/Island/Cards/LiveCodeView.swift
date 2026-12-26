@@ -66,7 +66,7 @@ struct LiveCodeView: View {
         if let approval = state.pendingApproval {
             ApprovalBlock(approval: approval).id(approval.id)
         } else {
-            LiveEditor(items: session?.items ?? [], isWorking: session?.isWorking == true, picked: $picked)
+            LiveEditor(items: session?.items ?? [], isWorking: session?.isWorking == true, pill: session?.pill ?? "", picked: $picked)
                 .id(session?.id)
         }
     }
@@ -89,6 +89,7 @@ struct LiveCodeView: View {
             }
             Spacer(minLength: 4)
             if let item = pickedItem(session) { LiveActionRow(item: item) }
+            else if let session, !session.plan.isEmpty { PlanLine(plan: session.plan) }
             else if let session, !session.isPlainCommand, let step = session.step { LiveStepRow(step: step, session: session) }
             others
         }
@@ -145,6 +146,11 @@ struct LiveCodeView: View {
                     }
                     .frame(width: 104)
                     .padding(.top, 8)
+                } else if let session, !session.plan.isEmpty {
+                    // The AI's own list of steps, rather than the four of every turn.
+                    PlanList(plan: session.plan)
+                        .frame(width: 112, alignment: .leading)
+                        .padding(.top, 8)
                 } else {
                     VStack(alignment: .leading, spacing: 3) {
                         ForEach(steps, id: \.self) { LiveStepRow(step: $0, session: session) }
@@ -263,6 +269,91 @@ private struct LiveActionRow: View {
         }
     }
     private var symbol: String { item.kind == .edit ? "pencil" : item.kind == .answer ? "checkmark.circle.fill" : item.symbol }
+}
+
+// MARK: - The AI's steps
+
+/// The list of steps the AI keeps: how far it is, then a few of them around the one it is on.
+private struct PlanList: View {
+    let plan: [PlanStep]
+    private let shown = 4
+
+    var body: some View {
+        let done = plan.filter { $0.status == .done }.count
+        let at = plan.firstIndex { $0.status == .running } ?? plan.firstIndex { $0.status == .pending } ?? plan.count - 1
+        let start = max(0, min(at - 1, plan.count - shown))
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Text(tr("Étapes")).font(.system(size: 10.5, weight: .semibold)).foregroundColor(Color(hex: "#8E939C"))
+                Spacer(minLength: 2)
+                Text("\(done)/\(plan.count)").font(.system(size: 10.5, weight: .bold).monospacedDigit()).foregroundColor(Color(hex: "#F5F6F8"))
+            }
+            PlanBar(done: done, total: plan.count)
+            ForEach(plan[start..<min(plan.count, start + shown)]) { PlanRow(step: $0) }
+        }
+        .animation(.easeOut(duration: 0.25), value: plan)
+        .help(plan.enumerated().map { "\($0.offset + 1). \($0.element.title)" }.joined(separator: "\n"))
+    }
+}
+
+/// On one line, for the narrow notch: how far it is and the step it is on.
+private struct PlanLine: View {
+    let plan: [PlanStep]
+
+    var body: some View {
+        let done = plan.filter { $0.status == .done }.count
+        let current = plan.first { $0.status == .running } ?? plan.first { $0.status == .pending }
+        HStack(spacing: 6) {
+            Text("\(done)/\(plan.count)").font(.system(size: 11, weight: .bold).monospacedDigit())
+            if let current {
+                Text(current.title).font(.system(size: 11.5, weight: .medium)).lineLimit(1).truncationMode(.tail)
+            } else {
+                Image(systemName: "checkmark.circle.fill").font(.system(size: 11)).foregroundColor(Color(hex: "#22C58B"))
+            }
+        }
+        .foregroundColor(Color(hex: "#F5F6F8"))
+        .help(plan.enumerated().map { "\($0.offset + 1). \($0.element.title)" }.joined(separator: "\n"))
+    }
+}
+
+private struct PlanBar: View {
+    let done: Int
+    let total: Int
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.white.opacity(0.1))
+                Capsule().fill(Color(hex: "#22C58B"))
+                    .frame(width: total == 0 ? 0 : geo.size.width * CGFloat(done) / CGFloat(total))
+            }
+        }
+        .frame(height: 3)
+    }
+}
+
+private struct PlanRow: View {
+    let step: PlanStep
+
+    var body: some View {
+        let running = step.status == .running, done = step.status == .done
+        HStack(spacing: 6) {
+            Group {
+                if running { ProgressView().controlSize(.mini).scaleEffect(0.7) }
+                else { Image(systemName: done ? "checkmark.circle.fill" : "circle") }
+            }
+            .font(.system(size: 10, weight: .medium))
+            .foregroundColor(Color(hex: done ? "#22C58B" : "#4B4F57"))
+            .frame(width: 12, height: 12)
+            Text(step.title)
+                .font(.system(size: 10.5, weight: running ? .bold : .medium))
+                .foregroundColor(Color(hex: running ? "#F5F6F8" : done ? "#8E939C" : "#5C616A"))
+                .strikethrough(done, color: Color(hex: "#5C616A"))
+                .lineLimit(1)
+                .truncationMode(.tail)
+        }
+        .accessibilityElement(children: .combine)
+    }
 }
 
 private struct LiveStepRow: View {
@@ -426,6 +517,8 @@ private struct ApprovalBlock: View {
 private struct LiveEditor: View {
     let items: [LiveItem]
     let isWorking: Bool
+    /// The agent at work: the Claude app's requests are answered in its own window.
+    var pill: String = ""
     /// The action clicked at the top; nil to follow the work.
     @Binding var picked: Int?
 
@@ -505,6 +598,17 @@ private struct LiveEditor: View {
     @ViewBuilder private func content(_ item: LiveItem) -> some View {
         if item.kind == .edit || item.kind == .read {
             code(item)
+        } else if item.kind == .waiting && PillCatalog.basePillId(pill) == "agent_claude-desktop" {
+            // Only the Claude app's own window grants it: one click brings that window forward.
+            VStack(alignment: .leading, spacing: 0) {
+                text(item)
+                PrimaryButton("Open Claude") {
+                    openClaudeDesktopApp()
+                    NotificationCenter.default.post(name: .islandCollapse, object: nil)
+                }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 10)
+            }
         } else {
             text(item)
         }

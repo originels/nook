@@ -49,6 +49,10 @@ final class FloatingButtons: ObservableObject {
     }
 
     @Published var isOn = false { didSet { save() } }
+    /// One button on each side of the closed notch, floating beside it.
+    @Published var besideOn = false { didSet { save() } }
+    @Published var leftButton: FloatingButton? = .init(kind: .button, value: HomeButton.capture.rawValue) { didSet { save() } }
+    @Published var rightButton: FloatingButton? = .init(kind: .button, value: HomeButton.settings.rawValue) { didSet { save() } }
     @Published var place = Place.center { didSet { save() } }
     @Published var buttons: [FloatingButton] = [.init(kind: .button, value: HomeButton.capture.rawValue),
                                                 .init(kind: .page, value: IslandView.notes.rawValue),
@@ -58,6 +62,26 @@ final class FloatingButtons: ObservableObject {
     nonisolated static let gap: CGFloat = 8
     /// From the notch's side, when they are not in the centre.
     nonisolated static let edge: CGFloat = 20
+
+    /// Room between the closed notch and the button on each side of it.
+    nonisolated static let besideGap: CGFloat = 6
+    /// Smaller than the notch, so they keep some room from the top of the screen.
+    nonisolated static func besideSize(notch: CGFloat) -> CGFloat { (notch * 0.72).rounded() }
+
+    /// Only at the top of the screen, where the notch is, and while it is closed.
+    var besideShown: Bool {
+        besideOn && AppState.shared.mode != .expanded && AppState.shared.islandPlacement == .notch
+    }
+
+    /// Where the two buttons are beside the closed notch (`island`: y up, as in the panel).
+    func besideAreas(island: CGRect) -> [CGRect] {
+        guard besideShown else { return [] }
+        let s = Self.besideSize(notch: island.height), y = island.midY - s / 2
+        var rects: [CGRect] = []
+        if leftButton != nil { rects.append(CGRect(x: island.minX - Self.besideGap - s, y: y, width: s, height: s).insetBy(dx: -3, dy: -3)) }
+        if rightButton != nil { rects.append(CGRect(x: island.maxX + Self.besideGap, y: y, width: s, height: s).insetBy(dx: -3, dy: -3)) }
+        return rects
+    }
 
     /// How many fit under the smallest notch.
     static let limit = 5
@@ -102,6 +126,11 @@ final class FloatingButtons: ObservableObject {
             break // Drawn by NotchButton, which does it.
         case .page:
             guard let page = IslandView(rawValue: button.value) else { return }
+            if state.mode != .expanded {
+                // From beside the closed notch: it opens on that page.
+                NotificationCenter.default.post(name: .hookExpand, object: page)
+                return
+            }
             withAnimation(.spring(response: 0.30, dampingFraction: 0.84)) { state.view = page }
         case .app:
             NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: button.value), configuration: .init())
@@ -119,7 +148,11 @@ final class FloatingButtons: ObservableObject {
 
     // MARK: Saved choices
 
-    private struct Saved: Codable { var isOn: Bool; var place: Place; var buttons: [FloatingButton] }
+    private struct Saved: Codable {
+        var isOn: Bool; var place: Place; var buttons: [FloatingButton]
+        // Added later: missing in older saves.
+        var besideOn: Bool?; var leftButton: FloatingButton?; var rightButton: FloatingButton?; var besideSet: Bool?
+    }
     private static let key = "nook.floatingButtons.v1"
     private var isLoading = true
 
@@ -128,11 +161,14 @@ final class FloatingButtons: ObservableObject {
         guard let data = UserDefaults.standard.data(forKey: Self.key),
               let saved = try? JSONDecoder().decode(Saved.self, from: data) else { return }
         (isOn, place, buttons) = (saved.isOn, saved.place, saved.buttons)
+        besideOn = saved.besideOn ?? false
+        if saved.besideSet == true { (leftButton, rightButton) = (saved.leftButton, saved.rightButton) }
     }
 
     private func save() {
         guard !isLoading else { return }
-        UserDefaults.standard.set(try? JSONEncoder().encode(Saved(isOn: isOn, place: place, buttons: buttons)), forKey: Self.key)
+        UserDefaults.standard.set(try? JSONEncoder().encode(Saved(isOn: isOn, place: place, buttons: buttons, besideOn: besideOn,
+                                                                  leftButton: leftButton, rightButton: rightButton, besideSet: true)), forKey: Self.key)
     }
 }
 

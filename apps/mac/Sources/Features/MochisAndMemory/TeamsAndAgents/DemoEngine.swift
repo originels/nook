@@ -365,17 +365,6 @@ final class DemoEngine: ObservableObject {
         NotificationCenter.default.post(name: .hookExpand, object: IslandView.finished)
         await sleep(2.5); guard isActive, self.generation == gen else { return }
 
-        // ── Step 7: Chat ─────────────────────────────────────────────────────────
-        await waitUntilVisible(); guard isActive, self.generation == gen else { return }
-        s.chatHistory = []
-        NotificationCenter.default.post(name: .hookExpand, object: IslandView.prompt)
-        await sleep(1.0); guard isActive, self.generation == gen else { return }
-        s.chatHistory.append(ChatMessage(role: .user, content: "What did you change in LoginForm?"))
-        await sleep(0.4); guard isActive, self.generation == gen else { return }
-        await streamChatResponse(for: "What did you change in LoginForm?", gen: gen)
-        guard isActive, self.generation == gen else { return }
-        await sleep(2.0); guard isActive, self.generation == gen else { return }
-
         // ── Step 8: Weekly recap ─────────────────────────────────────────────────
         await waitUntilVisible(); guard isActive, self.generation == gen else { return }
         NotificationCenter.default.post(name: .hookExpand, object: IslandView.recap)

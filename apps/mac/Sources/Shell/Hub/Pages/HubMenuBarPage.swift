@@ -68,7 +68,7 @@ struct HubMenuBarPage: View {
                 Picker("", selection: setting(\.mode)) {
                     Text(tr("Automatique")).tag("automatic")
                     Text(tr("Dans la barre")).tag("inline")
-                    Text(tr("En dessous")).tag("frostBar")
+                    Text(tr("En dessous")).tag("iconBar")
                 }
                 .pickerStyle(.segmented).labelsHidden().frame(width: 300)
             }

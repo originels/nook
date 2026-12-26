@@ -56,7 +56,6 @@ extension Notification.Name {
     static let checkMondayRecap = Notification.Name("nook.checkMondayRecap")
     static let greetingHover    = Notification.Name("nook.greetingHover")
     static let greetingInterrupt = Notification.Name("nook.greetingInterrupt")
-    static let openWardrobeFromDesktop = Notification.Name("nook.openWardrobeFromDesktop")
     // Island moved to another screen (resting size may differ: notch vs bar)
     static let islandScreenChanged = Notification.Name("nook.islandScreenChanged")
     // A card asked for another height (MailLayout): resize the open island
@@ -86,6 +85,9 @@ func islandSize(mode: IslandMode, view: IslandView,
                 size.1 + insets.top + insets.bottom - (rails ? IslandPlacement.strip : 0))
     }
     if IslandPlacement.spot.isSide { return (IslandPlacement.sideSize.width, IslandPlacement.sideSize.height) }
+    if IslandPlacement.spot.edge == .bottom, let dock = IslandPlacement.dockBar {
+        return (ClosedNotchDisplayMode.closedWidth(physicalNotchWidth: nw, height: dock.height), dock.height)
+    }
     return (ClosedNotchDisplayMode.closedWidth(physicalNotchWidth: nw, height: nh), nh)
 }
 

@@ -58,6 +58,8 @@ final class HookServer: @unchecked Sendable {
     var focusBeforeQuestion: String? = nil    // saved focus to restore after question
     var activeSessionId: String? = nil        // current Claude Code session
     var focusBeforeApproval: String? = nil    // saved focus to restore after approval
+    /// The notch was closed when the first request opened it: it closes again once the last one is answered.
+    var closedBeforeApproval = false
     var focusBeforeAlert: String? = nil       // saved focus while another pill's card shows
     var alertPill: String? = nil              // the pill that took the focus for its alert
     var sessions = PillSessionRegistry()      // live sessions behind each pill
@@ -116,8 +118,9 @@ final class HookServer: @unchecked Sendable {
         // Approval always forces the island open — the user must be able to respond.
         // Save the focus once, so it comes back when the last request is gone.
         if focusBeforeApproval == nil { focusBeforeApproval = state.focusId }
+        if state.view != .approval { closedBeforeApproval = state.mode != .expanded }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.72)) { state.focusId = head.displayPill }
-        expandIfNeeded(to: .approval)
+        if AgentAlerts.shared.opensNotch(.approval) || state.mode == .expanded { expandIfNeeded(to: .approval) }
     }
 
     /// Takes one request out of the queue. With `answer`, the decision is written to its
@@ -129,7 +132,7 @@ final class HookServer: @unchecked Sendable {
     func removeApproval(id: UUID, answer json: String? = nil, note: String? = nil, timedOut: Bool = false) {
         guard let entry = approvals.remove(id: id) else { return }
         let age = Int(Date().timeIntervalSince(entry.received))
-        nbLog("Approval \(entry.tool) closed after \(age) s: \(json.map { _ in "answered from Coucou" } ?? note ?? "dropped")")
+        nbLog("Approval \(entry.tool) closed after \(age) s: \(json.map { _ in "answered from Nook" } ?? note ?? "dropped")")
         let source = approvalSources.removeValue(forKey: id)
         if let json {
             let fd = entry.fd
@@ -183,7 +186,12 @@ final class HookServer: @unchecked Sendable {
             }
         } else {
             state.view = state.lastUserView
+            // Opened only for the request: close again instead of staying open on Home.
+            if closedBeforeApproval {
+                NotificationCenter.default.post(name: .islandCollapse, object: nil)
+            }
         }
+        closedBeforeApproval = false
     }
 
     // MARK: - Sessions on the board
@@ -329,7 +337,7 @@ final class HookServer: @unchecked Sendable {
         state.isPinned = true
         if focusBeforeQuestion == nil { focusBeforeQuestion = state.focusId }
         withAnimation(.spring(response: 0.5, dampingFraction: 0.72)) { state.focusId = head.displayPill }
-        expandIfNeeded(to: .question)
+        if AgentAlerts.shared.opensNotch(.question) || state.mode == .expanded { expandIfNeeded(to: .question) }
     }
 
     /// Takes one question out of the queue. With `answer`, the line is written to its nb-hook
@@ -388,7 +396,7 @@ final class HookServer: @unchecked Sendable {
                                                   projectName: head.projectName, changes: head.changes)
             state.isPinned = true
             withAnimation(.spring(response: 0.5, dampingFraction: 0.72)) { state.focusId = head.displayPill }
-            expandIfNeeded(to: .approval)
+            if AgentAlerts.shared.opensNotch(.approval) || state.mode == .expanded { expandIfNeeded(to: .approval) }
             return
         }
         state.view = state.lastUserView
@@ -581,6 +589,23 @@ final class HookServer: @unchecked Sendable {
         }
 
         let nookKind = payload["nook_kind"] as? String ?? ""
+
+        // Without the « Affichage du code » plugin, Nook shows nothing of the agents (steps,
+        // questions, approvals): each one gets the answer that leaves it to ask by itself, at once,
+        // so Claude Code and the others never wait on Nook.
+        if !PluginRegistry.codeInstalled, nookKind != "statusline" {
+            let eventName = payload["hook_event_name"] as? String ?? ""
+            if eventName == "PermissionRequest" {
+                close(fd)   // no decision: the agent asks in its own window
+            } else if nookKind == "ask_user_question" || nookKind == "agy_pre_tool" {
+                sendLine(fd: fd, text: #"{"permissionDecision":"ask"}"#)
+                close(fd)
+            } else {
+                sendLine(fd: fd, text: #"{"ok":true}"#)
+                close(fd)
+            }
+            return
+        }
 
         // statusline payloads are handled separately — no session, no reveal, no sound
         if nookKind == "statusline" {
@@ -787,11 +812,6 @@ final class HookServer: @unchecked Sendable {
             : sessionId
         let boardSessionKey = Self.boardKey(sessionId, pill: agentId, cwd: cwd)
 
-        #if PHONE_LINK
-        // The iPhone's "last turn" (prompt, actions, diffs, answer).
-        if !isExternalAgent { TurnRecorder.shared.record(event: name, payload: payload, pillId: agentId) }
-        #endif
-
         // A post-decision event clears any "still waiting" reminder left by an earlier timeout (#1117).
         if approvals.clearTimedOut(byEvent: name, pillId: agentId, sessionKey: boardSessionKey) {
             let badgeTarget = board.poppedPill(pill: agentId, session: boardSessionKey) ?? agentId
@@ -884,8 +904,8 @@ final class HookServer: @unchecked Sendable {
                 $0.appendStep(label)
             }
             if isQuestion {
-                AgentAlerts.shared.post(.waiting, pill: agentId, detail: projectName, host: hostApp ?? bundleId)
-                if state.isPresent { expandIfNeeded(to: .overview) }
+                AgentAlerts.shared.post(.question, pill: agentId, detail: projectName, host: hostApp ?? bundleId)
+                if state.isPresent && AgentAlerts.shared.opensNotch(.question) { expandIfNeeded(to: .overview) }
             }
             nbLog("PreToolUse \(tool)")
 
@@ -929,13 +949,16 @@ final class HookServer: @unchecked Sendable {
                 announceWaiting(agent: agent, session: sessionId, cwd: cwd, text: message)
             } else if lower.contains("rate limit") || lower.contains("limite d") {
                 note { $0.state = .ratelimit }
-                SoundEngine.shared.play("rate")
+                AgentAlerts.shared.post(.rateLimit, pill: agentId, detail: message, host: hostApp ?? bundleId)
+                if AgentAlerts.shared.opensNotch(.rateLimit) && state.mode != .expanded {
+                    NotificationCenter.default.post(name: .hookExpand, object: IslandView.liveCode)
+                }
             } else if message.hasSuffix("?") {
                 note {
                     $0.state = .question
                     $0.appendStep(message)
                 }
-                if !terminalInFront { AgentAlerts.shared.post(.waiting, pill: agentId, detail: message, host: hostApp ?? bundleId) }
+                if !terminalInFront { AgentAlerts.shared.post(.question, pill: agentId, detail: message, host: hostApp ?? bundleId) }
             }
 
         case "Stop":
@@ -967,8 +990,8 @@ final class HookServer: @unchecked Sendable {
                                         host: hostApp ?? bundleId)
             }
             AppReview.noteFinished()
-            // The preview says it: the notch itself does not open.
-            if !terminalInFront && !AgentAlerts.shared.showsPreview && showsAlert(for: finished, focused: state.focusId == finished) {
+            // Shown on the side or not at all: the notch itself does not open.
+            if !terminalInFront && AgentAlerts.shared.opensNotch(.finished) && showsAlert(for: finished, focused: state.focusId == finished) {
                 expandIfNeeded(to: .finished)
             } else {
                 setPillBadge(id: finished, badge: .finished)
@@ -997,8 +1020,10 @@ final class HookServer: @unchecked Sendable {
             }
             syncPill(agentId)
             let failed = board.poppedPill(pill: agentId, session: key) ?? agentId
-            if !terminalInFront { SoundEngine.shared.play("error") }
-            if !terminalInFront && showsAlert(for: failed, focused: state.focusId == failed) {
+            if !terminalInFront {
+                AgentAlerts.shared.post(.error, pill: agentId, detail: Self.stopFailureDetail(payload) ?? projectName, host: hostApp ?? bundleId)
+            }
+            if !terminalInFront && AgentAlerts.shared.opensNotch(.error) && showsAlert(for: failed, focused: state.focusId == failed) {
                 expandIfNeeded(to: .error)
             } else {
                 setPillBadge(id: failed, badge: .error)
@@ -1212,6 +1237,20 @@ final class HookServer: @unchecked Sendable {
             return
         }
 
+        // The Claude app's access to the Mac (computer use: "allow these apps", "take full
+        // control") is granted in its own dialog only: an "allow" from a hook is not enough.
+        // The notch says so and opens on the way to the app, like CodeIsland does.
+        if isClaudeApp, Self.answeredOnlyInClaudeApp(payload["tool_name"] as? String ?? "") {
+            nbLog("PermissionRequest \(payload["tool_name"] as? String ?? "") [agent_claude-desktop]: answered in the Claude app only")
+            announceWaiting(agent: "claude-desktop", session: sessionId, cwd: cwd,
+                            text: tr("Claude demande l’accès à ton Mac."))
+            Task.detached { [weak self] in
+                self?.sendLine(fd: fd, text: #"{"permissionDecision":"ask"}"#)
+                close(fd)
+            }
+            return
+        }
+
         // Determine which workspace pill owns the request.
         let pillId: String
         if isClaudeApp {
@@ -1294,7 +1333,7 @@ final class HookServer: @unchecked Sendable {
                                                         bundleId: bundleId),
                    working: true, externalAgent: isClaudeApp ? rawAgent : nil)
         syncPill(pillId)
-        AgentAlerts.shared.post(.waiting, pill: pillId, detail: "", preview: false)
+        AgentAlerts.shared.post(.approval, pill: pillId, detail: "")
 
         // Monitor fd: if the agent closes the connection (answered in its own UI), drop the
         // request. The cancel handler closes the fd — never close it anywhere else.
@@ -1346,9 +1385,9 @@ final class HookServer: @unchecked Sendable {
         let name = PillCatalog.definition(for: pill)?.name ?? agent.capitalized
         nbLog("\(name) waits for a permission in its own window")
         LiveCodeFeed.shared.waiting(text, agent: name, session: Self.boardKey(session, pill: pill, cwd: cwd), pill: pill)
-        AgentAlerts.shared.post(.waiting, pill: pill, detail: "", preview: false)
+        AgentAlerts.shared.post(.approval, pill: pill, detail: "")
         let state = AppState.shared
-        guard state.pendingApproval == nil, state.pendingQuestion == nil, state.mode != .expanded else { return }
+        guard AgentAlerts.shared.opensNotch(.approval), state.pendingApproval == nil, state.pendingQuestion == nil, state.mode != .expanded else { return }
         NotificationCenter.default.post(name: .hookExpand, object: IslandView.liveCode)
     }
 
@@ -1421,7 +1460,7 @@ final class HookServer: @unchecked Sendable {
                                                         bundleId: payload["bundle_id"] as? String ?? ""),
                    working: true, externalAgent: "antigravity")
         AppState.shared.updateTask(id: pillId, state: .approval)
-        AgentAlerts.shared.post(.waiting, pill: pillId, detail: "", preview: false)
+        AgentAlerts.shared.post(.approval, pill: pillId, detail: "")
 
         // The hook hung up (Antigravity stopped waiting, or the turn was cancelled): drop the
         // card. The cancel handler closes the fd — never close it anywhere else.
@@ -1514,10 +1553,6 @@ final class HookServer: @unchecked Sendable {
         // The recap only counts allow / always / deny ("ask" hands the choice back to the agent).
         let recapDecision = ["plan_auto": "allow", "plan_default": "allow", "plan_change": "deny"][decision] ?? decision
         if decision != "ask" { RecapStore.shared.recordDecision(pillId: head.pillId, decision: recapDecision) }
-        #if PHONE_LINK
-        // The iPhone's turn shows it didn't run, instead of an action that looks done.
-        if recapDecision == "deny" { TurnRecorder.shared.markDenied(pillId: head.pillId, tool: head.tool) }
-        #endif
         removeApproval(id: head.id, answer: json)
         if decision == "plan_change" { ClaudeHost.activate(head.hostApp) }
     }
@@ -1612,7 +1647,7 @@ final class HookServer: @unchecked Sendable {
                                                         bundleId: bundleId),
                    working: true, externalAgent: nil)
         syncPill(pillId)
-        AgentAlerts.shared.post(.waiting, pill: pillId, detail: "", preview: false)
+        AgentAlerts.shared.post(.question, pill: pillId, detail: "")
 
         // Monitor fd: if the agent closes the connection (stopped or answered in its own UI),
         // drop the question. The cancel handler closes the fd — never close it anywhere else.
@@ -1638,7 +1673,15 @@ final class HookServer: @unchecked Sendable {
     /// "VS Code", "Warp"… — where the session behind a Claude Code pill runs.
     @MainActor
     func claudeHostName(pill: String) -> String {
-        ClaudeHost.name(for: AppState.shared.tasks.first { $0.id == pill }?.hostApp)
+        if PillCatalog.basePillId(pill) == "agent_claude-desktop" { return "Claude" }
+        return ClaudeHost.name(for: AppState.shared.tasks.first { $0.id == pill }?.hostApp)
+    }
+
+    /// Requests of the Claude app that only its own dialog can grant: the computer-use access
+    /// to apps and to the whole screen.
+    nonisolated static func answeredOnlyInClaudeApp(_ tool: String) -> Bool {
+        let name = tool.lowercased()
+        return name.hasSuffix("request_access") || name.hasSuffix("request_full_control")
     }
 
     /// Records the session an event came from, then refreshes its card.

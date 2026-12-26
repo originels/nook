@@ -191,6 +191,7 @@ struct NotchHomeView: View {
     @ObservedObject private var layout = NotchLayout.shared
     @ObservedObject private var screenShare = ScreenShareManager.shared
     @ObservedObject private var clock = NotchClock.shared
+    @Environment(\.notchEditing) private var editing
 
     private var size: NotchSize { layout.currentSize }
     private var narrow: Bool { size != .large }
@@ -198,19 +199,22 @@ struct NotchHomeView: View {
     var body: some View {
         let showCamera = camera.isExpanded
         let left = layout.bottom(left: true), right = layout.bottom(left: false)
+        let emptyLeft = layout.bottomSlots(left: true), emptyRight = layout.bottomSlots(left: false)
+        let button = buttonSize(left + right, empty: emptyLeft + emptyRight)
         let height = CGFloat(152), full = height + NotchLayout.stripHeight
 
         Group {
-            if left.isEmpty && right.isEmpty {
+            if left.count + emptyLeft == 0 && right.count + emptyRight == 0 {
                 cards(camera: showCamera, tall: true).frame(height: full)
-            } else if let free = freeSide(left, right) {
+            } else if let free = freeSide(left, right, emptyLeft, emptyRight) {
                 // Nothing under one of the two cards: it goes down to the bottom, the other keeps its buttons.
                 HStack(alignment: .top, spacing: 14) {
                     ForEach([true, false], id: \.self) { side in
                         VStack(spacing: 5) {
                             slot(left: side, camera: showCamera, tall: side == free).frame(height: side == free ? full : height)
                             if side != free {
-                                HStack(spacing: 7) { strip(side ? left : right, size: buttonSize(left + right)) }
+                                strip(side ? left : right, place: side ? .bottomLeft : .bottomRight,
+                                      empty: side ? emptyLeft : emptyRight, size: button)
                                     .frame(maxWidth: .infinity, alignment: side ? .leading : .trailing)
                                     .frame(height: 26)
                             }
@@ -222,9 +226,9 @@ struct NotchHomeView: View {
                 VStack(spacing: 5) {
                     cards(camera: showCamera, tall: false).frame(height: height)
                     HStack(spacing: 7) {
-                        strip(left, size: buttonSize(left + right))
+                        strip(left, place: .bottomLeft, empty: emptyLeft, size: button)
                         Spacer(minLength: 4)
-                        strip(right, size: buttonSize(left + right))
+                        strip(right, place: .bottomRight, empty: emptyRight, size: button)
                     }
                     .frame(height: 26)
                 }
@@ -258,18 +262,20 @@ struct NotchHomeView: View {
     }
 
     /// The side with nothing under its card, when the other side's buttons fit under their own.
-    private func freeSide(_ left: [HomeButton], _ right: [HomeButton]) -> Bool? {
-        guard !narrow, left.isEmpty != right.isEmpty, layout.leftCard != .none, layout.rightCard != .none else { return nil }
-        let shown = left + right, isLeft = !left.isEmpty
-        let needed = shown.reduce(-7) { $0 + ($1 == .volume ? 187 : buttonSize(shown) + 7) }
-        let hasMusic = layout.leftCard == .music || layout.rightCard == .music
+    private func freeSide(_ left: [HomeButton], _ right: [HomeButton], _ emptyLeft: Int, _ emptyRight: Int) -> Bool? {
+        let hasLeft = left.count + emptyLeft > 0, hasRight = right.count + emptyRight > 0
+        guard !narrow, hasLeft != hasRight, layout.shownLeftCard != .none, layout.shownRightCard != .none else { return nil }
+        let shown = left + right, isLeft = hasLeft, empty = emptyLeft + emptyRight
+        let button = buttonSize(shown, empty: empty) + 7
+        let needed = shown.reduce(-7 + CGFloat(empty) * button) { $0 + ($1 == .volume ? 187 : button) }
+        let hasMusic = layout.shownLeftCard == .music || layout.shownRightCard == .music
         let room: CGFloat = slotWidth(left: isLeft) ?? (hasMusic ? 380 : 295)
         return needed <= room ? !isLeft : nil
     }
 
     /// The fixed width of a card beside the music, nil for one that takes the room left.
     private func slotWidth(left: Bool) -> CGFloat? {
-        let own = left ? layout.leftCard : layout.rightCard, other = left ? layout.rightCard : layout.leftCard
+        let own = left ? layout.shownLeftCard : layout.shownRightCard, other = left ? layout.shownRightCard : layout.shownLeftCard
         return own != .music && other == .music ? 215 : nil
     }
 
@@ -281,13 +287,15 @@ struct NotchHomeView: View {
             NotchCameraMirrorCard()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            switch layout.middleCard {
+            switch layout.shownMiddleCard {
             case .music:    NookMusicPlayerCard(media: media.currentState, isExpanded: state.mode == .expanded, narrow: true, tall: tall)
             case .calendar: NookCalendarHomeWidget()
             case .usage:    NotchUsageHomeCard()
             case .calculator: CalculatorCard()
             case .clock:    ClockCard()
             case .activity: ActivityCard()
+            case .stocks:   StocksHomeCard()
+            case .weather:  WeatherHomeCard()
             case .none:     EmptyView()
             }
         }
@@ -296,10 +304,10 @@ struct NotchHomeView: View {
     /// The mirror and the lyrics, once open, take the place of the card beside the music: never the
     /// music's own, which has the button that closes the lyrics.
     @ViewBuilder private func slot(left: Bool, camera: Bool, tall: Bool) -> some View {
-        let own = left ? layout.leftCard : layout.rightCard
-        let hasMusic = layout.leftCard == .music || layout.rightCard == .music
-        let isSide = left == (layout.rightCard == .music)
-        if clock.ringing != nil && !left && layout.leftCard != .clock && layout.rightCard != .clock {
+        let own = left ? layout.shownLeftCard : layout.shownRightCard
+        let hasMusic = layout.shownLeftCard == .music || layout.shownRightCard == .music
+        let isSide = left == (layout.shownRightCard == .music)
+        if clock.ringing != nil && !left && layout.shownLeftCard != .clock && layout.shownRightCard != .clock {
             ClockCard()
                 .frame(width: 215)
                 .frame(maxHeight: .infinity)
@@ -320,8 +328,8 @@ struct NotchHomeView: View {
 
     /// The music takes the room that is left; the others keep their width, unless they are alone.
     @ViewBuilder private func card(_ card: HomeCard, tall: Bool) -> some View {
-        let alone = layout.leftCard == .none || layout.rightCard == .none
-        let wide = card == .music || alone || (layout.leftCard != .music && layout.rightCard != .music)
+        let alone = layout.shownLeftCard == .none || layout.shownRightCard == .none
+        let wide = card == .music || alone || (layout.shownLeftCard != .music && layout.shownRightCard != .music)
         Group {
             switch card {
             case .music:
@@ -335,6 +343,8 @@ struct NotchHomeView: View {
             case .calculator: CalculatorCard()
             case .clock:    ClockCard()
             case .activity: ActivityCard()
+            case .stocks:   StocksHomeCard()
+            case .weather:  WeatherHomeCard()
             case .none:     EmptyView()
             }
         }
@@ -345,15 +355,26 @@ struct NotchHomeView: View {
 
     // MARK: - Bottom strip: the volume, then the buttons chosen in the Hub
 
-    private func buttonSize(_ shown: [HomeButton]) -> CGFloat {
-        let button = (narrow ? 33 : layout.bottomSlot(shown, width: IslandConst.expandedWidth)) - 7
+    private func buttonSize(_ shown: [HomeButton], empty: Int = 0) -> CGFloat {
+        let button = (narrow ? 33 : layout.bottomSlot(shown, width: IslandConst.expandedWidth, empty: empty)) - 7
         return layout.smallIcons ? min(21, button) : button
     }
 
-    private func strip(_ list: [HomeButton], size: CGFloat) -> some View {
-        ForEach(list) { item in
-            if item == .volume { volume } else { NotchButton(item: item, size: size, framed: true, state: state) }
+    /// A row of buttons under the cards, with its empty places; in the Hub, a "+" while there is room.
+    private func strip(_ list: [HomeButton], place: NotchPlace, empty: Int, size: CGFloat) -> some View {
+        let room = place == .bottomLeft ? layout.currentSize.bottomLeft : layout.currentSize.bottomRight
+        let plus = editing && empty == 0 && !list.isEmpty && list.count < room && !place.addable(layout).isEmpty
+        return HStack(spacing: 7) {
+            ForEach(list) { item in
+                Group {
+                    if item == .volume { volume } else { NotchButton(item: item, size: size, framed: true, state: state) }
+                }
+                .modifier(NotchEditableButton(piece: .button(item), place: place))
+            }
+            ForEach(0..<empty, id: \.self) { _ in NotchEmptySlot(place: place, size: size) }
+            if plus { NotchEmptySlot(place: place, size: size, kept: false) }
         }
+        .modifier(NotchEditableRow(place: place, step: size + 7))
     }
 
     private var volume: some View {
@@ -479,7 +500,7 @@ struct NotchButton: View {
                 camera.toggleMirror()
             }
         case .settings:
-            chip("gear", help: tr("Réglages Nook")) { NotificationCenter.default.post(name: .openFullSettings, object: nil) }
+            chip("gear", help: tr("Ouvrir le Hub")) { NotificationCenter.default.post(name: .openFullSettings, object: nil) }
         case .pin:
             chip(state.isPinned ? "pin.fill" : "pin", on: state.isPinned, help: state.isPinned ? tr("Désépingler") : tr("Épingler ouvert (⌘⇧P)")) {
                 state.togglePin()

@@ -17,6 +17,9 @@ struct IslandViewContent: View {
         case .quickTranslate:   QuickTranslateView()
         case .activity:         ActivityFeedView()
         case .notes:            NotesView()
+        case .stocks:           StocksView()
+        case .shelf:            ShelfView()
+        case .weather:          WeatherView()
         case .audioMixer:       AudioMixerView()
         case .audioDevices:     AudioDevicesView()
         case .audioEQ:          AudioEQView()
@@ -32,13 +35,13 @@ struct IslandViewContent: View {
         case .uploading:        UploadingView(state: state)
         case .choose:           ChooseView(state: state)
         case .mail:             MailView(state: state)
-        case .prompt:           PromptView(state: state)
+        case .prompt:           EmptyView()
         case .searching:        SearchingView(state: state)
         case .result:           ResultView(state: state)
         case .note:             NoteView(state: state)
         case .settings:         SettingsIslandView(state: state)
         case .greeting:         EmptyView()  // HelloCanvasView overlaid in IslandRootView
-        case .wardrobe:         WardrobeView(state: state)
+        case .wardrobe:         EmptyView()
         case .recap:            WeeklyRecapCardView(state: state)
         case .listening:
             #if !APPSTORE
@@ -46,6 +49,7 @@ struct IslandViewContent: View {
             #else
             EmptyView()
             #endif
+        case .announce:         AnnounceCardView()
         case .voiceResult:
             #if !APPSTORE
             VoiceResultView()

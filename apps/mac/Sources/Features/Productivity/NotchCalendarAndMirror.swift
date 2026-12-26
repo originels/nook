@@ -100,7 +100,8 @@ final class NotchCalendarManager: ObservableObject {
 
     func refreshEvents() {
         syncAuthStatus()
-        guard eventsAuthorized || remindersAuthorized else {
+        // The Calendrier plugin: removed, nothing is read from the calendars.
+        guard PluginRegistry.shared.isInstalled("cal"), eventsAuthorized || remindersAuthorized else {
             events = []
             return
         }
@@ -132,7 +133,8 @@ final class NotchCalendarManager: ObservableObject {
             }
         }
 
-        if remindersAuthorized {
+        // « Rappels » is a feature of Calendrier that can be turned off.
+        if remindersAuthorized, PluginRegistry.shared.isOn("cal", "reminders") {
             let pred = store.predicateForIncompleteReminders(withDueDateStarting: start, ending: end, calendars: nil)
             let storeRef = self.store
             let prevEvents = collected
@@ -330,6 +332,8 @@ final class NotchCameraManager: ObservableObject {
     }
 
     func startSession() {
+        // The Caméra miroir plugin: removed, the camera is never turned on.
+        guard PluginRegistry.shared.isInstalled("camera") else { return }
         checkCameraAvailability()
         guard authorizationStatus == .authorized, cameraAvailable else { return }
         if isSessionRunning && session != nil { return }

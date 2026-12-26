@@ -98,8 +98,6 @@ final class SettingsSearch: ObservableObject {
             e("general.recap", .app, "Weekly recap",
               ["Keep a history of my coding sessions", "Hide project names in shared images", "Clear history"]),
             e("general.language", .app, "Language", ["Restart Nook"]),
-            e("general.iphone", .devices, "iPhone", ["iphone.sync.toggle", "iphone.live-activity.toggle", "iphone.instruction.toggle"]),
-            e("general.android", .devices, "Android phone", ["android.link.toggle", "android.link.details", "android.link.answers", "android.link.usage"]),
             // Notch → Active pills, Agents, Chat, Integrations
             e("pills.main", .pills, "settings.main-pill", ["Active pills"]),
             e("agents.claude", .agentClaude, "hooks.claude-code.title",
@@ -114,10 +112,6 @@ final class SettingsSearch: ObservableObject {
             e("agents.amp", .agentAmp, "plugin.amp.title"),
             e("agents.hermes", .agentHermes, "plugin.hermes.title", ["plugin.hermes.approvals"]),
             e("agents.plan", .agentClaude, "plan.title", ["plan.show-in-notch", "Show Codex plan in the notch"]),
-            e("chat.subscriptions", .chat, "chat.subscriptions.title", ["chat.subscriptions.use"]),
-            e("chat.anthropic", .chat, "chat.anthropic-api.title", ["chat.model", "Anthropic", "Claude"]),
-            e("chat.others", .chat, "chat.other-providers.title", ["Google AI", "OpenAI", "DeepSeek", "Gemini"]),
-            e("chat.local", .chat, "chat.local.title", ["Ollama", "LM Studio"]),
             e("integrations.all", .integrations, "Integrations",
               ["KeePassXC", "kdbx"]),
             // Notch → Shortcuts
@@ -126,12 +120,6 @@ final class SettingsSearch: ObservableObject {
             e("shortcuts.global", .shortcuts, "shortcut.group.global"),
             e("shortcuts.island", .shortcuts, "shortcut.group.island"),
         ]
-        #if !PHONE_LINK
-        list.removeAll { $0.id == "general.iphone" }
-        #endif
-        #if APPSTORE
-        list.removeAll { $0.id == "general.android" }
-        #endif
         return list
     }()
 }

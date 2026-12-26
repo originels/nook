@@ -6,6 +6,10 @@ import SwiftUI
 /// The pages of the Coucou window: what Coucou does (Flow, Mail, Mochis, Memory) in the sidebar,
 /// and every setting in one place, behind the sidebar's Settings button.
 enum HubPage: String, CaseIterable, Identifiable {
+    /// The home: every plugin, a search, and Nook's own pages (no sidebar).
+    case explorer
+    /// The page of one plugin (`HubRouter.pluginID`).
+    case plugin
     case dictation, notes, insights, dictionary, snippets, styles
     /// Every screenshot taken with ⌘⇧S and ⌘⇧2.
     case captures
@@ -18,14 +22,22 @@ enum HubPage: String, CaseIterable, Identifiable {
     case vaultKeePass, markSystem
     case markAudioMixer, markAudioDevices, markAudioEQ, markReplayClip
     case markChatAI, markTranslate, markAIUsage, markClipboard, markNotes
+    /// Tokens, cost, sessions and limits of Claude Code and Codex.
+    case aiStats
     /// What the notch shows when it opens, and in which order.
     case notchHome
     /// Which icons the Mac's menu bar shows.
     case menuBar
     /// What Nook puts on the Touch Bar: only on a Mac that has one.
     case touchBar
+    /// The shares followed by the notch's Bourse page and its card on Home.
+    case stocks
+    /// The Étagère's files and the Météo's cities.
+    case shelf, weather
+    /// The Profils plugin: Nook with the modes Concentration.
+    case profiles
     // Settings
-    case app, setupPermissions, general, modules, pills, shortcuts, voice, privacy, devices
+    case app, setupPermissions, general, modules, pills, shortcuts, voice, privacy
     /// Flow's dictation settings (the key, the AI, the permission, the recognition).
     case settings, notetakerSettings
     case agentClaude, agentCodex, agentGemini, agentAntigravity, agentCopilot, agentMuse, agentOpenCode, agentAmp, agentHermes
@@ -35,9 +47,9 @@ enum HubPage: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    static let dailyPages: [HubPage] = [.dictation, .markClipboard, .captures, .vaultKeePass]
+    static let dailyPages: [HubPage] = [.markClipboard, .captures, .vaultKeePass, .stocks]
     static let macPages: [HubPage]   = [.notchHome, .menuBar] + (NookTouchBar.isAvailable ? [.touchBar] : []) + [.markAudioMixer, .markSystem]
-    static let aiPages: [HubPage]    = [.markChatAI, .markAIUsage, .agents]
+    static let aiPages: [HubPage]    = [.aiStats, .markChatAI, .agents]
     static let markPages: [HubPage]  = [.room]
 
     static let agentPages: [HubPage] = [.agentClaude, .agentCodex, .agentGemini, .agentAntigravity, .agentCopilot,
@@ -51,7 +63,6 @@ enum HubPage: String, CaseIterable, Identifiable {
         switch self {
         case .general:          return "general.notch"
         case .app:              return "general.app"
-        case .devices:          return "general.devices"
         case .pills:            return "activepills"
         case .agents:           return "agents"
         case .agentClaude:      return "agents.claude"
@@ -103,24 +114,30 @@ enum HubPage: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
+        case .explorer:     return "Nook"
+        case .plugin:       return tr("Plugin")
         case .app:          return String(localized: "hub.settings.app")
         case .setupPermissions: return tr("Autorisations")
         case .general:      return String(localized: "hub.section.notch")
         case .modules:      return tr("Modules & Nook")
         case .privacy:      return String(localized: "hub.settings.privacy")
-        case .devices:      return String(localized: "hub.settings.devices")
         case .notchHome:        return tr("Organiser l’encoche")
         case .menuBar:          return tr("Barre des menus")
         case .touchBar:         return "Touch Bar"
+        case .stocks:           return tr("Bourse")
+        case .shelf:            return tr("Étagère")
+        case .weather:          return tr("Météo")
+        case .profiles:         return tr("Profils")
         case .vaultKeePass:     return tr("Mots de passe")
         case .markSystem:       return tr("Système & Cleaner")
         case .markAudioMixer:   return "Audio Studio"
         case .markAudioDevices: return tr("Sorties & Micro")
         case .markAudioEQ:      return tr("Égaliseur 10B")
         case .markReplayClip:   return "Replay Clip"
-        case .markChatAI:       return tr("Nook IA & Traduction")
+        case .markChatAI:       return tr("Usage IA & Traduction")
         case .markTranslate:    return tr("Traduction")
         case .markAIUsage:      return tr("Usage & Quotas IA")
+        case .aiStats:          return tr("Stats IA")
         case .markClipboard:    return tr("Presse-papier & Notes")
         case .markNotes:        return tr("Bloc-notes")
         case .notetakerSettings: return String(localized: "hub.page.notes")
@@ -148,13 +165,15 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .captures:   return "Captures & Clips"
         case .clips:      return String(localized: "hub.page.clips")
         case .settings:   return String(localized: "hub.page.dictation")
-        case .room:              return tr("Apparence & chambre")
+        case .room:              return tr("Apparence")
         case .crew:              return String(localized: "hub.crew.title")
         }
     }
 
     var symbol: String {
         switch self {
+        case .explorer:   return "square.grid.2x2"
+        case .plugin:     return "puzzlepiece.extension"
         case .dictation:  return "house.fill"
         case .notes:      return "record.circle"
         case .insights:   return "waveform"
@@ -169,10 +188,13 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .setupPermissions: return "checkmark.shield.fill"
         case .modules:      return "square.grid.2x2.fill"
         case .privacy:      return "hand.raised"
-        case .devices:      return "iphone"
         case .notchHome:        return "rectangle.topthird.inset.filled"
         case .menuBar:          return "menubar.rectangle"
         case .touchBar:         return "rectangle.and.hand.point.up.left.fill"
+        case .stocks:           return "chart.line.uptrend.xyaxis"
+        case .shelf:            return "tray.full"
+        case .weather:          return "cloud.sun.fill"
+        case .profiles:         return "moon.fill"
         case .vaultKeePass:     return "lock.fill"
         case .markSystem:       return "cpu"
         case .markAudioMixer:   return "slider.horizontal.3"
@@ -182,6 +204,7 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .markChatAI:       return "sparkles"
         case .markTranslate:    return "character.book.closed.fill"
         case .markAIUsage:      return "gauge.with.dots.needle.67percent"
+        case .aiStats:          return "chart.bar.xaxis"
         case .markClipboard:    return "doc.on.clipboard"
         case .markNotes:        return "note.text"
         case .agentClaude, .agentCodex, .agentGemini, .agentAntigravity, .agentCopilot,
@@ -193,7 +216,7 @@ enum HubPage: String, CaseIterable, Identifiable {
         case .integrations: return "puzzlepiece.extension"
         case .voice:        return "waveform"
         case .shortcuts:    return "keyboard"
-        case .room:              return "bed.double.fill"
+        case .room:              return "tshirt.fill"
         case .crew:              return "heart"
         }
     }
@@ -253,17 +276,22 @@ extension HubPage {
 
 @MainActor
 final class HubRouter: ObservableObject {
-    @Published var page: HubPage = .dictation {
+    /// The plugin the plugin page shows.
+    @Published var pluginID: String = ""
+    @Published var page: HubPage = .explorer {
         didSet {
+            // No more home page, nor a page for Mark: the Explorer and Settings take their place.
+            if page == .dictation { page = .explorer; return }
+            if page == .room { page = .app; return }
             // The crew's page covers the whole window: it remembers the page under it, and the rest forget it.
             if page == .crew { if oldValue != .crew { beforeCrew = oldValue }; return }
             if page.isSettings { lastSettings = page } else { lastContent = page }
         }
     }
     /// The page the crew's page was opened from, where it closes to.
-    private(set) var beforeCrew: HubPage = .dictation
+    private(set) var beforeCrew: HubPage = .explorer
     /// Where the Settings menu's back arrow returns, and where its button opens.
-    private(set) var lastContent: HubPage = .dictation
+    private(set) var lastContent: HubPage = .explorer
     private(set) var lastSettings: HubPage = .app
 }
 
@@ -338,11 +366,10 @@ final class FlowHubController {
             queue: .main
         ) { _ in
             MainActor.assumeIsolated {
-                if !FlowHubController.showInDock {
-                    // Revert to accessory mode after closing so Dock/Cmd+Tab clear out while Notch keeps running 24/7.
-                    DispatchQueue.main.async {
-                        NSApp.setActivationPolicy(.accessory)
-                    }
+                // Closing the Hub takes Nook out of the Dock and ⌘Tab; the notch keeps running.
+                // The Hub comes back from the notch (its Hub button) or the menu bar.
+                DispatchQueue.main.async {
+                    NSApp.setActivationPolicy(.accessory)
                 }
             }
         }
@@ -359,8 +386,11 @@ final class FlowHubController {
         NSApp.activate(ignoringOtherApps: true)
     }
 
+    /// ⌘Q and the Dock's Quitter: the Hub closes, Nook stays in the notch.
     func hide() {
-        window?.performClose(nil)
+        // On another Space close() may do nothing: hidden for sure, and out of the Dock.
+        if let window, window.isVisible { window.close(); window.orderOut(nil) }
+        NSApp.setActivationPolicy(.accessory)
     }
 
     func hideForCapture() {
@@ -411,14 +441,25 @@ struct FlowHubView: View {
         .groupBoxStyle(HubGroupBoxStyle())
         .environment(\.hubVisible, windowState.visible)
         .environment(\.hubPage, router.page)
+        .liveLanguage()
     }
+
+    /// Explorer mode: no sidebar. Only Settings keeps its menu, for its many sections.
+    private var showsSidebar: Bool { (crew ? router.beforeCrew : router.page).isSettings }
 
     private var app: some View {
         HStack(spacing: 0) {
-            HubSidebar(router: router)
-                .offset(x: crew ? -260 : 0)
+            if showsSidebar {
+                HubSidebar(router: router)
+                    .offset(x: crew ? -260 : 0)
+            }
             // The pages sit in one big card, like Wispr Flow's window.
-            page
+            VStack(spacing: 0) {
+                if !showsSidebar && router.page != .explorer && router.page != .crew {
+                    HubBackBar(router: router)
+                }
+                page
+            }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .background(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -434,7 +475,21 @@ struct FlowHubView: View {
 
     @ViewBuilder private var page: some View {
         // under the crew's page, the page it was opened from
-        switch crew ? router.beforeCrew : router.page {
+        HubPageView(page: crew ? router.beforeCrew : router.page, router: router)
+    }
+}
+
+/// One page of the Hub, by its name: in the window, or in the plugin window over the Explorer.
+struct HubPageView: View {
+    let page: HubPage
+    @ObservedObject var router: HubRouter
+
+    var body: some View {
+        switch page {
+        case .explorer:
+            HubExplorerPage(router: router)
+        case .plugin:
+            HubPluginPage(router: router)
         case .dictation, .insights, .dictionary, .snippets, .styles:
             HubHomePage(router: router)
         case .notes:
@@ -453,8 +508,12 @@ struct FlowHubView: View {
         case .notchHome:         HubNotchHomePage()
         case .menuBar:           HubMenuBarPage()
         case .touchBar:          HubTouchBarPage()
+        case .stocks:            HubStocksPage()
+        case .shelf:             HubShelfPage()
+        case .weather:           HubWeatherPage()
+        case .profiles:          HubProfilesPage()
         #if !APPSTORE
-        case .room:              HubRoomPage(router: router).environment(\.hubPage, .room)
+        case .room:              HubMarkLookPage()
         #endif
         case .vaultKeePass:
             HubKeePassPage()
@@ -467,11 +526,13 @@ struct FlowHubView: View {
         case .markAudioEQ:
             HubAudioStudioPage(tab: .eq)
         case .markChatAI:
-            HubAITranslatePage(tab: .chat)
+            HubAITranslatePage(tab: .usage)
         case .markTranslate:
             HubAITranslatePage(tab: .translate)
         case .markAIUsage:
             HubAITranslatePage(tab: .usage)
+        case .aiStats:
+            HubAIStatsPage()
         case .setupPermissions:
             HubPermissionsSetupPage(router: router)
         case .modules:
@@ -480,16 +541,16 @@ struct FlowHubView: View {
                 subtitle: tr("Active ou désactive tes modules, personnalise %1$@ et installe les outils.", FeatureConfigManager.currentAvatarName)
             ) {
                 HubCard(padding: 20) {
-                    SetupConfiguratorView(embeddedInHub: true, onDone: { router.page = .dictation })
+                    SetupConfiguratorView(embeddedInHub: true, onDone: { router.page = .explorer })
                 }
             }
         default:
-            if let section = router.page.settingsSection {
+            if let section = page.settingsSection {
                 VStack(alignment: .leading, spacing: 0) {
-                    HubHero(page: router.page, title: router.page.title, subtitle: HubPage.notchSubtitle(router.page))
+                    HubHero(page: page, title: page.title, subtitle: HubPage.notchSubtitle(page))
                         .padding(.horizontal, 28)
                         .padding(.top, 24)
-                    if router.page == .app {
+                    if page == .app {
                         // Coucou's window and its onboarding, above the app's startup, updates and language
                         SettingsView(embeddedSection: section, top: AnyView(HubAppCard()))
                             .id(section)
@@ -500,6 +561,32 @@ struct FlowHubView: View {
                 }
             }
         }
+    }
+}
+
+/// « ‹ Nook »: back to the Explorer, above every page that isn't Settings.
+private struct HubBackBar: View {
+    @ObservedObject var router: HubRouter
+    @State private var hover = false
+
+    var body: some View {
+        HStack {
+            Button { router.page = .explorer } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "chevron.left").font(.system(size: 11, weight: .semibold))
+                    Text("Nook").font(.system(size: 12.5, weight: .semibold))
+                }
+                .foregroundColor(hover ? HubTheme.text : HubTheme.secondary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .onHover { hover = $0 }
+            .keyboardShortcut("[", modifiers: .command)
+            Spacer()
+        }
+        .padding(.horizontal, 22)
+        .padding(.top, 12)
+        .padding(.bottom, 2)
     }
 }
 
@@ -656,11 +743,12 @@ struct HubSettingsGroup: Identifiable {
     let title: String
     let pages: [HubPage]
 
-    static let all: [HubSettingsGroup] = [
+    /// Read each time: the titles follow the language when it changes.
+    static var all: [HubSettingsGroup] { [
         HubSettingsGroup(id: "general", title: String(localized: "General"),
-                         pages: [.app, .setupPermissions, .general, .modules, .pills, .shortcuts, .privacy, .devices, .chat]),
+                         pages: [.app, .setupPermissions, .general, .modules, .pills, .shortcuts, .privacy]),
         HubSettingsGroup(id: "integrations", title: String(localized: "Integrations"), pages: [.integrations]),
-    ]
+    ] }
 }
 
 /// "Settings", at the foot of the sidebar, set apart from the sections.

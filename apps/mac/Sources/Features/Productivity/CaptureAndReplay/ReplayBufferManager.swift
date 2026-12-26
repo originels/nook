@@ -248,7 +248,8 @@ final class ReplayBufferManager: NSObject, ObservableObject {
     }
 
     func startDirectRecording() {
-        guard !isDirectRecording else { return }
+        // The Enregistrer plugin: removed, no recording starts.
+        guard !isDirectRecording, PluginRegistry.shared.isInstalled("record") else { return }
         statusMessage = tr("Démarrage enregistrement…")
 
         Task {
@@ -264,7 +265,8 @@ final class ReplayBufferManager: NSObject, ObservableObject {
             fmt.locale = Locale(identifier: "en_US_POSIX")
             fmt.dateFormat = "yyyy-MM-dd_HH-mm-ss"
             let outURL = destFolder.appendingPathComponent("Nook-Rec-\(fmt.string(from: Date())).mp4")
-            let includeAudio = self.recordAudioEnabled
+            // « Ta voix » is a feature of Enregistrer that can be turned off.
+            let includeAudio = self.recordAudioEnabled && PluginRegistry.shared.isOn("record", "voice")
 
             await beginWriterAsync(directWriter, at: outURL, width: streamWidth, height: streamHeight, includeAudio: includeAudio)
             self.directOutputURL = outURL
@@ -343,7 +345,8 @@ final class ReplayBufferManager: NSObject, ObservableObject {
     }
 
     func startBuffer(promptIfNeeded: Bool = true) {
-        guard !isRecording else { return }
+        // The Replay plugin: removed, the screen isn't kept.
+        guard !isRecording, PluginRegistry.shared.isInstalled("replay") else { return }
         statusMessage = tr("Initialisation Replay…")
         Task {
             guard await ensurePermission(promptIfNeeded: promptIfNeeded) else { return }

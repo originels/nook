@@ -631,7 +631,7 @@ enum VoiceAnswer {
         case .codexPlan:  return "Codex"
         case .agents:     return "Claude Code"
         case .music:      return "Music"
-        case .pills:      return "Coucou"
+        case .pills:      return "Nook"
         case .weatherToday, .weatherTomorrow: return "Météo"
         }
     }

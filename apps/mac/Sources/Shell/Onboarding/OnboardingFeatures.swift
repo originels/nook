@@ -29,10 +29,6 @@ struct OnboardingFeature: Identifiable, Equatable {
             .init(id: "voice", title: "OK Nook", localizedTitle: false, card: "onboarding.f.voice.card",
                   detail: "onboarding.f.voice.detail", color: "#F97316", symbol: "waveform"),
         ]
-        #if PHONE_LINK
-        list.append(.init(id: "iphone", title: "iPhone", localizedTitle: false, card: "onboarding.f.iphone.card",
-                          detail: "onboarding.f.iphone.detail", color: "#34D399", symbol: "iphone"))
-        #endif
         list.append(.init(id: "desktop", title: "onboarding.f.desktop", localizedTitle: true, card: "onboarding.f.desktop.card",
                           detail: "onboarding.f.desktop.detail", color: "#F472B6", symbol: "macwindow"))
         return list

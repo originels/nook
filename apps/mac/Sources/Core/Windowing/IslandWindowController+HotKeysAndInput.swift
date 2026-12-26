@@ -22,10 +22,6 @@ extension IslandWindowController {
                 expand(to: defaultView())
             }
 
-        case .openChat:
-            islandPanel.makeKey()
-            expand(to: .prompt)
-
         case .goToAlert:
             if state.pendingApproval != nil {
                 islandPanel.makeKey()
@@ -43,10 +39,6 @@ extension IslandWindowController {
             // Bringing an app to the front works sandboxed too (App Store build).
             performJumpToTerminal()
 
-        case .attachFrontWindow:
-            #if !APPSTORE
-            performAttachFrontWindow()
-            #endif
 
         case .nextPill:
             cyclePill(by: +1)
@@ -64,14 +56,6 @@ extension IslandWindowController {
         case .desktopToggle:
             DesktopMochiController.shared.flyOutOrHome()
 
-        case .wardrobeToggle:
-            if state.mode == .expanded && state.view == .wardrobe {
-                collapse()
-            } else {
-                islandPanel.makeKey()
-                expand(to: .wardrobe)
-            }
-
         case .talkToCoucou:
             #if !APPSTORE
             VoiceSpeaker.shared.stop()
@@ -80,6 +64,7 @@ extension IslandWindowController {
 
         case .captureScreen:
             #if !APPSTORE
+            guard PluginRegistry.shared.isInstalled("screen") else { return }
             appendAppLog("nb.log", "[Capture] shortcut pressed")
             ScreenCapture.shared.begin()
             #endif
@@ -93,6 +78,7 @@ extension IslandWindowController {
 
         case .quickScreenshot:
             #if !APPSTORE
+            guard PluginRegistry.shared.isInstalled("screen") else { return }
             appendAppLog("nb.log", "[Screenshot] shortcut pressed")
             QuickScreenshot.shared.take()
             #endif
@@ -211,22 +197,6 @@ extension IslandWindowController {
         }
         collapse(allowPendingApproval: true)
     }
-
-    #if !APPSTORE
-    func performAttachFrontWindow() {
-        guard let app = state.lastExternalApp else {
-            SoundEngine.shared.play("error"); return
-        }
-        guard let ctx = WindowContextCapture.captureActive(from: app) else {
-            SoundEngine.shared.play("error"); return
-        }
-        state.promptContext = ctx
-        SoundEngine.shared.play("approve")
-        NotificationCenter.default.post(name: .triggerEmote, object: BotEmote.happy)
-        islandPanel.makeKey()
-        expand(to: .prompt)
-    }
-    #endif
 
     // MARK: - Keyboard (Escape closes)
 
@@ -380,17 +350,6 @@ extension IslandWindowController {
             }
         }
 
-        // Wardrobe open/close from desktop Mochi right-click (does NOT post .hookExpand)
-        NotificationCenter.default.addObserver(forName: .openWardrobeFromDesktop, object: nil, queue: .main) { [weak self] _ in
-            guard let self else { return }
-            if self.state.mode == .expanded && self.state.view == .wardrobe {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    self.state.view = .overview
-                }
-            } else {
-                self.expand(to: .wardrobe)
-            }
-        }
 
         // .botDizzy — posted by BotEngine.slap() on 3rd hit; show confused view + recover after 3.3s
         NotificationCenter.default.addObserver(forName: .botDizzy, object: nil, queue: .main) { [weak self] _ in
@@ -502,14 +461,7 @@ extension IslandWindowController {
                 let windowCtx = self.windowContextAtPoint(mouse)
                 let inNotchZone = self.window?.frame.contains(mouse) == true
 
-                if let ctx = windowCtx {
-                    // Drop on a window → attach context as before
-                    self.hideDragGhost()
-                    self.state.promptContext = ctx
-                    SoundEngine.shared.play("approve")
-                    NotificationCenter.default.post(name: .triggerEmote, object: BotEmote.happy)
-                    self.expand(to: .prompt)
-                } else if !inNotchZone {
+                if windowCtx == nil && !inNotchZone {
                     // Drop outside notch zone → install Mochi on the desktop.
                     // Prevent hideDragGhost from closing the ghost panel so we can promote it.
                     let ghost = self.dragGhostPanel
@@ -572,21 +524,6 @@ extension IslandWindowController {
             finishDrag()
         }
 
-        NSEvent.addLocalMonitorForEvents(matching: .rightMouseDown) { [weak self] event in
-            guard let self else { return event }
-            MainActor.assumeIsolated {
-                guard self.wasInIsland, self.isBotHit(event.locationInWindow) else { return }
-                guard !self.state.mochiOnDesktop else { return }
-                if self.state.mode == .expanded && self.state.view == .wardrobe {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                        self.state.view = .overview
-                    }
-                } else {
-                    self.expand(to: .wardrobe)
-                }
-            }
-            return event
-        }
 
         // Track last external app for window context capture
         let ourBundle = Bundle.main.bundleIdentifier ?? ""
@@ -655,15 +592,21 @@ extension IslandWindowController {
                 state.togglePin()
             }
         case .toggleMicMute:
+            guard PluginRegistry.shared.isInstalled("audio") else { return }
             AudioManager.shared.toggleDefaultMicMute()
         case .appVolumeUp:
+            guard PluginRegistry.shared.isInstalled("audio") else { return }
             AudioManager.shared.adjustActiveAppVolume(delta: 0.06)
         case .appVolumeDown:
+            guard PluginRegistry.shared.isInstalled("audio") else { return }
             AudioManager.shared.adjustActiveAppVolume(delta: -0.06)
         case .appVolumeMute:
+            guard PluginRegistry.shared.isInstalled("audio") else { return }
             AudioManager.shared.toggleActiveAppMute()
         default:
             guard let target = action.targetView else { return }
+            // A page whose plugin is removed doesn't open (⌘⇧V without Presse-papier).
+            guard target.pluginID.map(PluginRegistry.shared.isInstalled) ?? true else { return }
             if state.mode == .expanded && state.view == target {
                 collapse()
             } else {
@@ -715,6 +658,8 @@ extension IslandWindowController {
         if let panel = window as? IslandPanel {
             let local = CGPoint(x: screenPoint.x - panel.frame.minX, y: screenPoint.y - panel.frame.minY)
             if islandHitRect(for: panel).insetBy(dx: -4, dy: -4).contains(local) { return true }
+            let island = panel.currentIslandFrame(nw: notchW, nh: notchH)
+            if FloatingButtons.shared.besideAreas(island: island).contains(where: { $0.contains(local) }) { return true }
         }
         for w in NSApp.windows where w !== self.window && w.isVisible {
             if w.frame.contains(screenPoint) { return true }

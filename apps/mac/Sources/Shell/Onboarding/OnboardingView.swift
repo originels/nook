@@ -1262,8 +1262,6 @@ struct OnboardingView: View {
     private static func bullets(_ id: String) -> [(String, String)] {
         switch id {
         case "notetaker": return [("person.slash", "onboarding.f.notetaker.b1"), ("trash", "onboarding.f.notetaker.b2")]
-        case "iphone":    return [("lock.iphone", "onboarding.f.iphone.b1"), ("hand.tap", "onboarding.f.iphone.b2"),
-                                  ("link", "onboarding.f.iphone.b3")]
         case "desktop":   return [("hand.draw", "onboarding.f.desktop.b1"), ("cursorarrow.click.2", "onboarding.f.desktop.b2"),
                                   ("tshirt", "onboarding.f.desktop.b3")]
         default:          return []
@@ -1444,25 +1442,6 @@ struct OnboardingView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .onboardingField(cornerRadius: 22)
-                // and its outfit
-                HStack(spacing: 10) {
-                    Text(String(localized: "hub.mochis.look-outfit"))
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(HubTheme.secondary)
-                    Picker("", selection: Binding(
-                        get: { store.editorOutfits[store.selectedEditor] },
-                        set: { store.pickEditorOutfit($0) }
-                    )) {
-                        ForEach(PillOutfits.choices, id: \.rawValue) { o in
-                            Text(o.displayName).tag(o)
-                        }
-                    }
-                    .labelsHidden()
-                    .fixedSize()
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-                .onboardingField(cornerRadius: 12)
             }
         case .agents:
             VStack(spacing: 14) {

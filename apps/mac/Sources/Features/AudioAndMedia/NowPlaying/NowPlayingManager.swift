@@ -45,6 +45,16 @@ final class NowPlayingManager: ObservableObject {
     }
 
     func refresh() {
+        // Without the Musique plugin there is nothing to show: skip the work.
+        guard PluginRegistry.shared.isInstalled("music") else {
+            if isPlaying || hasRecentTrack || !trackTitle.isEmpty {
+                isPlaying = false
+                hasRecentTrack = false
+                trackTitle = ""
+                sourceName = ""
+            }
+            return
+        }
         guard !isRefreshing else { return }
         if Date() < ignoreAudioPollUntil { return }
         isRefreshing = true

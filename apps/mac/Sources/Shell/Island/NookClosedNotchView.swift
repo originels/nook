@@ -150,7 +150,9 @@ enum ClosedNotchDisplayMode: Equatable {
     static var current: ClosedNotchDisplayMode {
         let media = NotchMediaCenter.shared.closedState
         let usage = AIUsageManager.shared
-        let aiActive = usage.isAIPageActive || (usage.compactDisplayMode == .alwaysPrimary && usage.compactActiveSnapshot != nil)
+        // The Usage IA plugin: without it, no quota on the closed notch.
+        let aiActive = PluginRegistry.shared.isInstalled("ai")
+            && (usage.isAIPageActive || (usage.compactDisplayMode == .alwaysPrimary && usage.compactActiveSnapshot != nil))
         if aiActive {
             return media.hasTrack ? .aiWithMusic : .aiQuota
         }
@@ -172,6 +174,10 @@ struct NookClosedNotchView: View {
     @ObservedObject private var usage = AIUsageManager.shared
     @ObservedObject private var battery = NotchBatteryMonitor.shared
     @ObservedObject private var cfg = FeatureConfigManager.shared
+    @ObservedObject private var side = SideNotch.shared
+    @ObservedObject private var stocks = StockWatch.shared
+    @ObservedObject private var weather = WeatherStore.shared
+    @ObservedObject private var profiles = ProfileStore.shared
 
     let width: CGFloat
     let height: CGFloat
@@ -218,7 +224,6 @@ struct NookClosedNotchView: View {
     }
 
     private var rightTransitionKey: String {
-        if battery.iconVisible { return "battery" }
         switch displayMode {
         case .aiWithMusic, .aiQuota:
             let pid = usage.compactActiveSnapshot?.id.rawValue ?? "antigravity"
@@ -247,6 +252,7 @@ struct NookClosedNotchView: View {
             .clipped()
             .animation(.spring(response: 0.36, dampingFraction: 0.84), value: displayMode)
             .animation(.spring(response: 0.34, dampingFraction: 0.86), value: leftTransitionKey)
+            .animation(.spring(response: 0.3, dampingFraction: 0.86), value: levelShown != nil)
 
             Spacer()
                 .frame(width: vertical ? width : physicalNotchWidth, height: vertical ? physicalNotchWidth : height)
@@ -258,6 +264,7 @@ struct NookClosedNotchView: View {
             .clipped()
             .animation(.spring(response: 0.36, dampingFraction: 0.84), value: displayMode)
             .animation(.spring(response: 0.34, dampingFraction: 0.86), value: rightTransitionKey)
+            .animation(.spring(response: 0.3, dampingFraction: 0.86), value: levelShown != nil)
         }
         .frame(width: width, height: height, alignment: .center)
         .contentShape(Rectangle())
@@ -266,8 +273,18 @@ struct NookClosedNotchView: View {
 
     // MARK: - Left Wing
 
+    /// The volume or the brightness while it changes (Hub › Organiser l’encoche › Dans l’encoche).
+    private var levelShown: AudioHUDPayload? {
+        locked || state.faceIDScanState != .idle ? nil : side.notchLevel
+    }
+
     @ViewBuilder
     private var leftWing: some View {
+        mainLeftWing
+    }
+
+    @ViewBuilder
+    private var mainLeftWing: some View {
         switch displayMode {
         case .aiWithMusic, .music:
             let m = activeMedia
@@ -306,13 +323,13 @@ struct NookClosedNotchView: View {
             .transition(Self.leftWingTransition)
 
         case .aiQuota:
-            MarkMochiAvatar(size: max(16, min(22, lineHeight - 10)))
-                .id("left-aiQuota")
+            idleAvatar
+                .id(profiles.markSleeps ? "left-aiQuota-asleep" : "left-aiQuota")
                 .transition(Self.leftWingTransition)
 
         case .idleMark:
-            MarkMochiAvatar(size: max(16, min(22, lineHeight - 10)))
-                .id("left-idle-avatar")
+            idleAvatar
+                .id(profiles.markSleeps ? "left-idle-asleep" : "left-idle-avatar")
                 .transition(Self.leftWingTransition)
             .contextMenu {
                 #if !APPSTORE
@@ -320,11 +337,24 @@ struct NookClosedNotchView: View {
                     FlowHubController.shared.show(.modules)
                 }
                 Button(tr("Ouvrir Nook Hub")) {
-                    FlowHubController.shared.show(.dictation)
+                    FlowHubController.shared.show(.explorer)
                 }
                 #endif
                 if !locked { NotchPositionMenu(state: state) }
             }
+        }
+    }
+
+    /// Mark, or a small moon while a profile (mode Concentration) lets him sleep.
+    @ViewBuilder
+    private var idleAvatar: some View {
+        if profiles.markSleeps {
+            Image(systemName: "moon.zzz.fill")
+                .font(.system(size: max(11, min(14, lineHeight - 14)), weight: .semibold))
+                .foregroundColor(Color(hex: "#F5F6F8").opacity(0.75))
+                .transition(Self.leftWingTransition)
+        } else {
+            MarkMochiAvatar(size: max(16, min(22, lineHeight - 10)))
         }
     }
 
@@ -340,22 +370,51 @@ struct NookClosedNotchView: View {
                 .symbolEffect(.pulse, isActive: state.faceIDScanState == .scanning)
                 .id("right-faceid")
                 .transition(Self.rightWingTransition)
-        } else if battery.iconVisible {
-            BlinkingBattery(level: battery.level)
-                .id("right-battery")
+        } else if let level = levelShown {
+            NotchLevelGauge(icon: level.iconName, level: Double(level.level), muted: level.isMuted)
+                .id("right-level")
                 .transition(Self.rightWingTransition)
         } else if locked {
             LockedPadlock(unlocking: unlocking)
                 .id("right-locked")
                 .transition(Self.rightWingTransition)
         } else {
+            RightTurns(battery: battery.iconVisible ? battery.level : nil) { baseRight }
+        }
+    }
+
+    /// What the right side shows on its own: the usage, the music or the name.
+    @ViewBuilder
+    private var baseRight: some View {
+        Group {
+            if profiles.closedNotch == .nothing {
+                // A profile (mode Concentration) keeps the right side empty.
+                Color.clear.frame(width: 1, height: 1)
+                    .id("right-profile-nothing")
+            } else if profiles.closedNotch == .weather, PluginRegistry.shared.isInstalled("weather"), weather.forecast != nil {
+                WeatherNotchBadge(height: lineHeight)
+                    .id("right-weather")
+                    .transition(Self.rightWingTransition)
+            } else if profiles.closedNotch == .stocks, PluginRegistry.shared.isInstalled("stocks"),
+                      let ticker = stocks.notchTicker ?? stocks.symbols.first {
+                NotchTickerView(id: ticker, height: lineHeight)
+                    .id("right-ticker-\(ticker)")
+                    .transition(Self.rightWingTransition)
+            } else if PluginRegistry.shared.isInstalled("stocks"), let ticker = stocks.notchTicker {
+                // A price chosen in the Hub (Bourse › Dans l’encoche fermée) takes the place.
+                NotchTickerView(id: ticker, height: lineHeight)
+                    .id("right-ticker-\(ticker)")
+                    .transition(Self.rightWingTransition)
+            } else if PluginRegistry.shared.isInstalled("weather"), weather.inClosedNotch, weather.forecast != nil {
+                // The weather of the chosen city (Météo › Dans l’encoche fermée).
+                WeatherNotchBadge(height: lineHeight)
+                    .id("right-weather")
+                    .transition(Self.rightWingTransition)
+            } else {
             switch displayMode {
             case .aiWithMusic, .aiQuota:
                 let snap = usage.compactActiveSnapshot ?? usage.antigravitySnapshot
-                CompactNotchSpeedometerView(
-                    snapshot: snap,
-                    showValue: usage.compactShowValue
-                )
+                CompactNotchSpeedometerView(snapshot: snap, showValue: usage.compactShowValue)
                 .id("right-ai-\(snap.id.rawValue)")
                 .transition(Self.rightWingTransition)
 
@@ -379,7 +438,7 @@ struct NookClosedNotchView: View {
                     .contextMenu {
                         #if !APPSTORE
                         Button(tr("Ouvrir Nook Hub")) {
-                            FlowHubController.shared.show(.dictation)
+                            FlowHubController.shared.show(.explorer)
                         }
                         Button(tr("Installation & Autorisations…")) {
                             FlowHubController.shared.show(.setupPermissions)
@@ -387,6 +446,7 @@ struct NookClosedNotchView: View {
                         #endif
                         NotchPositionMenu(state: state)
                     }
+            }
             }
         }
     }
@@ -457,5 +517,102 @@ struct LockedPadlock: View {
                 .animation(.smooth(duration: 0.35), value: finger)
         }
         .accessibilityLabel(tr("Mac verrouillé"))
+    }
+}
+
+// MARK: - The right side, in turns
+
+/// The agent at work that keeps a list of steps with some left: the one the page shows, else the
+/// last one active.
+@MainActor
+enum NotchAgent {
+    static func session(_ feed: LiveCodeFeed) -> LiveSession? {
+        let left: (LiveSession) -> Bool = { !$0.pill.isEmpty && $0.isWorking && $0.plan.contains { $0.status != .done } }
+        if let shown = feed.shown, left(shown) { return shown }
+        return feed.sessions.filter(left).max { $0.lastActive < $1.lastActive }
+    }
+}
+
+/// The right side of the closed notch: when several things have something to say (a low battery,
+/// the AI's steps, the usage), each in turn. A critical battery
+/// stays twice as long.
+private struct RightTurns<Base: View>: View {
+    let battery: Int?
+    @ViewBuilder let base: () -> Base
+    @ObservedObject private var feed = LiveCodeFeed.shared
+    private static var turn: TimeInterval { 2.4 }
+
+    private enum Turn: Hashable { case base, battery, steps }
+
+    var body: some View {
+        let session = NotchAgent.session(feed)
+        let turns = turns(session)
+        if turns.count < 2 {
+            base()
+        } else {
+            TimelineView(.periodic(from: .now, by: Self.turn)) { context in
+                let now = context.date
+                let slot = Int(now.timeIntervalSinceReferenceDate / Self.turn) % max(1, turns.count)
+                let turn = turns.isEmpty ? .base : turns[slot]
+                ZStack {
+                    view(turn, session: session)
+                        .id(turn)
+                        .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                }
+                .animation(.easeInOut(duration: 0.35), value: turn)
+            }
+        }
+    }
+
+    private func turns(_ session: LiveSession?) -> [Turn] {
+        var all: [Turn] = []
+        if let battery { all += battery <= 10 ? [.battery, .battery] : [.battery] }
+        if let session {
+            all.append(.steps)
+        }
+        all.append(.base)
+        return all
+    }
+
+    @ViewBuilder
+    private func view(_ turn: Turn, session: LiveSession?) -> some View {
+        switch turn {
+        case .base: base()
+        case .battery: BlinkingBattery(level: battery ?? 0)
+        case .steps: if let session { PlanCounter(plan: session.plan) }
+        }
+    }
+}
+
+/// "3/7" under a ring that fills as the steps get done: the same size as the usage counter.
+private struct PlanCounter: View {
+    let plan: [PlanStep]
+
+    var body: some View {
+        let done = plan.filter { $0.status == .done }.count
+        let arc: CGFloat = 2.0 / 3.0
+        VStack(spacing: -1.5) {
+            ZStack {
+                Circle().trim(from: 0, to: arc)
+                    .stroke(Color.white.opacity(0.22), style: StrokeStyle(lineWidth: 2.3, lineCap: .round))
+                Circle().trim(from: 0, to: arc * CGFloat(done) / CGFloat(max(1, plan.count)))
+                    .stroke(Color.white, style: StrokeStyle(lineWidth: 2.3, lineCap: .round))
+            }
+            .rotationEffect(.degrees(150))
+            .overlay {
+                Image(systemName: "checklist").font(.system(size: 6.5, weight: .bold)).foregroundColor(.white)
+            }
+            .frame(width: 17, height: 17)
+            .frame(width: 24, height: 17)
+            Text("\(done)/\(plan.count)")
+                .font(.system(size: 8.5, weight: .bold).monospacedDigit())
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .fixedSize()
+                .contentTransition(.numericText(value: Double(done)))
+                .animation(.spring(response: 0.36, dampingFraction: 0.84), value: done)
+        }
+        .help(plan.enumerated().map { "\($0.offset + 1). \($0.element.title)" }.joined(separator: "\n"))
+        .accessibilityLabel("\(done)/\(plan.count)")
     }
 }

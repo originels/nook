@@ -33,7 +33,16 @@ extension IslandWindowController {
                 .offsetBy(dx: islandPanel.frame.minX, dy: islandPanel.frame.minY)
             moveGrab = state.mode == .expanded ? .zero : CGSize(width: island.midX - start.x, height: island.midY - start.y)
             let screen = Self.islandScreen()
-            travel = NotchTravel(from: Self.goal(for: island, at: currentSpot, on: screen), on: screen, like: islandPanel)
+            let real = Self.screenGeometry(for: screen)
+            let atBottom = state.islandPlacement == .edge && IslandPlacement.spot.edge == .bottom
+            let home = NotchTravel.Home(
+                size: real.hasNotch ? CGSize(width: real.width, height: real.height)
+                    : CGSize(width: ClosedNotchDisplayMode.closedWidth(physicalNotchWidth: real.width, height: real.height), height: real.height),
+                lift: real.hasNotch ? 0 : IslandScreenGeometry.islandGap, notch: real.hasNotch)
+            travel = NotchTravel(from: Self.goal(for: island, at: currentSpot, on: screen),
+                                 lift: atBottom ? IslandPlacement.bottomGap : state.islandPlacement == .notch ? home.lift : 0,
+                                 round: atBottom || (state.islandPlacement == .notch && !real.hasNotch) ? 1 : 0,
+                                 home: home, on: screen, like: islandPanel)
             islandPanel.alphaValue = 0
             if state.mode == .expanded { collapse() }
             hoverTimer?.cancel()

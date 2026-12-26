@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Core Speedometer Arc (no needle — dynamic AI logo centered inside open arch, percentage below)
 
-private struct SpeedometerProgressArc: Shape {
+struct SpeedometerProgressArc: Shape {
     var fraction: Double
     let startDeg: Double
     let sweepDeg: Double
@@ -314,5 +314,52 @@ struct CompactNotchSpeedometerView: View {
             }
         }
         .help("\(snapshot.id.displayName) · \(snapshot.quotaNote ?? "\(snapshot.source.label) · \(snapshot.detailSubtitle)")")
+    }
+}
+
+
+// MARK: - Volume & brightness in the closed notch
+
+/// The volume or the brightness drawn like the usage counter: the same open arc, in black and white,
+/// its sign in the middle and the percentage under it.
+struct NotchLevelGauge: View {
+    let icon: String
+    /// 0…1
+    let level: Double
+    var muted = false
+
+    private static let startDeg: Double = 155.0
+    private static let sweepDeg: Double = 230.0
+    private let lineWidth: CGFloat = 2.3
+
+    private var clamped: Double { muted ? 0 : min(1, max(0, level.isFinite ? level : 0)) }
+
+    var body: some View {
+        VStack(spacing: -1.5) {
+            GeometryReader { geo in
+                let cy = geo.size.height * 0.58
+                ZStack {
+                    SpeedometerProgressArc(fraction: 1, startDeg: Self.startDeg, sweepDeg: Self.sweepDeg, lineWidth: lineWidth)
+                        .stroke(Color.white.opacity(0.16), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    SpeedometerProgressArc(fraction: clamped, startDeg: Self.startDeg, sweepDeg: Self.sweepDeg, lineWidth: lineWidth)
+                        .stroke(Color(hex: "#F5F6F8"), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: clamped)
+                    Image(systemName: muted ? "speaker.slash.fill" : icon)
+                        .font(.system(size: 7.5, weight: .bold))
+                        .foregroundColor(.white)
+                        .contentTransition(.symbolEffect(.replace))
+                        .position(x: geo.size.width / 2, y: cy)
+                }
+            }
+            .frame(width: 24, height: 17)
+
+            Text(muted ? "0%" : "\(Int((clamped * 100).rounded()))%")
+                .font(.system(size: 8.5, weight: .bold).monospacedDigit())
+                .foregroundColor(Color(hex: "#E5E7EB"))
+                .lineLimit(1)
+                .fixedSize()
+                .contentTransition(.numericText(value: clamped))
+                .animation(.spring(response: 0.3, dampingFraction: 0.85), value: clamped)
+        }
     }
 }

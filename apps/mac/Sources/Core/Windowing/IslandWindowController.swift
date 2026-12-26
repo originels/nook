@@ -13,6 +13,7 @@ final class IslandWindowController: NSWindowController {
 
     var wasInIsland = false
     var frameTimer: Timer?
+    var dockWatch: Timer?
     var keyMonitor: Any?
     var viewSubscription: AnyCancellable?
     var displaySubscription: AnyCancellable?
@@ -141,7 +142,8 @@ final class IslandWindowController: NSWindowController {
             .environmentObject(AppState.shared)
             .environment(\.layoutDirection, .leftToRight)
             .preferredColorScheme(.dark)
-            .modifier(AppReviewAsker()))
+            .modifier(AppReviewAsker())
+            .liveLanguage())
         hosting.frame = NSRect(origin: .zero, size: contentSize)
         hosting.autoresizingMask = [.width, .height]
         hosting.allowedTouchTypes.insert(.indirect)
@@ -158,6 +160,17 @@ final class IslandWindowController: NSWindowController {
                 // The voice mail card stays on screen: the file will be its attachment.
                 if AppState.shared.voiceMailDraft != nil && AppState.shared.view == .mail {
                     NotificationCenter.default.post(name: .botMorphTo, object: CGFloat(1))
+                    return
+                }
+                // Étagère: the notch opens on the shelf, unless sessions wait for a file.
+                let shelf = ShelfStore.shared
+                #if !APPSTORE
+                let sessions = !SessionDrop.targets(AppState.shared).isEmpty
+                #else
+                let sessions = false
+                #endif
+                if shelf.isActive, shelf.opensOnDrag, !sessions {
+                    NotificationCenter.default.post(name: .hookExpand, object: IslandView.shelf)
                     return
                 }
                 UploadSequenceEngine.shared.enterZone(x: iLoc.x, y: iLoc.y)
@@ -200,6 +213,11 @@ final class IslandWindowController: NSWindowController {
                     return
                 }
                 #endif
+                if ShelfStore.shared.isActive {
+                    UploadSequenceEngine.shared.exitZone()
+                    ShelfStore.shared.take(urls, state: AppState.shared)
+                    return
+                }
                 await FileDropHandler.handle(urls: urls, state: AppState.shared)
             }
         }
@@ -224,7 +242,7 @@ final class IslandWindowController: NSWindowController {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] newView in
                 guard let self else { return }
-                let transient: Set<IslandView> = [.greeting, .confused, .upload, .uploading, .choose, .approval, .question, .error, .finished, .update, .whatsNew, .listening, .voiceResult,
+                let transient: Set<IslandView> = [.greeting, .confused, .upload, .uploading, .choose, .approval, .question, .error, .finished, .update, .whatsNew, .listening, .voiceResult, .announce,
                                                   .empty, .note, .integrationEvent, .passkeyPrompt]
                 if !transient.contains(newView) {
                     self.state.lastUserView = newView
@@ -254,6 +272,7 @@ final class IslandWindowController: NSWindowController {
                 self?.relocate(to: Self.islandScreen())
             }
 
+        watchDock()
         // Screen plugged/unplugged, lid closed, arrangement or resolution changed.
         NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
@@ -575,11 +594,13 @@ final class IslandWindowController: NSWindowController {
         if let below = FloatingButtons.shared.area(island: islandRect) { hoverRect = hoverRect.union(below) }
         let popupOpen = isAnyPopupMenuOpen()
         let inIsland = hoverRect.contains(local) || popupOpen
+        // On a button beside the closed notch: it takes the click, but the notch doesn't open.
+        let onBeside = FloatingButtons.shared.besideAreas(island: islandRect).contains { $0.contains(local) }
         let peek = placement.isCorner && state.mode == .compact && inIsland
         if state.cornerPeek != peek { state.cornerPeek = peek }
 
         // Toggle click-through (keep active during pending clicks, drags, or SwiftUI menu popups)
-        let shouldAcceptMouse = inIsland || pendingIslandClick || inAttachDrag || attachDragStart != nil || moveStart != nil || popupOpen
+        let shouldAcceptMouse = inIsland || onBeside || pendingIslandClick || inAttachDrag || attachDragStart != nil || moveStart != nil || popupOpen
         if panel.ignoresMouseEvents == shouldAcceptMouse {
             panel.ignoresMouseEvents = !shouldAcceptMouse
             if shouldAcceptMouse, let cv = panel.contentView {
@@ -1006,6 +1027,36 @@ extension IslandWindowController {
         let real = screenGeometry(for: screen)
         IslandPlacement.screen = screen.frame
         IslandPlacement.realNotch = real.hasNotch ? CGSize(width: real.width, height: real.height) : .zero
+        IslandPlacement.dockBar = dockBar(on: screen)
+    }
+
+    /// The Dock's bar when it is at the bottom of `screen` and always shown: the room the Mac keeps
+    /// for it, its bar being the icons and a little margin around them.
+    static func dockBar(on screen: NSScreen) -> (gap: CGFloat, height: CGFloat)? {
+        let dock = UserDefaults(suiteName: "com.apple.dock")
+        guard (dock?.string(forKey: "orientation") ?? "bottom") == "bottom", dock?.bool(forKey: "autohide") != true else { return nil }
+        let room = screen.visibleFrame.minY - screen.frame.minY
+        guard room > 20 else { return nil }
+        let tile = CGFloat(dock?.object(forKey: "tilesize") as? Double ?? 48)
+        let height = min(room, tile + 16)
+        return (room - height, height)
+    }
+
+    /// The Dock may change size without the screen telling: looked at now and then, only while
+    /// the notch sits at the bottom.
+    func watchDock() {
+        dockWatch?.invalidate()
+        dockWatch = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, AppState.shared.islandPlacement == .edge, IslandPlacement.spot.edge == .bottom else { return }
+                let screen = Self.islandScreen()
+                let bar = Self.dockBar(on: screen)
+                if bar?.gap != IslandPlacement.dockBar?.gap || bar?.height != IslandPlacement.dockBar?.height {
+                    self.relocate(to: screen)
+                }
+            }
+        }
+        dockWatch?.tolerance = 1
     }
 
     static func islandScreen() -> NSScreen {

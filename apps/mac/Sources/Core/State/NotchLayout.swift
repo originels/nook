@@ -4,7 +4,7 @@ import Foundation
 // What the open notch shows and in which order, chosen in the Hub ("Organiser l'encoche").
 
 enum HomeCard: String, CaseIterable, Identifiable {
-    case music, calendar, usage, calculator, clock, activity, none
+    case music, calendar, usage, calculator, clock, activity, stocks, weather, none
 
     var id: String { rawValue }
     var title: String {
@@ -15,6 +15,8 @@ enum HomeCard: String, CaseIterable, Identifiable {
         case .calculator: return tr("Calculette")
         case .clock:    return tr("Horloge")
         case .activity: return tr("Activité du jour")
+        case .stocks:   return tr("Bourse")
+        case .weather:  return tr("Météo")
         case .none:     return tr("Rien")
         }
     }
@@ -39,7 +41,7 @@ enum HomeButton: String, CaseIterable, Identifiable {
         case .record:      return tr("Enregistrer l’écran")
         case .closedLid:   return tr("Capot fermé")
         case .mirror:      return tr("Miroir caméra")
-        case .settings:    return tr("Réglages")
+        case .settings:    return tr("Ouvrir le Hub")
         case .pin:         return tr("Épingler")
         case .close:       return tr("Fermer l’encoche")
         case .positionLock: return tr("Verrou de position")
@@ -122,6 +124,8 @@ final class NotchLayout: ObservableObject {
     /// The only card of Home under the large size.
     @Published var middleCard: HomeCard = .music { didSet { save() } }
     @Published var smallIcons = false { didSet { save() } }
+    /// Empty places kept in a row of buttons, by place (NotchPlace): their room stays free.
+    @Published var emptySlots: [String: Int] = [:] { didSet { save() } }
     @Published var showWhenLocked = true { didSet { save() } }
 
     /// The code page leaves the notch when nothing happened for a while (LiveCodeFeed).
@@ -134,11 +138,18 @@ final class NotchLayout: ObservableObject {
     @Published var codeIsResting = false
 
     var visibleTabs: [IslandView] {
-        [.overview] + tabs.filter { !hiddenTabs.contains($0) && !($0 == .liveCode && codeIsResting) }
+        [.overview] + tabs.filter {
+            !hiddenTabs.contains($0) && !($0 == .liveCode && codeIsResting) && !ProfileStore.shared.hides($0)
+                && ($0.pluginID.map(PluginRegistry.shared.isInstalled) ?? true)
+        }
     }
-    var visibleTopButtons: [HomeButton] { topButtons.filter { !hiddenTopButtons.contains($0) } }
-    var visibleButtons: [HomeButton] { buttons.filter { !hiddenButtons.contains($0) } }
-    var visibleLeftButtons: [HomeButton] { leftButtons.filter { !hiddenLeftButtons.contains($0) } }
+    var visibleTopButtons: [HomeButton] { topButtons.filter { !hiddenTopButtons.contains($0) && Self.hasPlugin($0) } }
+    var visibleButtons: [HomeButton] { buttons.filter { !hiddenButtons.contains($0) && Self.hasPlugin($0) } }
+    var visibleLeftButtons: [HomeButton] { leftButtons.filter { !hiddenLeftButtons.contains($0) && Self.hasPlugin($0) } }
+    /// A button whose plugin is removed leaves the notch (and comes back with it).
+    private static func hasPlugin(_ button: HomeButton) -> Bool {
+        button.pluginID.map(PluginRegistry.shared.isInstalled) ?? true
+    }
 
     // MARK: Sizes
 
@@ -157,13 +168,13 @@ final class NotchLayout: ObservableObject {
     }
 
     /// The place of one button under the cards, each volume slider taking its own.
-    func bottomSlot(_ shown: [HomeButton], width: CGFloat) -> CGFloat {
+    func bottomSlot(_ shown: [HomeButton], width: CGFloat, empty: Int = 0) -> CGFloat {
         let sliders = shown.filter { $0 == .volume }.count
-        return min(fullButton + 7, (width - 70 - CGFloat(sliders) * 175) / CGFloat(max(1, shown.count - sliders)))
+        return min(fullButton + 7, (width - 70 - CGFloat(sliders) * 175) / CGFloat(max(1, shown.count + empty - sliders)))
     }
 
     /// The pages that have narrow versions. The others (questions, mail…) keep the full width.
-    static let narrowViews: Set<IslandView> = [.overview, .menuGrid, .audioMixer, .keepass, .clipboard, .liveCode, .approval, .notes, .quickTranslate]
+    static let narrowViews: Set<IslandView> = [.overview, .menuGrid, .audioMixer, .keepass, .clipboard, .liveCode, .approval, .notes, .quickTranslate, .stocks, .shelf, .weather]
 
     /// A card is in one place at a time: choosing the other side's card swaps them.
     func place(_ card: HomeCard, left: Bool) {
@@ -181,13 +192,14 @@ final class NotchLayout: ObservableObject {
         (topButtons, hiddenTopButtons) = (HomeButton.top + HomeButton.bottom, Set(HomeButton.bottom))
         (tabs, hiddenTabs) = (Self.allTabs, Self.extraTabs)
         (size, middleCard, smallIcons) = (.large, .music, false)
+        emptySlots = [:]
         hidesRestingCode = true
     }
 
     // MARK: Saved choices
 
-    private static let extraTabs: Set<IslandView> = [.notes, .quickTranslate]
-    private static let allTabs = IslandView.notchMainTabs.filter { $0 != .overview } + [.notes, .quickTranslate]
+    private static let extraTabs: Set<IslandView> = [.notes, .quickTranslate, .stocks, .shelf, .weather]
+    private static let allTabs = IslandView.notchMainTabs.filter { $0 != .overview } + [.notes, .quickTranslate, .stocks, .shelf, .weather]
     private static let key = "nook.notchLayout.v1"
     private var isLoading = true
 
@@ -205,6 +217,7 @@ final class NotchLayout: ObservableObject {
         var smallCard, size: String?
         /// What the names of the sizes stand for: "small" was a narrower one, "normal" today's small.
         var sizes: Int?
+        var emptySlots: [String: Int]?
     }
 
     private init() {
@@ -229,6 +242,7 @@ final class NotchLayout: ObservableObject {
         let known = saved.size.flatMap(NotchSize.init) ?? (saved.small == true ? .small : .large)
         size = saved.sizes == nil && known == .normal ? .small : known
         smallIcons = saved.smallIcons ?? false
+        emptySlots = saved.emptySlots ?? [:]
     }
 
     /// The saved order without what no longer exists, then what is new, hidden or not as by default.
@@ -245,7 +259,8 @@ final class NotchLayout: ObservableObject {
                           topButtons: topButtons.map(\.rawValue), hiddenTopButtons: hiddenTopButtons.map(\.rawValue),
                           leftButtons: leftButtons.map(\.rawValue), hiddenLeftButtons: hiddenLeftButtons.map(\.rawValue),
                           volume: nil, locked: showWhenLocked, small: nil, smallIcons: smallIcons,
-                          smallCard: middleCard.rawValue, size: size.rawValue, sizes: 2)
+                          smallCard: middleCard.rawValue, size: size.rawValue, sizes: 2,
+                          emptySlots: emptySlots.isEmpty ? nil : emptySlots)
         UserDefaults.standard.set(try? JSONEncoder().encode(saved), forKey: Self.key)
         NotificationCenter.default.post(name: .islandResize, object: nil)
     }
@@ -272,5 +287,11 @@ extension NotchLayout {
             }
         }
         return Array(list.prefix(left ? size.bottomLeft : size.bottomRight))
+    }
+
+    /// The empty places really kept at the bottom: as many as there is room for after the buttons.
+    func bottomSlots(left: Bool) -> Int {
+        let room = (left ? currentSize.bottomLeft : currentSize.bottomRight) - bottom(left: left).count
+        return max(0, min(emptySlots[left ? "bottomLeft" : "bottomRight"] ?? 0, room))
     }
 }

@@ -24,7 +24,7 @@ struct HubHomePage: View {
     var body: some View {
         HubPageScaffold(
             title: greeting,
-            subtitle: tr("Mots de passe, Presse-papier, Audio Studio, Captures et Nook IA.")
+            subtitle: tr("Mots de passe, Presse-papier, Audio Studio, Captures et usage des IA.")
         ) {
             HStack(spacing: 8) {
                 Button {
@@ -308,8 +308,8 @@ private struct HubQuickActionsBar: View {
             }
 
             quickButton(
-                title: tr("Nook IA"),
-                subtitle: tr("Chat, Traduction & Quotas"),
+                title: tr("Usage IA"),
+                subtitle: tr("Quotas & Traduction"),
                 symbol: "sparkles"
             ) {
                 router.page = .markChatAI

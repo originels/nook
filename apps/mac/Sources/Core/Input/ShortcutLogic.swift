@@ -9,15 +9,12 @@ import Foundation
 enum ShortcutAction: String, CaseIterable, Sendable {
     // MARK: Global (Carbon RegisterEventHotKey)
     case toggleIsland      = "toggleIsland"      // ⌘⇧N — open / close island (toggle)
-    case openChat          = "openChat"           // ⌃⌥Space — open island on chat, focus field
     case goToAlert         = "goToAlert"          // ⌃⌥A — jump to pending alert
     case jumpToTerminal    = "jumpToTerminal"     // ⌃⌥T — focus agent terminal
-    case attachFrontWindow = "attachFrontWindow"  // ⌃⌥W — attach front window (non-AppStore)
     case nextPill          = "nextPill"           // ⌃⌥] — next pill, open if closed
     case prevPill          = "prevPill"           // ⌃⌥[ — previous pill, open if closed
     case muteToggle        = "muteToggle"         // ⌃⌥M — mute / unmute sounds
     case desktopToggle     = "desktopToggle"      // ⌃⌥D — send Mochi to desktop / bring back
-    case wardrobeToggle    = "wardrobeToggle"     // ⌃⌥G — open / close wardrobe
     case talkToCoucou      = "talkToCoucou"       // (unset) — start listening without wake phrase (non-AppStore)
     case captureScreen     = "captureScreen"      // ⌘⇧S — capture a part of the screen for Claude (non-AppStore)
     case quickScreenshot   = "quickScreenshot"    // ⌘⇧2 — the whole screen: copied, and a thumbnail to drag (non-AppStore)
@@ -43,15 +40,12 @@ enum ShortcutAction: String, CaseIterable, Sendable {
     var displayName: String {
         switch self {
         case .toggleIsland:      return String(localized: "shortcut.open-close-island")
-        case .openChat:          return String(localized: "shortcut.open-chat")
         case .goToAlert:         return String(localized: "shortcut.go-to-alert")
         case .jumpToTerminal:    return String(localized: "shortcut.jump-to-terminal")
-        case .attachFrontWindow: return String(localized: "shortcut.attach-front-window")
         case .nextPill:          return String(localized: "shortcut.next-pill")
         case .prevPill:          return String(localized: "shortcut.prev-pill")
         case .muteToggle:        return String(localized: "shortcut.mute-toggle")
         case .desktopToggle:     return String(localized: "shortcut.desktop-toggle")
-        case .wardrobeToggle:    return String(localized: "shortcut.wardrobe")
         case .talkToCoucou:      return String(localized: "shortcut.talk-to-coucou")
         case .captureScreen:     return String(localized: "shortcut.capture")
         case .quickScreenshot:   return String(localized: "shortcut.screenshot")
@@ -61,7 +55,7 @@ enum ShortcutAction: String, CaseIterable, Sendable {
 
     /// Whether this action should be omitted from App Store builds.
     var isAppStoreOnly: Bool { false }
-    var isNonAppStore: Bool  { self == .attachFrontWindow || self == .talkToCoucou || self == .captureScreen || self == .quickScreenshot || self == .newSession }
+    var isNonAppStore: Bool  { self == .talkToCoucou || self == .captureScreen || self == .quickScreenshot || self == .newSession }
 
     /// Whether the shortcut is enabled by default.
     /// `toggleIsland` and `talkToCoucou` are off by default; all others are on.
@@ -103,15 +97,12 @@ enum ShortcutLogic {
 
     static let defaults: [ShortcutAction: ShortcutSpec] = [
         .toggleIsland:      ShortcutSpec(keyCode: 45, nsFlags: ShortcutSpec.cmdShift), // ⌘⇧N
-        .openChat:          ShortcutSpec(keyCode: 49, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥Space
         .goToAlert:         ShortcutSpec(keyCode: 0,  nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥A
         .jumpToTerminal:    ShortcutSpec(keyCode: 17, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥T
-        .attachFrontWindow: ShortcutSpec(keyCode: 13, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥W
         .nextPill:          ShortcutSpec(keyCode: 30, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥]
         .prevPill:          ShortcutSpec(keyCode: 33, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥[
         .muteToggle:        ShortcutSpec(keyCode: 46, nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥M
         .desktopToggle:     ShortcutSpec(keyCode: 2,  nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥D
-        .wardrobeToggle:    ShortcutSpec(keyCode: 5,  nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥G
         .talkToCoucou:      ShortcutSpec(keyCode: 9,  nsFlags: ShortcutSpec.ctrlOpt),  // ⌃⌥V (disabled by default)
         .captureScreen:     ShortcutSpec(keyCode: 1,  nsFlags: ShortcutSpec.cmdShift), // ⌘⇧S
         .quickScreenshot:   ShortcutSpec(keyCode: 19, nsFlags: ShortcutSpec.cmdShift), // ⌘⇧2 (next to macOS's ⌘⇧3, free)

@@ -63,6 +63,10 @@ enum IslandView: String, CaseIterable {
     case menuGrid
     case overview, empty, approval, question, error, finished
     case clipboard, liveCode, keepass, passkeyPrompt, quickTranslate, activity, notes
+    /// The prices of the shares the user follows (StockWatch).
+    case stocks
+    /// Files waiting to be dragged somewhere else (ShelfStore), and the weather (WeatherStore).
+    case shelf, weather
     case audioMixer, audioDevices, audioEQ, replayClip, systemOverview
     case integrationEvent
     case confused, upload, uploading, choose, mail, prompt
@@ -74,6 +78,7 @@ enum IslandView: String, CaseIterable {
     case update       // a new version card
     case whatsNew     // What's new card
     case launch       // Session Launcher (⌃⌥N)
+    case announce     // an AI finished, its usage started again…: the notch opens on it for a few seconds
 
     /// Single flat Notch navigation bar (Home, Mixer, Passwords, Clipboard — no AI, no Shelf/AirDrop)
     static let notchMainTabs: [IslandView] = [
@@ -99,6 +104,9 @@ enum IslandView: String, CaseIterable {
         case .quickTranslate:    return tr("Traduction")
         case .activity:          return tr("Activité")
         case .notes:             return tr("Bloc-notes")
+        case .stocks:            return tr("Bourse")
+        case .shelf:             return tr("Étagère")
+        case .weather:           return tr("Météo")
         case .audioMixer:        return tr("Mixeur Apps")
         case .audioDevices:      return tr("Sorties & Micro")
         case .audioEQ:           return tr("Égaliseur")
@@ -121,6 +129,7 @@ enum IslandView: String, CaseIterable {
         case .recap:             return tr("Récap hebdo")
         case .listening:         return tr("À l'écoute")
         case .voiceResult:       return tr("Réponse vocale")
+        case .announce:          return tr("Annonce")
         case .capture:           return tr("Capture rapide")
         case .update:            return tr("Mise à jour")
         case .whatsNew:          return tr("Nouveautés")
@@ -159,6 +168,9 @@ enum IslandView: String, CaseIterable {
         case .quickTranslate:    return "character.book.closed.fill"
         case .activity:          return "bell.fill"
         case .notes:             return "note.text"
+        case .stocks:            return "chart.line.uptrend.xyaxis"
+        case .shelf:             return "tray.full"
+        case .weather:           return "cloud.sun.fill"
         case .audioMixer:        return "slider.horizontal.3"
         case .audioDevices:      return "speaker.wave.2.fill"
         case .audioEQ:           return "dial.medium.fill"
@@ -444,6 +456,9 @@ enum IslandConst {
         .passkeyPrompt:  ViewLayout(height: 190, botX: 62, botY: nil, botDiameter: 0, agentMode: .column, isFlexibleHeight: true, showBot: false),
         .quickTranslate: ViewLayout(height: MarkTheme.NotchTemplate.standardHeight, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .activity:       ViewLayout(height: MarkTheme.NotchTemplate.atelierHeight, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
+        .shelf:          ViewLayout(height: 200, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
+        .weather:        ViewLayout(height: 232, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
+        .stocks:         ViewLayout(height: 232, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .notes:          ViewLayout(height: MarkTheme.NotchTemplate.atelierHeight, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .audioMixer:     ViewLayout(height: 232, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
         .audioDevices:   ViewLayout(height: 232, botX: 54, botY: nil, botDiameter: 0, agentMode: .none, isFlexibleHeight: true, showBot: false),
@@ -456,6 +471,7 @@ enum IslandConst {
         .wardrobe:       ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 68, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .recap:          ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 62, botY: nil, botDiameter: 0, agentMode: .column, showBot: false),
         .listening:      ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 68, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
+        .announce:       ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 58, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .voiceResult:    ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 68, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .capture:        ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 58, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),
         .launch:         ViewLayout(height: MarkTheme.NotchTemplate.compactHeight, botX: 58, botY: nil, botDiameter: 0, agentMode: .none, showBot: false),

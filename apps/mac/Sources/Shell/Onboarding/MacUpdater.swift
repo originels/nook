@@ -3,12 +3,19 @@ import AppKit
 import Foundation
 import Security
 
-// "New version" in the notch, and one click to get it (GitHub build only: the App Store updates
-// its own build). Coucou looks at its own GitHub releases only once the user said yes, a few
-// times a day; nothing about the user goes with the request. The update is downloaded from
-// GitHub only, then checked before anything is replaced: the app in the zip must be Coucou
-// (bundle id and the announced version), signed with Louis's Developer ID, and accepted by
-// Gatekeeper (notarized). Only then does it take the place of the running app, which restarts.
+// Updates from GitHub (GitHub build only: the App Store updates its own build).
+//
+// Nook asks GitHub for its releases a few times a day. GitHub sees the Mac's IP address, as for any
+// web page; nothing else goes with the request (no account, no list of apps, nothing about the user).
+// An update is installed only when it is signed with Nook's update key: Nook.zip must match
+// Nook.zip.sig, made with the private key that stays in the developer's Keychain
+// (scripts/update_key.swift). A zip changed on the way, or a release without a signature, is never
+// installed. Then the app in the zip must be Nook (bundle id, the announced version) and its code
+// signature intact.
+//
+// Automatic (the default): the new version is downloaded and checked in the background, then takes
+// the place of this one when Nook quits; "Relancer" does it at once. Off: Nook only says
+// "Nook X est disponible", and "Mettre à jour" installs it.
 
 @MainActor
 final class MacUpdater: ObservableObject {
@@ -16,14 +23,16 @@ final class MacUpdater: ObservableObject {
 
     enum Phase: Equatable {
         case idle
-        /// Asking once whether Coucou may look at GitHub.
+        /// Kept for the card; Nook no longer asks before looking at GitHub.
         case asking
         case available(MacUpdate.Release)
         case downloading(MacUpdate.Release, fraction: Double)
         case verifying(MacUpdate.Release)
+        /// Downloaded and checked: installed when Nook quits, or now with "Relancer".
+        case ready(MacUpdate.Release)
         case installing(MacUpdate.Release)
         case relaunching(MacUpdate.Release)
-        /// Coucou can't replace itself here (not in Applications, or not writable): GitHub it is.
+        /// Nook can't replace itself here (not in Applications, not writable, no signature): GitHub it is.
         case manual(MacUpdate.Release)
         case failed(MacUpdate.Release, String)
     }
@@ -31,7 +40,7 @@ final class MacUpdater: ObservableObject {
     enum CheckResult: Equatable { case none, checking, upToDate, unreachable }
 
     @Published private(set) var phase: Phase = .idle {
-        didSet { if busy != (oldValue.isBusy) { refreshHint() } }
+        didSet { if busy != oldValue.isBusy { refreshHint() } }
     }
     /// For "Check now" in Settings.
     @Published private(set) var lastCheck: CheckResult = .none
@@ -39,16 +48,24 @@ final class MacUpdater: ObservableObject {
     @Published private(set) var latest: MacUpdate.Release? = nil {
         didSet { refreshHint() }
     }
-    /// A newer Coucou waits: Mochi is blue and a click opens the update first (BotCanvasView,
-    /// IslandWindowController.defaultView). Off for a day after Later.
+    /// A newer Nook waits: Mark is blue and a click opens the update first. Off for a day after Later.
     @Published private(set) var hintActive = false
+    /// Settings: download and install on their own (on by default).
+    @Published var automatic: Bool = MacUpdater.automaticSetting {
+        didSet {
+            Self.automaticSetting = automatic
+            if automatic, let release = latest, case .available = phase { prepareInBackground(release) }
+        }
+    }
 
     // Not secrets: UserDefaults.
-    /// nil: not asked yet. true: Coucou may look at GitHub. false: never.
-    static var consent: Bool? {
-        get { UserDefaults.standard.object(forKey: "updateCheckConsent") as? Bool }
-        set { UserDefaults.standard.set(newValue, forKey: "updateCheckConsent") }
+    static var automaticSetting: Bool {
+        get { UserDefaults.standard.object(forKey: "nook.update.automatic") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "nook.update.automatic") }
     }
+    /// Kept for older settings screens: Nook always looks at GitHub now.
+    static var consent: Bool? { true }
+
     private var lastCheckDate: Date? {
         get { UserDefaults.standard.object(forKey: "updateLastCheck") as? Date }
         set { UserDefaults.standard.set(newValue, forKey: "updateLastCheck") }
@@ -61,7 +78,6 @@ final class MacUpdater: ObservableObject {
         get { UserDefaults.standard.object(forKey: "updateSnoozedAt") as? Date }
         set { UserDefaults.standard.set(newValue, forKey: "updateSnoozedAt") }
     }
-    /// "Later" on the card: no blue Mochi for that version for a day (the announcement has its own snooze).
     private var laterVersion: String? {
         get { UserDefaults.standard.string(forKey: "updateLaterVersion") }
         set { UserDefaults.standard.set(newValue, forKey: "updateLaterVersion") }
@@ -70,10 +86,6 @@ final class MacUpdater: ObservableObject {
         get { UserDefaults.standard.object(forKey: "updateLaterAt") as? Date }
         set { UserDefaults.standard.set(newValue, forKey: "updateLaterAt") }
     }
-    private var askedAt: Date? {
-        get { UserDefaults.standard.object(forKey: "updateConsentAskedAt") as? Date }
-        set { UserDefaults.standard.set(newValue, forKey: "updateConsentAskedAt") }
-    }
 
     static var currentVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
@@ -81,17 +93,22 @@ final class MacUpdater: ObservableObject {
 
     var busy: Bool { phase.isBusy }
 
+    /// The checked new app, waiting next to this one until Nook quits.
+    private var staged: (release: MacUpdate.Release, app: URL)?
+
     private func refreshHint() {
-        let on = !busy && MacUpdate.showsHint(latest, current: Self.currentVersion, consent: Self.consent,
+        let on = !busy && MacUpdate.showsHint(latest, current: Self.currentVersion, consent: true,
                                               laterVersion: laterVersion, laterAt: laterAt, now: Date())
         if hintActive != on { hintActive = on }
     }
 
-    /// The island opens on the update while Mochi is blue (a click, a hover, the keyboard).
+    /// The island opens on the update while Mark is blue (a click, a hover, the keyboard).
     func prepareCard() {
         guard let release = latest, !busy else { return }
-        if case .available = phase { return }
-        phase = .available(release)
+        switch phase {
+        case .available, .ready, .manual: return
+        default: phase = staged?.release == release ? .ready(release) : .available(release)
+        }
     }
 
     private var timer: Timer?
@@ -122,25 +139,9 @@ final class MacUpdater: ObservableObject {
     }
 
     private func tick(launch: Bool = false) {
-        refreshHint()   // a day after Later, Mochi turns blue again
-        switch Self.consent {
-        case nil:
-            askIfFree()
-        case true?:
-            if launch || MacUpdate.shouldCheck(last: lastCheckDate, now: Date()) { Task { await check(manual: false) } }
-            else { announceIfFree() }
-        case false?:
-            break
-        }
-    }
-
-    /// The question comes once a day at most, when nothing else waits in the notch.
-    private func askIfFree() {
-        if let at = askedAt, Date().timeIntervalSince(at) < 24 * 3600, Date() >= at { return }
-        guard islandFree else { return }
-        askedAt = Date()
-        phase = .asking
-        NotificationCenter.default.post(name: .hookExpand, object: IslandView.update)
+        refreshHint()   // a day after Later, Mark turns blue again
+        if launch || MacUpdate.shouldCheck(last: lastCheckDate, now: Date()) { Task { await check(manual: false) } }
+        else { announceIfFree() }
     }
 
     private var islandFree: Bool {
@@ -148,19 +149,10 @@ final class MacUpdater: ObservableObject {
         return s.pendingApproval == nil && s.pendingQuestion == nil && !(s.mode == .expanded && s.view != .update)
     }
 
+    /// The old question card: any answer just closes it.
     func answer(_ yes: Bool) {
-        Self.consent = yes
         phase = .idle
         NotificationCenter.default.post(name: .islandCollapse, object: nil)
-        if yes { Task { await check(manual: false) } }
-    }
-
-    /// Settings: the toggle.
-    func setEnabled(_ on: Bool) {
-        Self.consent = on
-        refreshHint()
-        if on { Task { await check(manual: false) } }
-        else if case .asking = phase { phase = .idle }
     }
 
     // MARK: - Check
@@ -183,7 +175,11 @@ final class MacUpdater: ObservableObject {
             latest = release
             lastCheck = .none
             appendAppLog("nb.log", "[Update] \(release.version) is out (running \(Self.currentVersion))")
-            if manual {
+            if staged?.release == release {
+                if manual { show(release) }
+            } else if automatic, canInstall(release) {
+                prepareInBackground(release, thenShow: manual)
+            } else if manual {
                 show(release)
             } else {
                 announceIfFree()
@@ -193,7 +189,7 @@ final class MacUpdater: ObservableObject {
         }
     }
 
-    /// Mochi says it once a day at most for a version, until it is installed; in between, the
+    /// Mark says it once a day at most for a version, until it is installed; in between, the
     /// menu bar and Settings keep offering it.
     private func announceIfFree() {
         guard let release = latest, !busy, islandFree,
@@ -209,12 +205,12 @@ final class MacUpdater: ObservableObject {
     /// Opens the card on this release (menu bar, Settings, the timer).
     func show(_ release: MacUpdate.Release? = nil) {
         guard let release = release ?? latest else { return }
-        if !busy { phase = .available(release) }
+        if !busy { phase = staged?.release == release ? .ready(release) : .available(release) }
         NotificationCenter.default.post(name: .hookExpand, object: IslandView.update)
     }
 
     func later() {
-        if case .available(let r) = phase {
+        if let r = latest {
             snoozedVersion = r.version
             snoozedAt = Date()
             laterVersion = r.version
@@ -226,67 +222,119 @@ final class MacUpdater: ObservableObject {
     }
 
     func openReleasePage() {
-        let release: MacUpdate.Release?
-        switch phase {
-        case .available(let r), .downloading(let r, _), .verifying(let r), .installing(let r),
-             .relaunching(let r), .manual(let r), .failed(let r, _): release = r
-        default: release = latest
-        }
-        let url = release?.pageURL ?? URL(string: "https://github.com/\(MacUpdate.owner)/\(MacUpdate.repo)/releases/latest")!
+        let url = (phase.release ?? latest)?.pageURL
+            ?? URL(string: "https://github.com/\(MacUpdate.owner)/\(MacUpdate.repo)/releases/latest")!
         NSWorkspace.shared.open(url)
     }
 
     func dismiss() {
-        if !busy { phase = latest.map { Phase.available($0) } ?? .idle }
+        if !busy {
+            if let s = staged { phase = .ready(s.release) } else { phase = latest.map { Phase.available($0) } ?? .idle }
+        }
         NotificationCenter.default.post(name: .islandCollapse, object: nil)
     }
 
     // MARK: - Install
 
-    func install() {
-        guard case .available(let release) = phase else { return }
+    /// Nook may replace itself: a signed release, an app in Applications that it can write.
+    private func canInstall(_ release: MacUpdate.Release) -> Bool {
         let bundle = Bundle.main.bundleURL
-        let parent = bundle.deletingLastPathComponent().path
         let fm = FileManager.default
-        guard MacUpdate.hasDeveloperIDSignature,
-              MacUpdate.canReplace(bundlePath: bundle.path, home: NSHomeDirectory()),
-              fm.isWritableFile(atPath: parent), fm.isWritableFile(atPath: bundle.path) else {
-            phase = .manual(release)
-            return
-        }
-        phase = .downloading(release, fraction: 0)
-        Task { await run(release) }
+        return release.signatureURL != nil
+            && MacUpdate.canReplace(bundlePath: bundle.path, home: NSHomeDirectory())
+            && fm.isWritableFile(atPath: bundle.deletingLastPathComponent().path)
+            && fm.isWritableFile(atPath: bundle.path)
     }
 
-    private func run(_ release: MacUpdate.Release) async {
+    /// "Mettre à jour" (automatic off): download, check, install and restart now.
+    func install() {
+        guard let release = phase.release ?? latest else { return }
+        if staged?.release == release { relaunchNow(); return }
+        guard canInstall(release) else { phase = .manual(release); return }
+        phase = .downloading(release, fraction: 0)
+        Task {
+            if await prepare(release) { relaunchNow() }
+        }
+    }
+
+    /// Automatic: download and check without a word; the card says so once it is ready.
+    private func prepareInBackground(_ release: MacUpdate.Release, thenShow: Bool = false) {
+        guard !busy, canInstall(release) else { return }
+        phase = .downloading(release, fraction: 0)
+        Task {
+            guard await prepare(release) else { return }
+            if thenShow { show(release) } else { announceIfFree() }
+        }
+    }
+
+    /// Downloads, checks the signature and the app, and keeps it next to this one. True when ready.
+    private func prepare(_ release: MacUpdate.Release) async -> Bool {
         let bundle = Bundle.main.bundleURL
         do {
-            // 1. Download, from GitHub only.
+            discardStaged()
+            guard let sigURL = release.signatureURL else { throw UpdateFailure(tr("Cette version n’est pas signée : Nook ne l’installe pas.")) }
+
+            // 1. The signature, then the zip, from GitHub only.
+            let (sigData, sigResponse) = try await session.data(from: sigURL)
+            guard (sigResponse as? HTTPURLResponse)?.statusCode == 200, let signature = String(data: sigData, encoding: .utf8) else {
+                throw UpdateFailure(String(localized: "update.error.download"))
+            }
             let zip = try await download(release.zipURL, release: release)
 
-            // 2. Unzip next to the app (same volume, so the swap is atomic), then check it.
+            // 2. Signed with Nook's key, unzipped next to the app (same volume), then the app itself checked.
             phase = .verifying(release)
             let newApp = try await Task.detached { () throws -> URL in
-                try Self.unpackAndVerify(zip: zip, next: bundle, version: release.version)
+                try Self.unpackAndVerify(zip: zip, signature: signature, next: bundle, version: release.version)
             }.value
-
-            // 3. Swap the bundles, then restart into the new one.
-            phase = .installing(release)
-            try await Task.detached {
-                _ = try FileManager.default.replaceItemAt(bundle, withItemAt: newApp, backupItemName: nil,
-                                                          options: [.usingNewMetadataOnly])
-                try? FileManager.default.removeItem(at: newApp.deletingLastPathComponent())
-            }.value
-            appendAppLog("nb.log", "[Update] installed \(release.version), restarting")
-            phase = .relaunching(release)
-            relaunch(bundle, release: release)
+            staged = (release, newApp)
+            phase = .ready(release)
+            appendAppLog("nb.log", "[Update] \(release.version) downloaded and checked; installs when Nook quits")
+            return true
         } catch let failure as UpdateFailure {
             phase = .failed(release, failure.message)
-            appendAppLog("nb.log", "[Update] failed: \(failure.message)")
+            appendAppLog("nb.log", "[Update] refused: \(failure.message)")
         } catch {
             phase = .failed(release, String(localized: "update.error.download"))
             appendAppLog("nb.log", "[Update] failed: \(error.localizedDescription)")
         }
+        return false
+    }
+
+    /// "Relancer": the checked version takes this one's place, and Nook opens again.
+    func relaunchNow() {
+        guard let s = staged else { return }
+        phase = .installing(s.release)
+        guard swapIn() else { return }
+        phase = .relaunching(s.release)
+        relaunch(Bundle.main.bundleURL, release: s.release)
+    }
+
+    /// Nook quits: a checked version waiting takes this one's place, for the next launch.
+    func installOnQuit() {
+        guard staged != nil else { return }
+        _ = swapIn()
+    }
+
+    private func swapIn() -> Bool {
+        guard let s = staged else { return false }
+        let bundle = Bundle.main.bundleURL
+        do {
+            _ = try FileManager.default.replaceItemAt(bundle, withItemAt: s.app, backupItemName: nil,
+                                                      options: [.usingNewMetadataOnly])
+            try? FileManager.default.removeItem(at: s.app.deletingLastPathComponent())
+            staged = nil
+            appendAppLog("nb.log", "[Update] installed \(s.release.version)")
+            return true
+        } catch {
+            phase = .failed(s.release, String(localized: "update.error.restart"))
+            appendAppLog("nb.log", "[Update] could not install \(s.release.version): \(error.localizedDescription)")
+            return false
+        }
+    }
+
+    private func discardStaged() {
+        if let s = staged { try? FileManager.default.removeItem(at: s.app.deletingLastPathComponent()) }
+        staged = nil
     }
 
     private func download(_ url: URL, release: MacUpdate.Release) async throws -> URL {
@@ -315,10 +363,17 @@ final class MacUpdater: ObservableObject {
         }
     }
 
-    /// Unzips with macOS's own ditto and checks the app before it may replace this one.
-    nonisolated private static func unpackAndVerify(zip: URL, next bundle: URL, version: String) throws -> URL {
+    /// Checks the zip against the signature, unzips it with macOS's own ditto and checks the app.
+    nonisolated private static func unpackAndVerify(zip: URL, signature: String, next bundle: URL, version: String) throws -> URL {
         let fm = FileManager.default
         defer { try? fm.removeItem(at: zip) }
+
+        // Signed with Nook's update key, byte for byte: a file changed on the way stops here.
+        guard let data = try? Data(contentsOf: zip, options: .mappedIfSafe),
+              MacUpdate.isSigned(data, signature: signature) else {
+            throw UpdateFailure(tr("La signature ne correspond pas : la mise à jour a été refusée."))
+        }
+
         let staging = try fm.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: bundle, create: true)
         func fail(_ key: String.LocalizationValue) -> UpdateFailure {
             try? fm.removeItem(at: staging)
@@ -328,21 +383,15 @@ final class MacUpdater: ObservableObject {
         guard let app = (try? fm.contentsOfDirectory(at: staging, includingPropertiesForKeys: nil))?
             .first(where: { $0.pathExtension == "app" }) else { throw fail("update.error.unzip") }
 
-        // The announced Coucou, not another app or another version.
+        // The announced Nook, not another app or another version.
         guard let info = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")) as? [String: Any],
               MacUpdate.matches(infoPlist: info, version: version) else { throw fail("update.error.not-coucou") }
 
-        // Signed by Coucou's developer, every architecture and nested binary intact.
+        // Its code signature intact, every architecture and nested binary.
         var code: SecStaticCode?
-        var requirement: SecRequirement?
         let flags = SecCSFlags(rawValue: kSecCSCheckAllArchitectures | kSecCSStrictValidate | kSecCSCheckNestedCode)
         guard SecStaticCodeCreateWithPath(app as CFURL, [], &code) == errSecSuccess, let code,
-              SecRequirementCreateWithString(MacUpdate.codeRequirement as CFString, [], &requirement) == errSecSuccess,
-              let requirement,
-              SecStaticCodeCheckValidity(code, flags, requirement) == errSecSuccess else { throw fail("update.error.signature") }
-
-        // Notarized: Gatekeeper accepts it as it would a download from the browser.
-        guard run("/usr/sbin/spctl", ["--assess", "--type", "execute", app.path]) else { throw fail("update.error.signature") }
+              SecStaticCodeCheckValidity(code, flags, nil) == errSecSuccess else { throw fail("update.error.signature") }
 
         removexattr(app.path, "com.apple.quarantine", 0)
         return app
@@ -359,7 +408,7 @@ final class MacUpdater: ObservableObject {
         return p.terminationStatus == 0
     }
 
-    /// A small shell waits for this Coucou to quit, then opens the new one.
+    /// A small shell waits for this Nook to quit, then opens the new one.
     private func relaunch(_ bundle: URL, release: MacUpdate.Release) {
         let pid = ProcessInfo.processInfo.processIdentifier
         let p = Process()
@@ -383,6 +432,14 @@ extension MacUpdater.Phase {
         switch self {
         case .downloading, .verifying, .installing, .relaunching: return true
         default: return false
+        }
+    }
+
+    var release: MacUpdate.Release? {
+        switch self {
+        case .available(let r), .downloading(let r, _), .verifying(let r), .ready(let r), .installing(let r),
+             .relaunching(let r), .manual(let r), .failed(let r, _): return r
+        case .idle, .asking: return nil
         }
     }
 }

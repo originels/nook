@@ -27,6 +27,36 @@ final class SideNotch: ObservableObject {
     @Published var upright = defaults.object(forKey: "nook.side.upright") as? Bool ?? true {
         didSet { Self.defaults.set(upright, forKey: "nook.side.upright"); example() }
     }
+    /// The volume and the brightness inside the closed notch, in place of the usage, while they change.
+    @Published var inNotch = defaults.object(forKey: "nook.side.inNotch") as? Bool ?? false {
+        didSet { Self.defaults.set(inNotch, forKey: "nook.side.inNotch") }
+    }
+    /// The level the closed notch shows right now (only with `inNotch`).
+    @Published fileprivate(set) var notchLevel: AudioHUDPayload?
+    private var notchHiding: Task<Void, Never>?
+
+    /// Where the volume and the brightness show: the screen's edge, the notch, or under it.
+    enum Place: String, CaseIterable, Identifiable {
+        case edge, notch, below
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .edge:  return tr("Bord de l’écran")
+            case .notch: return tr("Dans l’encoche")
+            case .below: return tr("Sous l’encoche")
+            }
+        }
+    }
+
+    var place: Place {
+        get { inNotch ? .notch : (isOn ? .edge : .below) }
+        set {
+            inNotch = newValue == .notch
+            isOn = newValue == .edge
+            if newValue != .below { example() }
+        }
+    }
+
     /// Nook's own notch can be on that edge: the messages then come from the other one.
     var isRight: Bool {
         guard IslandPlacement.current == .edge, IslandPlacement.spot.isSide else { return onRight }
@@ -72,6 +102,16 @@ final class SideNotch: ObservableObject {
     }
 
     func show(_ new: AudioHUDPayload, for seconds: Double? = nil) {
+        if inNotch, new.hasLevel, AppState.shared.mode != .expanded {
+            notchLevel = new
+            notchHiding?.cancel()
+            notchHiding = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(seconds ?? 1.6))
+                guard !Task.isCancelled else { return }
+                self?.notchLevel = nil
+            }
+            return
+        }
         guard isOn else { return }
         // An AI's preview stays its five seconds: only the volume and the brightness come before it.
         if isOut, let message, message.isAgent, !new.isAgent, !new.hasLevel { return }
@@ -111,7 +151,7 @@ final class SideNotch: ObservableObject {
         panel.hidesOnDeactivate = false
         panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 3)
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
-        panel.contentView = NSHostingView(rootView: SideNotchView(side: self).preferredColorScheme(.dark))
+        panel.contentView = NSHostingView(rootView: SideNotchView(side: self).preferredColorScheme(.dark).liveLanguage())
         return panel
     }
 }

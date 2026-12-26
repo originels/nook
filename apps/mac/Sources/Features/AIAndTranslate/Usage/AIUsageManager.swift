@@ -1350,6 +1350,7 @@ final class AIUsageManager: ObservableObject {
 
         contextTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             Task { @MainActor in
+                guard PluginRegistry.shared.isInstalled("ai") else { return }
                 self?.evaluateAIPageContext()
             }
         }
@@ -1395,6 +1396,8 @@ final class AIUsageManager: ObservableObject {
     }
 
     private func pollTick() async {
+        // The Usage IA plugin: removed, no quota is read at all.
+        guard PluginRegistry.shared.isInstalled("ai") else { return }
         let anyLive = snapshots.values.contains { $0.sessionState.isLive }
         let interval: TimeInterval = (isAIPageActive || anyLive) ? 10.0 : 30.0
         guard Date().timeIntervalSince(lastScanCompletedAt) >= interval else { return }
@@ -1724,7 +1727,7 @@ final class AIUsageManager: ObservableObject {
             if prev.isLive && !now.isLive {
                 AgentAlerts.shared.post(.finished, provider: id, detail: snap.activeSessionTitle ?? "")
             } else if prev == .working && now == .waiting {
-                AgentAlerts.shared.post(.waiting, provider: id, detail: snap.activeSessionTitle ?? "")
+                AgentAlerts.shared.post(.question, provider: id, detail: snap.activeSessionTitle ?? "")
             }
         }
     }
@@ -2056,8 +2059,8 @@ final class AIUsageManager: ObservableObject {
         evaluateAIPageContext()
     }
 
-    private static let antigravityNote = tr("Ouvre Antigravity pour lire son quota")
-    private static let claudeNote = tr("Pas de quota de moins de 30 min. Ouvre « Utilisation » dans l’app Claude pour l’actualiser")
+    private static var antigravityNote: String { tr("Ouvre Antigravity pour lire son quota") }
+    private static var claudeNote: String { tr("Pas de quota de moins de 30 min. Ouvre « Utilisation » dans l’app Claude pour l’actualiser") }
 
     /// "5 h : 49% · 7 j : 8%", or the reason when nothing reliable is known.
     private static func quotaSubtitle(_ f5h: Double?, _ f7d: Double?, prefix: String?, note: String) -> String {

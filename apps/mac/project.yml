@@ -63,8 +63,8 @@ targets:
         CFBundleName: Nook
         CFBundleDisplayName: Nook
         CFBundleIdentifier: io.github.originels.nook
-        CFBundleVersion: "73"
-        CFBundleShortVersionString: "0.24.16"
+        CFBundleVersion: "100"
+        CFBundleShortVersionString: "0.24.43"
         CFBundlePackageType: APPL
         LSUIElement: YES
         NSHighResolutionCapable: YES

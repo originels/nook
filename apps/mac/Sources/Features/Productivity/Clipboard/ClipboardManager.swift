@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import Carbon
 import CryptoKit
 import Foundation
@@ -134,6 +135,27 @@ final class ClipboardManager: ObservableObject {
     var autoLockLabel: String { sharedAutoLockMinutes > 0 ? "\(sharedAutoLockMinutes) min" : tr("Jamais") }
 
     private var timer: Timer?
+    private var pluginWatch: AnyCancellable?
+
+    /// Starts or stops watching the pasteboard with the Presse-papier plugin.
+    /// Removed: no timer at all, nothing is captured.
+    private func followPlugin() {
+        let installed = PluginRegistry.shared.isInstalled("clip")
+        if installed, timer == nil {
+            checkPasteboard(forceInitial: true)
+            timer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: true) { [weak self] _ in
+                Task { @MainActor in
+                    self?.checkPasteboard()
+                }
+            }
+            if let timer {
+                RunLoop.main.add(timer, forMode: .common)
+            }
+        } else if !installed {
+            timer?.invalidate()
+            timer = nil
+        }
+    }
     private var autoLockTimer: Timer?
     private var defaultsObserver: NSObjectProtocol?
     private var authContext: LAContext?
@@ -180,15 +202,14 @@ final class ClipboardManager: ObservableObject {
         }
         loadHistory()
         refreshAuthAvailability()
-        checkPasteboard(forceInitial: true)
-        timer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                self?.checkPasteboard()
-            }
-        }
-        if let timer {
-            RunLoop.main.add(timer, forMode: .common)
-        }
+        // The Presse-papier plugin: watch the pasteboard only while it is installed.
+        followPlugin()
+        pluginWatch = PluginRegistry.shared.$stored
+            .map { $0.installed.contains("clip") }
+            .removeDuplicates()
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.followPlugin() }
         startAutoLockTimer()
         defaultsObserver = NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification,
@@ -319,8 +340,11 @@ final class ClipboardManager: ObservableObject {
 
         let sourceApp = NSWorkspace.shared.frontmostApplication?.localizedName
 
+        // Files and images are a feature of the plugin that can be turned off.
+        let keepsFilesAndImages = PluginRegistry.shared.isOn("clip", "images")
+
         // 1. Check copied files/folders first (Finder copies include icon TIFF + filename string)
-        if let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL],
+        if keepsFilesAndImages, let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL],
            !urls.isEmpty {
             let paths = urls.map { $0.path }
             let item = ClipboardItem(
@@ -333,7 +357,7 @@ final class ClipboardManager: ObservableObject {
         }
 
         // 2. Check image data (.png / .tiff / NSImage)
-        if let imgData = extractImagePNGData(from: board) {
+        if keepsFilesAndImages, let imgData = extractImagePNGData(from: board) {
             let hash = sha256Hex(imgData.pngData)
             if let existingIdx = history.firstIndex(where: { $0.kind == .image && $0.imageHash == hash }) {
                 promoteExisting(at: existingIdx)

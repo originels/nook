@@ -367,7 +367,7 @@ struct HubPermissionsSetupPage: View {
                     Button {
                         cfg.hasCompletedSetup = true
                         UserDefaults.standard.set(true, forKey: OnboardingCenter.doneKey)
-                        router.page = .dictation
+                        router.page = .explorer
                         NotificationCenter.default.post(name: .hookExpand, object: IslandView.overview)
                     } label: {
                         Text(firstLaunch ? tr("Terminer l’installation & Ouvrir Nook") : tr("Terminer & Retour à l’Accueil"))

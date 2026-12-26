@@ -12,7 +12,6 @@ enum NookLink {
         let name = (url.host ?? url.path).trimmingCharacters(in: CharacterSet(charactersIn: "/")).lowercased()
         switch name {
         case "setup", "permissions":       return .setupPermissions
-        case "devices", "android", "phone": return .devices
         case "keepass", "vault":           return .vaultKeePass
         case "audio", "mixer":             return .markAudioMixer
         case "translate":                  return .markTranslate
@@ -22,9 +21,14 @@ enum NookLink {
         case "replay", "clip":             return .markReplayClip
         case "system", "cleaner":          return .markSystem
         case "menubar":                    return .menuBar
+        case "stocks", "bourse":           return .stocks
+        case "shelf", "etagere":           return .shelf
+        case "weather", "meteo":           return .weather
+        case "profiles", "profils":        return .profiles
         case "touchbar":                   return NookTouchBar.isAvailable ? .touchBar : nil
         case "chat", "ai":                 return .markChatAI
         case "usage", "quotas":            return .markAIUsage
+        case "stats":                      return .aiStats
         case "modules":                    return .modules
         default:                           return nil
         }

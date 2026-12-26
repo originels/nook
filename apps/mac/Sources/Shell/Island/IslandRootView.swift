@@ -22,7 +22,7 @@ struct IslandRootView: View {
                     IslandContainer(state: state)
                         .padding(.horizontal, IslandPlacement.side)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: placement.alignment)
-                    if !side.isOn, let hud = audio.hudPayload {
+                    if !side.isOn, let hud = audio.hudPayload, !(side.inNotch && hud.hasLevel && state.mode != .expanded) {
                         AudioHUDView(payload: hud)
                             .allowsHitTesting(false)
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -42,6 +42,7 @@ struct IslandRootView: View {
             } else {
                 VStack(spacing: FloatingButtons.gap) {
                     IslandContainer(state: state)
+                        .modifier(BesideNotchButtons(state: state))
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, IslandPlacement.topGap)
                     FloatingButtonsRow(state: state)
@@ -59,7 +60,7 @@ struct IslandRootView: View {
 
     /// Under the notch when the one on the side of the screen is off.
     @ViewBuilder private var messages: some View {
-        if !side.isOn, let hud = audio.hudPayload {
+        if !side.isOn, let hud = audio.hudPayload, !(side.inNotch && hud.hasLevel && state.mode != .expanded) {
             AudioHUDView(payload: hud)
                 .allowsHitTesting(false)
                 .transition(.move(edge: .top).combined(with: .opacity))
@@ -164,12 +165,19 @@ struct IslandContainer: View {
     /// Pixels the content must be pushed down to clear concave ear area (corner mode only).
     private var earOffset: CGFloat { isCorner ? max(0, -islandTopRadius) : 0 }
 
+    /// Closed at the bottom beside the Dock: the Dock's own rounded corners; without it, a pill.
+    private var closedBottomCorner: CGFloat {
+        IslandPlacement.dockBar.map { ($0.height * 0.4).rounded() } ?? 100
+    }
+
     /// Stuck to an edge of the screen: the shape turned towards it.
     private var edgeShape: EdgeNotchShape? {
         guard state.islandPlacement == .edge else { return nil }
         let open = state.mode == .expanded
+        // Floating at the bottom: closed, a pill; open, a card with rounded corners.
+        let floats = IslandPlacement.spot.edge == .bottom
         return EdgeNotchShape(edge: IslandPlacement.spot.edge, flare: open ? IslandPlacement.edgeFlare : IslandConst.closedTopCorner,
-                              corner: open ? IslandConst.expandedCorner : IslandConst.roundedCorner)
+                              corner: open ? IslandConst.expandedCorner : floats ? closedBottomCorner : IslandConst.roundedCorner)
     }
 
     var body: some View {
@@ -204,6 +212,7 @@ struct IslandContainer: View {
                     .shadow(color: .black.opacity(isGlass ? 0 : 0.45), radius: 14, y: 6)
             } else if let edgeShape {
                 edgeShape.fill(black)
+                    .overlay(edgeShape.stroke(Color.white.opacity(edgeShape.edge == .bottom ? 0.08 : 0), lineWidth: 0.75))
             } else if !state.hasNotch {
                 RoundedRectangle(cornerRadius: pillCorner, style: .continuous)
                     .fill(black.opacity(isHiddenZero ? 0 : 1))
@@ -1030,6 +1039,7 @@ struct IslandHeader: View {
     var openPopouts: Set<IslandView> = []
     var width = IslandConst.expandedWidth
     @ObservedObject private var layout = NotchLayout.shared
+    @Environment(\.notchEditing) private var editing
 
     private var showHeaderNavTabs: Bool {
         !state.isSplitMode && !IslandView.untabbed.contains(state.view)
@@ -1039,16 +1049,32 @@ struct IslandHeader: View {
 
     var body: some View {
         // The buttons chosen in the Hub
-        let buttons = Array(layout.visibleTopButtons.prefix(size.top(notch: state.notchWidth)))
-        beside(buttons)
+        let room = size.top(notch: state.notchWidth)
+        let buttons = Array(layout.visibleTopButtons.prefix(room))
+        beside(buttons, empty: max(0, min(layout.slots(.topRight), room - buttons.count)))
     }
 
-    private func beside(_ buttons: [HomeButton]) -> some View {
-        HStack(spacing: 0) {
+    private func beside(_ buttons: [HomeButton], empty: Int) -> some View {
+        // In the Hub: a "+" while there is room and something to add.
+        let room = size.top(notch: state.notchWidth)
+        let plus = editing && empty == 0 && buttons.count < room && !NotchPlace.topRight.addable(layout).isEmpty
+        let slot = layout.headerSlot(count: buttons.count + empty + (plus ? 1 : 0), width: width, notch: state.notchWidth)
+        return HStack(spacing: 0) {
             // Left of hardware notch — SVG Icon Tabs with sliding capsule
             HStack(spacing: 6) {
                 if showHeaderNavTabs {
                     NotchHeaderIconTabs(state: state, width: width)
+                        .allowsHitTesting(!editing)
+                        .overlay {
+                            if editing {
+                                Color.clear.contentShape(Rectangle())
+                                    .contextMenu { NotchPlaceMenu(place: .pages) }
+                                    .help(tr("Les pages : clic droit pour en ajouter ou en retirer"))
+                            }
+                        }
+                    if editing, !NotchPlace.pages.addable(layout).isEmpty {
+                        NotchEmptySlot(place: .pages, size: 20, kept: false)
+                    }
                 } else {
                     Text(state.view.displayTitle)
                         .font(.system(size: 11, weight: .semibold))
@@ -1066,16 +1092,34 @@ struct IslandHeader: View {
                 .frame(width: state.notchWidth)
 
             // Right of hardware notch
-            let slot = layout.headerSlot(count: buttons.count, width: width, notch: state.notchWidth)
             HStack(spacing: 5) {
-                ForEach(buttons) { NotchButton(item: $0, size: slot - 5, framed: false, state: state) }
+                ForEach(buttons) {
+                    NotchButton(item: $0, size: slot - 5, framed: false, state: state)
+                        .modifier(NotchEditableButton(piece: .button($0), place: .topRight))
+                }
+                ForEach(0..<empty, id: \.self) { _ in NotchEmptySlot(place: .topRight, size: slot - 5) }
+                if plus { NotchEmptySlot(place: .topRight, size: slot - 5, kept: false) }
             }
+            .modifier(NotchEditableRow(place: .topRight, step: slot))
             .padding(.trailing, 22)
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .frame(height: max(28, state.notchHeight))
-        .contentShape(Rectangle())
-        .contextMenu { NotchPositionMenu(state: state) }
+        .modifier(NotchPositionMenuArea(state: state, isOn: !editing))
+    }
+}
+
+/// The whole row at the top takes a right click for the notch's place, outside the Hub.
+private struct NotchPositionMenuArea: ViewModifier {
+    @ObservedObject var state: AppState
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.contentShape(Rectangle()).contextMenu { NotchPositionMenu(state: state) }
+        } else {
+            content
+        }
     }
 }
 

@@ -36,25 +36,28 @@ struct FloatingButtonsRow: View {
 struct FloatingButtonView: View {
     let button: FloatingButton
     @ObservedObject var state: AppState
+    var size: CGFloat = FloatingButtons.size
+    /// False beside the closed notch: a plain black circle, like the notch itself.
+    var framed = true
 
     var body: some View {
         Group {
             if button.kind == .button, let item = HomeButton(rawValue: button.value) {
-                NotchButton(item: item, size: FloatingButtons.size, framed: true, state: state)
+                NotchButton(item: item, size: size, framed: framed, state: state)
             } else {
                 Button { FloatingButtons.shared.press(button, state: state) } label: {
                     Group {
                         if button.kind == .app {
-                            Image(nsImage: NSWorkspace.shared.icon(forFile: button.value)).resizable().frame(width: 20, height: 20)
+                            Image(nsImage: NSWorkspace.shared.icon(forFile: button.value)).resizable().frame(width: size * 0.62, height: size * 0.62)
                         } else {
                             Image(systemName: button.symbol)
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(size: size * 0.44, weight: .semibold))
                                 .foregroundColor(button.kind == .page && state.view.rawValue == button.value ? Color(hex: "#F5F6F8") : MarkTheme.textSecondary)
                         }
                     }
-                    .frame(width: FloatingButtons.size, height: FloatingButtons.size)
+                    .frame(width: size, height: size)
                     .background(Color.black)
-                    .overlay(Circle().strokeBorder(Color.white.opacity(0.09), lineWidth: 0.75))
+                    .overlay(Circle().strokeBorder(Color.white.opacity(framed ? 0.09 : 0), lineWidth: 0.75))
                     .clipShape(Circle())
                     .contentShape(Circle())
                 }
@@ -62,7 +65,37 @@ struct FloatingButtonView: View {
                 .help(button.title)
             }
         }
-        .frame(minWidth: FloatingButtons.size, minHeight: FloatingButtons.size)
-        .shadow(color: .black.opacity(0.45), radius: 5, y: 2)
+        .frame(minWidth: size, minHeight: size)
+        .shadow(color: .black.opacity(framed ? 0.45 : 0), radius: 5, y: 2)
+    }
+}
+
+
+/// One button on each side of the closed notch, floating beside it (Hub › Organiser l’encoche).
+struct BesideNotchButtons: ViewModifier {
+    @ObservedObject var state: AppState
+    @ObservedObject private var floating = FloatingButtons.shared
+
+    func body(content: Content) -> some View {
+        let shown = floating.besideShown
+        // As tall as the closed notch, a round black button on each side of it.
+        let size = FloatingButtons.besideSize(notch: state.notchHeight)
+        let offset = size + FloatingButtons.besideGap
+        content
+            .overlay(alignment: .leading) {
+                if shown, let button = floating.leftButton {
+                    FloatingButtonView(button: button, state: state, size: size, framed: false)
+                        .offset(x: -offset)
+                        .transition(.scale(scale: 0.5, anchor: .trailing).combined(with: .opacity))
+                }
+            }
+            .overlay(alignment: .trailing) {
+                if shown, let button = floating.rightButton {
+                    FloatingButtonView(button: button, state: state, size: size, framed: false)
+                        .offset(x: offset)
+                        .transition(.scale(scale: 0.5, anchor: .leading).combined(with: .opacity))
+                }
+            }
+            .animation(.spring(response: 0.36, dampingFraction: 0.8), value: shown)
     }
 }

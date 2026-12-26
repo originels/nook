@@ -1,8 +1,8 @@
 import AppKit
-import FrostCore
+import MenuBarCore
 import Observation
 
-/// The menu bar helper: Frost's own code (github.com/frostbar/frost, MIT, © 2026 Kyle Zhang), without its windows.
+/// The menu bar helper: Nook's own code (github.com/iconbar/nook, MIT, © 2026 Kyle Zhang), without its windows.
 /// Nook starts it and shows its settings in the Hub; it quits with Nook, and the icons come back.
 @main
 enum Main {
@@ -17,7 +17,7 @@ enum Main {
 @MainActor
 final class MenuBarApp: NSObject, NSApplicationDelegate {
     private var model: AppModel?
-    private var frostBar: FrostBarController?
+    private var iconBar: IconBarController?
     private var editor: LayoutEditorModel?
     private var isHubKey = false
     private var lastReport: MenuBarReport?
@@ -43,13 +43,13 @@ final class MenuBarApp: NSObject, NSApplicationDelegate {
         // To check the line with Nook without touching the menu bar.
         if ProcessInfo.processInfo.environment["NOOK_MENUBAR_DRY"] == "1" { return report() }
         #endif
-        let frostBar = FrostBarController(app: model)
-        self.frostBar = frostBar
-        model.toggleFrostBar = { [unowned frostBar] in frostBar.toggle(showAlwaysHidden: $0) }
+        let iconBar = IconBarController(app: model)
+        self.iconBar = iconBar
+        model.toggleIconBar = { [unowned iconBar] in iconBar.toggle(showAlwaysHidden: $0) }
         // A click forward closes the panel first and then waits for the mover: placement must yield to it too.
-        model.newItems.isPaused = { [unowned frostBar] in frostBar.isOpen || frostBar.pendingActivation != nil }
+        model.newItems.isPaused = { [unowned iconBar] in iconBar.isOpen || iconBar.pendingActivation != nil }
         model.start()
-        frostBar.warmUp()
+        iconBar.warmUp()
         report()
     }
 
@@ -137,15 +137,15 @@ final class MenuBarApp: NSObject, NSApplicationDelegate {
 
     // MARK: Quitting
 
-    /// Never in the middle of a move, nor with an icon away from its place (see Frost's `AppDelegate`): what is in
+    /// Never in the middle of a move, nor with an icon away from its place (see Nook's `AppDelegate`): what is in
     /// flight ends first, for at most `grace`.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard let model, let frostBar else { return .terminateNow }
+        guard let model, let iconBar else { return .terminateNow }
         model.mover.beginShutdown()
-        guard model.mover.isBusy || frostBar.hasPendingWork else { return .terminateNow }
+        guard model.mover.isBusy || iconBar.hasPendingWork else { return .terminateNow }
         Task { @MainActor in
             let preparation = Task { @MainActor in
-                await frostBar.prepareForTermination()
+                await iconBar.prepareForTermination()
                 self.isPrepared = true
             }
             let clock = ContinuousClock(), deadline = clock.now + Self.grace

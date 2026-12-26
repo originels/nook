@@ -576,7 +576,10 @@ private struct HubAppLanguagePicker: View {
                 .frame(width: 180)
                 .labelsHidden()
                 .onChange(of: state.appLanguage) { _, _ in
+                    // The GitHub build changes language at once (LiveLanguage); the App Store build at the next launch.
+                    #if APPSTORE
                     needsRelaunch = true
+                    #endif
                 }
             }
 
@@ -602,25 +605,14 @@ private struct HubSoundsAndAnimationsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HubRow(title: tr("Aperçu quand une IA a fini ou attend ta réponse"), detail: tr("Il reste 5 secondes. Un clic ouvre l’app de l’IA.")) {
-                Toggle("", isOn: $alerts.showsPreview).toggleStyle(.switch).labelsHidden()
+            Text(tr("Pour chaque alerte : un aperçu sur le côté, une animation dans l’encoche qui s’ouvre quelques secondes, l’encoche ouverte dessus, ou rien. Et le son que tu veux."))
+                .font(.system(size: 11.5)).foregroundColor(HubTheme.secondary)
+            ForEach(AgentAlerts.Alert.allCases) { alert in
+                row(alert)
+                HubDivider()
             }
-            HubDivider()
-            HubRow(title: tr("Prévenir quand l’usage d’une IA est réinitialisé"), detail: tr("Dès que la limite de 5 h, de la semaine ou du mois repart de zéro.")) {
-                HStack(spacing: 8) {
-                    if alerts.announcesResets {
-                        Button(tr("Essayer")) { alerts.postReset(.claude, limits: [tr("Limite de 5 h")]) }.buttonStyle(HubButtonStyle())
-                    }
-                    Toggle("", isOn: $alerts.announcesResets).toggleStyle(.switch).labelsHidden()
-                }
-            }
-            HubDivider()
-            HubRow(title: tr("Sons des IA")) {
+            HubRow(title: tr("Sons des IA"), detail: tr("Coupé, aucune alerte ne fait de bruit.")) {
                 Toggle("", isOn: $state.aiCompletionSoundEnabled).toggleStyle(.switch).labelsHidden()
-            }
-            if state.aiCompletionSoundEnabled {
-                sound("Quand elle a fini", $state.aiCompletionSoundName, .finished)
-                sound(tr("Quand elle attend ta réponse"), $alerts.waitingSound, .waiting)
             }
             HubDivider()
             HubRow(title: tr("Animation sur l’encoche (fin IA)")) {
@@ -629,16 +621,25 @@ private struct HubSoundsAndAnimationsCard: View {
         }
     }
 
-    private func sound(_ title: String, _ choice: Binding<String>, _ event: AgentAlerts.Event) -> some View {
-        HubRow(title: title) {
+    private func row(_ alert: AgentAlerts.Alert) -> some View {
+        HubRow(title: alert.title) {
             HStack(spacing: 8) {
-                Picker("", selection: choice) {
+                Picker("", selection: Binding(get: { alerts.display(alert) }, set: { alerts.setDisplay($0, for: alert) })) {
+                    ForEach(alert.choices) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.menu)
+                .frame(width: 190)
+                .labelsHidden()
+                .help(tr("Comment l’alerte s’affiche"))
+                Picker("", selection: Binding(get: { alerts.sound(alert) }, set: { alerts.setSound($0, for: alert) })) {
                     ForEach(AgentAlerts.sounds, id: \.id) { Text($0.label).tag($0.id) }
                 }
                 .pickerStyle(.menu)
-                .frame(width: 130)
+                .frame(width: 110)
                 .labelsHidden()
-                Button(tr("Essayer")) { alerts.example(event) }.buttonStyle(HubButtonStyle())
+                .disabled(!state.aiCompletionSoundEnabled)
+                .help(tr("Le son de l’alerte"))
+                Button(tr("Essayer")) { alerts.example(alert) }.buttonStyle(HubButtonStyle())
             }
         }
     }

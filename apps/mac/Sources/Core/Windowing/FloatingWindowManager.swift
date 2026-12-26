@@ -70,7 +70,7 @@ final class FloatingWindowManager: NSObject, ObservableObject, NSWindowDelegate 
         window.delegate = self
 
         let host = NSHostingView(
-            rootView: FloatingToolHostView(view: target, state: AppState.shared)
+            rootView: FloatingToolHostView(view: target, state: AppState.shared).liveLanguage()
         )
         window.contentView = host
 

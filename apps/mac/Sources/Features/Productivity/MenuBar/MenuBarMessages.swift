@@ -4,7 +4,7 @@ import Foundation
 // One JSON object a line, over the helper's standard input and output. This file is compiled in both.
 
 struct MenuBarSettings: Codable, Equatable, Sendable {
-    /// "automatic", "inline" or "frostBar".
+    /// "automatic", "inline" or "iconBar".
     var mode = "automatic"
     var autoRehide = true
     var delay = 15.0

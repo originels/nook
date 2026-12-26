@@ -12,7 +12,6 @@ enum MarkModule: String, CaseIterable, Codable, Identifiable {
     case capture    = "Capture & Pipette"
     case system     = "Système & Cleaner"
     case cloudDev   = "Cloud & Dev (Wrangler/Vercel)"
-    case localAI    = "IA Locale (Ollama)"
 
     var id: String { rawValue }
 
@@ -27,7 +26,6 @@ enum MarkModule: String, CaseIterable, Codable, Identifiable {
         case .capture:    return tr("Captures & Pipette")
         case .system:     return tr("Système & Cleaner")
         case .cloudDev:   return tr("Activité")
-        case .localAI:    return tr("Nook IA")
         }
     }
 
@@ -42,7 +40,6 @@ enum MarkModule: String, CaseIterable, Codable, Identifiable {
         case .capture:    return "camera.viewfinder"
         case .system:     return "cpu"
         case .cloudDev:   return "hammer.fill"
-        case .localAI:    return "sparkles"
         }
     }
 
@@ -57,7 +54,6 @@ enum MarkModule: String, CaseIterable, Codable, Identifiable {
         case .capture:    return tr("Capture annotée, OCR & Pipette HEX")
         case .system:     return tr("Smart Sleep, Batterie, Réseau, USB, Cleaner")
         case .cloudDev:   return tr("Journal d’activité des agents")
-        case .localAI:    return tr("Assistant Nook IA hors-ligne & Cloud")
         }
     }
 
@@ -72,7 +68,6 @@ enum MarkModule: String, CaseIterable, Codable, Identifiable {
         case .capture:    return "#F97316"
         case .system:     return "#8B5CF6"
         case .cloudDev:   return "#3B82F6"
-        case .localAI:    return "#6366F1"
         }
     }
 }
@@ -164,8 +159,6 @@ final class FeatureConfigManager: ObservableObject {
     /// Automatically prepares offline runtimes in the background as soon as a module is enabled on this Mac.
     func ensureModuleReady(_ module: MarkModule) {
         switch module {
-        case .localAI:
-            LocalLLMService.shared.ensureReadyInBackground()
         case .translate:
             if !ArgosTranslateService.shared.isRuntimeInstalled || ArgosTranslateService.shared.installedPairs.isEmpty {
                 ArgosTranslateService.shared.installRuntimeAndCorePacks(includeAllLanguages: false)
@@ -188,9 +181,6 @@ final class FeatureConfigManager: ObservableObject {
             if self.enabledModules.contains(.translate) {
                 self.ensureModuleReady(.translate)
             }
-            if self.enabledModules.contains(.localAI) {
-                self.ensureModuleReady(.localAI)
-            }
             if self.enabledModules.contains(.keepass) {
                 self.ensureModuleReady(.keepass)
             }
@@ -204,7 +194,7 @@ final class FeatureConfigManager: ObservableObject {
         case .replayClip:
             return enabledModules.contains(.replayClip)
         case .clipboard:
-            return enabledModules.contains(.clipboard) || enabledModules.contains(.replayClip) || true
+            return PluginRegistry.shared.isInstalled("clip")
         case .notes:
             return enabledModules.contains(.notes)
         case .keepass:
@@ -216,7 +206,7 @@ final class FeatureConfigManager: ObservableObject {
         case .activity:
             return enabledModules.contains(.cloudDev)
         case .prompt:
-            return enabledModules.contains(.localAI)
+            return false
         default:
             return true
         }
@@ -229,7 +219,6 @@ final class FeatureConfigManager: ObservableObject {
         case .tools:
             return enabledModules.contains(.clipboard)
                 || enabledModules.contains(.keepass)
-                || enabledModules.contains(.localAI)
         case .media:
             return enabledModules.contains(.audio)
         }
@@ -245,7 +234,6 @@ final class FeatureConfigManager: ObservableObject {
         let needSystem = enabledModules.contains(.system)
         let needKeepass = enabledModules.contains(.keepass)
         let needTranslate = enabledModules.contains(.translate)
-        let needLocalAI = enabledModules.contains(.localAI)
 
         Task {
             let env = ArgosTranslateService.nonInteractiveEnv()
@@ -291,35 +279,6 @@ final class FeatureConfigManager: ObservableObject {
                             self.installProgressText = ArgosTranslateService.shared.statusText
                         }
                     }
-                }
-            }
-
-            if needLocalAI {
-                await MainActor.run {
-                    self.installProgressRatio = 0.72
-                    self.installProgressText = tr("Configuration de Nook IA (hors-ligne)…")
-                }
-                let ok = await Task.detached(priority: .utility) {
-                    var ollama = ShellTools.findExecutable(["ollama"])?.path
-                    if ollama == nil, let brew {
-                        _ = Self.runSync(brew, ["install", "ollama"], env: env)
-                        ollama = ShellTools.findExecutable(["ollama"])?.path
-                    }
-                    guard let ollama else { return false }
-                    let pServe = Process()
-                    pServe.executableURL = URL(fileURLWithPath: ollama)
-                    pServe.arguments = ["serve"]
-                    pServe.environment = env
-                    try? pServe.run()
-                    try? await Task.sleep(nanoseconds: 1_200_000_000)
-                    let list = Self.runSync(ollama, ["list"], env: env)
-                    if !list.contains("llama3.2:1b") {
-                        _ = Self.runSync(ollama, ["pull", "llama3.2:1b"], env: env)
-                    }
-                    return true
-                }.value
-                if ok {
-                    LocalLLMService.shared.refreshStatus()
                 }
             }
 

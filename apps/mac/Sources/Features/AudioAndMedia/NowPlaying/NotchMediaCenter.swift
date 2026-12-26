@@ -83,6 +83,16 @@ final class NotchMediaCenter: ObservableObject {
             .store(in: &cancellables)
         #endif
 
+        // The Musique plugin added or removed, or Spotify turned off: redraw.
+        PluginRegistry.shared.$stored
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                NowPlayingManager.shared.refresh()
+                self?.noteMediaChange()
+            }
+            .store(in: &cancellables)
+
         AppState.shared.$musicPlaying
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
@@ -123,10 +133,13 @@ final class NotchMediaCenter: ObservableObject {
     }
 
     var currentState: NotchMediaState {
+        // The Musique plugin: removed, nothing plays in the notch, closed or open.
+        let plugins = PluginRegistry.shared
+        guard plugins.isInstalled("music") else { return emptyState() }
         let resolvedSource = pickActiveSource()
         switch resolvedSource {
         case .spotify:
-            if let state = spotifyState() { return state }
+            if plugins.isOn("music", "spotify"), let state = spotifyState() { return state }
         case .yandex:
             if let state = yandexState() { return state }
         case .appleMusic:

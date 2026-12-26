@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 // Nook's own releases on GitHub, for "New version" in the notch (GitHub build only).
@@ -6,16 +7,25 @@ enum MacUpdate {
     static let repo = "nook"
     static let releasesURL = URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases?per_page=20")!
     static let bundleId = "io.github.originels.nook"
-    static let teamId = ""
-    static var hasDeveloperIDSignature: Bool { !teamId.isEmpty }
-    static var codeRequirement: String {
-        "anchor apple generic and identifier \"\(bundleId)\" and certificate leaf[subject.OU] = \"\(teamId)\""
+    /// The public half of Nook's update key (scripts/update_key.swift). Each release carries
+    /// Nook.zip.sig, made with the private half, which stays in the developer's Keychain:
+    /// Nook installs a zip only when it matches.
+    static let publicKey = "3tR5xGOyfmGil6pEnkMun4HwQfLSuwrDYV+d3FsbD2M="
+
+    /// Whether `data` is exactly what the key signed (`signature`: the base64 text of Nook.zip.sig).
+    static func isSigned(_ data: Data, signature: String, publicKey: String = publicKey) -> Bool {
+        guard let raw = Data(base64Encoded: publicKey),
+              let key = try? Curve25519.Signing.PublicKey(rawRepresentation: raw),
+              let sig = Data(base64Encoded: signature.trimmingCharacters(in: .whitespacesAndNewlines)) else { return false }
+        return key.isValidSignature(sig, for: data)
     }
 
     struct Release: Equatable, Sendable {
         let version: String
         let tag: String
         let zipURL: URL
+        /// Nook.zip.sig; a release without it is never installed by Nook, only shown.
+        let signatureURL: URL?
         let size: Int
         let pageURL: URL
         /// The first "What's new" line, without its Markdown ("WhatsApp in one click").
@@ -36,7 +46,9 @@ enum MacUpdate {
                       ?? assets.first(where: { ($0["name"] as? String)?.hasSuffix(".zip") == true }),
                   let s = zip["browser_download_url"] as? String, let url = URL(string: s),
                   let page = (r["html_url"] as? String).flatMap(URL.init(string:)) else { return nil }
-            return Release(version: version, tag: tag, zipURL: url, size: (zip["size"] as? Int) ?? 0,
+            let sig = assets.first(where: { ($0["name"] as? String) == "Nook.zip.sig" })?["browser_download_url"] as? String
+            return Release(version: version, tag: tag, zipURL: url, signatureURL: sig.flatMap(URL.init(string:)),
+                           size: (zip["size"] as? Int) ?? 0,
                            pageURL: page, headline: headline(r["body"] as? String))
         }
         return releases.max { isNewer($1.version, than: $0.version) }

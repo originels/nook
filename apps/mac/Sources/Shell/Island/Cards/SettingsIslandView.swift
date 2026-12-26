@@ -117,23 +117,6 @@ struct StatusBadge: View {
 
 // MARK: - Color extension (lighten)
 
-// MARK: - Chat-provider switch (used by AI pill buttons and ↗ action)
-
-/// Mirrors ModelPickerView provider-chip tap: animates, fires surprised emote + "pop" sound,
-/// then opens the chat view. No-op if provider is already selected (just opens chat).
-@MainActor
-func switchChatProvider(_ provider: ChatProvider) {
-    let state = AppState.shared
-    if provider != state.chatProvider {
-        withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
-            state.chatProvider = provider
-        }
-        NotificationCenter.default.post(name: .triggerEmote, object: BotEmote.surprised)
-        SoundEngine.shared.play("pop")
-    }
-    state.view = .prompt
-}
-
 extension Color {
     func lighter(by amount: Double) -> Color {
         guard let components = NSColor(self).usingColorSpace(.sRGB) else { return self }

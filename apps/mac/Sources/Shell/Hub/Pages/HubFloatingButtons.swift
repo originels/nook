@@ -8,8 +8,11 @@ struct HubFloatingButtons: View {
     @State private var shortcuts: [String] = []
     @State private var isAddingLink = false
     @State private var link = ""
+    /// Where the link being typed goes: the row under the notch, or a button beside it.
+    @State private var linkTarget = LinkTarget.row
+    private enum LinkTarget { case row, left, right }
 
-    private static let pages: [IslandView] = IslandView.notchMainTabs + [.notes, .quickTranslate]
+    private static let pages: [IslandView] = IslandView.notchMainTabs + [.notes, .quickTranslate, .stocks, .shelf, .weather]
 
     var body: some View {
         HubLabel(tr("Boutons sous l’encoche"))
@@ -47,16 +50,54 @@ struct HubFloatingButtons: View {
                 } else {
                     Text(tr("%1$@ boutons au maximum", FloatingButtons.limit)).font(.system(size: 11.5)).foregroundColor(HubTheme.muted)
                 }
-                if isAddingLink {
-                    HStack(spacing: 8) {
-                        TextField("https://…", text: $link).textFieldStyle(.roundedBorder).onSubmit(addLink)
-                        Button(tr("Ajouter"), action: addLink).buttonStyle(HubButtonStyle(primary: true)).disabled(address == nil)
-                        Button(tr("Annuler")) { isAddingLink = false }.buttonStyle(HubButtonStyle())
-                    }
-                }
+                if isAddingLink && linkTarget == .row { linkField }
             }
         }
-        .task(id: floating.isOn) { if floating.isOn { shortcuts = await MacShortcuts.names() } }
+        .task(id: floating.isOn || floating.besideOn) { if floating.isOn || floating.besideOn { shortcuts = await MacShortcuts.names() } }
+
+        HubLabel(tr("Boutons à côté de l’encoche fermée"))
+        HubCard {
+            HubRow(title: tr("Un bouton à gauche et un à droite de l’encoche fermée"),
+                   detail: tr("Ils flottent de chaque côté. L’encoche ne s’ouvre pas quand tu cliques dessus.")) {
+                Toggle("", isOn: $floating.besideOn.animation()).toggleStyle(.switch).labelsHidden()
+            }
+            if floating.besideOn {
+                HubDivider()
+                besideRow(tr("À gauche"), floating.leftButton, target: .left) { floating.leftButton = $0 }
+                HubDivider()
+                besideRow(tr("À droite"), floating.rightButton, target: .right) { floating.rightButton = $0 }
+                if isAddingLink && linkTarget != .row { linkField }
+            }
+        }
+    }
+
+    private func besideRow(_ side: String, _ button: FloatingButton?, target: LinkTarget,
+                           set: @escaping (FloatingButton?) -> Void) -> some View {
+        HStack(spacing: 8) {
+            Text(side).font(.system(size: 12.5, weight: .medium)).frame(width: 70, alignment: .leading)
+            if let button {
+                icon(button)
+                Text(button.title).font(.system(size: 12.5)).lineLimit(1)
+            } else {
+                Text(tr("Aucun")).font(.system(size: 12.5)).foregroundColor(HubTheme.muted)
+            }
+            Spacer(minLength: 8)
+            Menu(tr("Changer")) {
+                choices(target: target) { set($0) }
+                Divider()
+                Button(tr("Aucun")) { set(nil) }
+            }
+            .menuStyle(.borderlessButton).fixedSize().font(.system(size: 11.5))
+        }
+        .frame(height: 26)
+    }
+
+    private var linkField: some View {
+        HStack(spacing: 8) {
+            TextField("https://…", text: $link).textFieldStyle(.roundedBorder).onSubmit(addLink)
+            Button(tr("Ajouter"), action: addLink).buttonStyle(HubButtonStyle(primary: true)).disabled(address == nil)
+            Button(tr("Annuler")) { isAddingLink = false }.buttonStyle(HubButtonStyle())
+        }
     }
 
     @ViewBuilder private func icon(_ button: FloatingButton) -> some View {
@@ -67,7 +108,7 @@ struct HubFloatingButtons: View {
         }
     }
 
-    @ViewBuilder private func choices(_ pick: @escaping (FloatingButton) -> Void) -> some View {
+    @ViewBuilder private func choices(target: LinkTarget = .row, _ pick: @escaping (FloatingButton) -> Void) -> some View {
         Menu(tr("Une action de Nook")) {
             ForEach(HomeButton.allCases.filter { $0 != .volume }) { item in
                 Button { pick(.init(kind: .button, value: item.rawValue)) } label: { Label(item.title, systemImage: item.symbol) }
@@ -79,8 +120,8 @@ struct HubFloatingButtons: View {
             }
         }
         Button(tr("Ouvrir une app…")) { if let path = chooseApp() { pick(.init(kind: .app, value: path)) } }
-        if floating.buttons.count < FloatingButtons.limit {
-            Button(tr("Ouvrir un site…")) { (link, isAddingLink) = ("", true) }
+        if target != .row || floating.buttons.count < FloatingButtons.limit {
+            Button(tr("Ouvrir un site…")) { (link, isAddingLink, linkTarget) = ("", true, target) }
         }
         if !shortcuts.isEmpty {
             Menu(tr("Lancer un raccourci")) {
@@ -106,7 +147,14 @@ struct HubFloatingButtons: View {
 
     private func addLink() {
         guard let address else { return }
-        withAnimation { floating.buttons.append(.init(kind: .link, value: address.absoluteString)) }
+        let button = FloatingButton(kind: .link, value: address.absoluteString)
+        withAnimation {
+            switch linkTarget {
+            case .row:   floating.buttons.append(button)
+            case .left:  floating.leftButton = button
+            case .right: floating.rightButton = button
+            }
+        }
         isAddingLink = false
     }
 

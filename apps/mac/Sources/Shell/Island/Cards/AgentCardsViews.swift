@@ -13,14 +13,11 @@ struct EmptyStateView: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("Nothing running right now.")
                         .font(.system(size: 15, weight: .semibold))
-                    Text("Drop a file or window, or ask me anything.")
+                    Text("Drop a file here to send it.")
                         .font(.system(size: 13))
                         .foregroundColor(Color(hex: "#9398A1"))
                 }
                 Spacer()
-                PrimaryButton("Ask Claude") {
-                    state.view = .prompt
-                }
             }
             .padding(.leading, 118)
             .padding(.trailing, 18)
@@ -336,7 +333,7 @@ struct ErrorView: View {
                             openClaudeDesktopApp()
                             NotificationCenter.default.post(name: .islandCollapse, object: nil)
                         }
-                    } else if !isPhoneTask(task) {
+                    } else {
                         PrimaryButton("Open terminal") {
                             openSessionApp(task)
                             NotificationCenter.default.post(name: .islandCollapse, object: nil)
@@ -357,13 +354,6 @@ struct ErrorView: View {
 
 /// The app a session runs in (its terminal, or VS Code), else any known terminal.
 /// Only brings apps to the front, so the App Store build has it too.
-/// A Claude Code run this Mac started for the iPhone: no window to open.
-@MainActor
-func isPhoneTask(_ task: AgentTask?) -> Bool {
-    guard let id = task?.sessionId, !id.isEmpty else { return false }
-    return PhoneTaskSessions.ids.contains(id)
-}
-
 func openSessionApp(_ task: AgentTask?) {
     if !(task?.pill == "integration_claude" && ClaudeHost.activate(task?.hostApp)),
        !TerminalTarget.activate(sessionBundleId: task?.sessionBundleId) {
@@ -414,7 +404,7 @@ struct FinishedView: View {
                             openClaudeDesktopApp()
                             NotificationCenter.default.post(name: .islandCollapse, object: nil)
                         }
-                    } else if !isPhoneTask(state.focusTask) {
+                    } else {
                         PrimaryButton("Open terminal") {
                             openSessionApp(state.focusTask)
                             NotificationCenter.default.post(name: .islandCollapse, object: nil)
@@ -620,7 +610,6 @@ struct ChooseView: View {
                     .font(.system(size: 14, weight: .semibold))
                 Text("What do you want to do with it?").font(.system(size: 12.5)).foregroundColor(Color(hex: "#9398A1"))
                 HStack(spacing: 8) {
-                    PrimaryButton("Ask a question") { state.view = .prompt }
                     SecondaryButton("Send by email") { state.view = .mail }
                 }
             }
