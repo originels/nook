@@ -1,0 +1,1922 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- Made by scripts/site_langs.py: edit the English page instead. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook Explorer</title>
+  <meta name="description" content="Todos los plugins de Nook, con lo que hacen y los permisos que piden.">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  <!-- languages --><link rel="canonical" href="https://originels.github.io/nook/es/explorer.html"><link rel="alternate" hreflang="en" href="https://originels.github.io/nook/explorer.html"><link rel="alternate" hreflang="fr" href="https://originels.github.io/nook/fr/explorer.html"><link rel="alternate" hreflang="de" href="https://originels.github.io/nook/de/explorer.html"><link rel="alternate" hreflang="es" href="https://originels.github.io/nook/es/explorer.html"><link rel="alternate" hreflang="x-default" href="https://originels.github.io/nook/explorer.html"><!-- /languages -->
+  <link rel="stylesheet" href="../site.css?v=20261226-1">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="index.html"><svg viewBox="4 2 32 30" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="currentColor"/><rect x="12.6" y="16.2" width="4.6" height="6.2" rx="2.3"/><rect x="22.8" y="16.2" width="4.6" height="6.2" rx="2.3"/></svg><span>Nook</span></a>
+      <nav class="links" aria-label="Principal">
+        <a href="index.html#features">Funciones</a>
+        <a href="index.html#touch-bar">Touch Bar</a>
+        <a href="index.html#compare">Comparar</a>
+        <a href="explorer.html" aria-current="page">Explorar</a>
+        <a href="support.html">Ayuda</a>
+      </nav>
+      <div class="nav-end">
+        <!-- language menu --><details class="lang"><summary class="nav-icon" aria-label="Idioma" title="Idioma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></summary><div><a href="../explorer.html" lang="en" hreflang="en" onclick="try { localStorage.setItem('nook-lang', 'en') } catch {}">English</a><a href="../fr/explorer.html" lang="fr" hreflang="fr" onclick="try { localStorage.setItem('nook-lang', 'fr') } catch {}">Français</a><a href="../de/explorer.html" lang="de" hreflang="de" onclick="try { localStorage.setItem('nook-lang', 'de') } catch {}">Deutsch</a><a href="../es/explorer.html" lang="es" hreflang="es" aria-current="true" onclick="try { localStorage.setItem('nook-lang', 'es') } catch {}">Español</a></div></details><script>document.addEventListener("pointerdown", e => { const menu = document.querySelector(".lang"); if (!menu.contains(e.target)) menu.open = false; });</script><!-- /language menu -->
+        <a class="nav-icon" href="https://github.com/originels/nook" aria-label="GitHub" title="GitHub"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12,2A10,10,0,0,0,8.84,21.5c.5.08.66-.23.66-.5V19.31C6.73,19.91,6.14,18,6.14,18A2.69,2.69,0,0,0,5,16.5c-.91-.62.07-.6.07-.6a2.1,2.1,0,0,1,1.53,1,2.15,2.15,0,0,0,2.91.83,2.16,2.16,0,0,1,.63-1.34C8,16.17,5.62,15.31,5.62,11.5a3.87,3.87,0,0,1,1-2.71,3.58,3.58,0,0,1,.1-2.64s.84-.27,2.75,1a9.63,9.63,0,0,1,5,0c1.91-1.29,2.75-1,2.75-1a3.58,3.58,0,0,1,.1,2.64,3.87,3.87,0,0,1,1,2.71c0,3.82-2.34,4.66-4.57,4.91a2.39,2.39,0,0,1,.69,1.85V21c0,.27.16.59.67.5A10,10,0,0,0,12,2Z"/>
+          </svg></a>
+        <a class="nav-get" href="https://github.com/originels/nook/releases/latest/download/Nook.dmg">Descargar</a>
+      </div>
+    </header>
+
+    <section class="ex-hero">
+      <p class="ex-kicker">Explorer · <span id="ex-count"></span></p>
+      <h1>Nook está hecho de plugins. <span>Quédate solo con lo que usas.</span></h1>
+      <p class="lead">Añade un plugin desde el Hub, desactiva lo que no necesitas y Nook sigue siendo ligero. Haz clic en uno para ver lo que hace.</p>
+      <div class="ex-tools">
+        <label class="ex-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ex-query" type="search" placeholder="Busca un plugin o una función" aria-label="Busca un plugin o una función" autocomplete="off"></label>
+        <div class="ex-chips" id="ex-chips" role="group" aria-label="Filtrar"></div>
+      </div>
+    </section>
+
+    <section class="ex-grid" id="ex-grid" aria-live="polite"></section>
+    <p class="ex-empty" id="ex-empty" hidden>Ningún plugin coincide.</p>
+
+    <section class="ex-how">
+      <div><b>1</b><h3>Abre el Hub</h3><p>Haz clic en el icono de Nook en la barra de menús o en el botón de Nook del notch abierto.</p></div>
+      <div><b>2</b><h3>Ve a Descubrir</h3><p>Ahí están todos los plugins, con sus funciones y los permisos que piden.</p></div>
+      <div><b>3</b><h3>Añade y luego aligera</h3><p>Desactiva lo que no necesitas. Un plugin que quitas deja de trabajar del todo.</p></div>
+    </section>
+
+    <dialog class="ex-modal" id="ex-modal" aria-labelledby="ex-m-name">
+      <div class="ex-m-head">
+        <span class="ex-m-icon" id="ex-m-icon"></span>
+        <div class="ex-m-title">
+          <h2 id="ex-m-name"></h2>
+          <p id="ex-m-summary"></p>
+          <small id="ex-m-meta"></small>
+          <a id="ex-m-based" class="ex-m-based" hidden></a>
+        </div>
+        <div class="ex-m-actions">
+          <a class="ex-open" id="ex-open" href="#">Abrir en Nook</a>
+          <button class="ex-close" id="ex-close" type="button" autofocus aria-label="Cerrar" title="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+      <p class="ex-m-note" id="ex-m-note" hidden>¿Nook no se abrió? <a href="https://github.com/originels/nook/releases/latest/download/Nook.dmg">Descarga Nook</a>, ábrelo una vez y vuelve a intentarlo.</p>
+      <div class="ex-m-stage" id="ex-m-stage"></div>
+      <div class="ex-m-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="features" aria-selected="true">Funciones</button>
+        <button type="button" role="tab" data-tab="plugin" aria-selected="false">Plugin</button>
+      </div>
+      <div class="ex-m-body" id="ex-m-body"></div>
+    </dialog>
+
+    <footer>
+      <a class="foot-brand" href="index.html"><svg viewBox="3 1 34 32" aria-hidden="true"><path d="M20 9 L25.5 9 L31.3 3.6 Q33.6 2 33.7 5 L34.3 14 Q34.8 16 34.8 19.5 C34.8 27.5 29.5 31 20 31 C10.5 31 5.2 27.5 5.2 19.5 Q5.2 16 5.7 14 L6.3 5 Q6.4 2 8.7 3.6 L14.5 9 Z" fill="#fff"/><rect x="12.600" y="16.200" width="4.600" height="6.200" rx="2.300"/><rect x="22.800" y="16.200" width="4.600" height="6.200" rx="2.300"/></svg>Nook</a>
+      <nav><a href="https://github.com/originels/nook">GitHub</a><a href="support.html">Ayuda</a><a href="privacy.html">Privacidad</a><a href="index.html#license">Licencia</a></nav>
+      <p class="facts">
+        <span hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8.500l9.500 9.500-8.500 8.500L3 11.500z"/><circle cx="7.500" cy="7.500" r="1" fill="currentColor"/></svg><b id="stat-version"></b></span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM8.7 6.7h4.6a3.6 3.6 0 0 1 0 7.3h-2.4v3.3H8.7zM10.9 8.9v2.9h2.4a1.45 1.45 0 0 0 0-2.9z"/></svg>
+          En Product Hunt
+        </span>
+      </p>
+    </footer>
+  </div>
+  <!-- plugins --><script type="application/json" id="plugin-data">
+{
+ "plugins": [
+  {
+   "id": "screen",
+   "name": {
+    "en": "Screen",
+    "fr": "Screen",
+    "de": "Screen",
+    "es": "Screen"
+   },
+   "summary": {
+    "en": "Screenshots, annotation and copied text.",
+    "fr": "Captures d’écran, annotation et texte copié.",
+    "de": "Bildschirmfotos, Anmerkungen und kopierter Text.",
+    "es": "Capturas de pantalla, anotaciones y texto copiado."
+   },
+   "features": [
+    {
+     "id": "capture",
+     "name": {
+      "en": "Captures",
+      "fr": "Captures",
+      "de": "Aufnahmen",
+      "es": "Capturas"
+     },
+     "kb": 500,
+     "required": true,
+     "on": true,
+     "needs": [
+      "screenRecording"
+     ]
+    },
+    {
+     "id": "annotate",
+     "name": {
+      "en": "Annotation",
+      "fr": "Annotation",
+      "de": "Anmerkungen",
+      "es": "Anotación"
+     },
+     "kb": 250,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "ocr",
+     "name": {
+      "en": "Copy text (OCR)",
+      "fr": "Copier le texte (OCR)",
+      "de": "Text kopieren (OCR)",
+      "es": "Copiar texto (OCR)"
+     },
+     "kb": 150,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "homeCard",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "screenshot",
+     "fr": "capture",
+     "de": "Bildschirmfoto",
+     "es": "captura"
+    },
+    {
+     "en": "screen",
+     "fr": "écran",
+     "de": "Bildschirm",
+     "es": "pantalla"
+    },
+    {
+     "en": "text",
+     "fr": "texte",
+     "de": "Text",
+     "es": "texto"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "name": {
+    "en": "Grabar",
+    "fr": "Enregistrer",
+    "de": "Aufnehmen",
+    "es": "Grabar"
+   },
+   "summary": {
+    "en": "Record the screen, with or without your voice.",
+    "fr": "Filmer l’écran, avec ou sans ta voix.",
+    "de": "Den Bildschirm aufnehmen, mit oder ohne deine Stimme.",
+    "es": "Grabar la pantalla, con o sin tu voz."
+   },
+   "features": [
+    {
+     "id": "video",
+     "name": {
+      "en": "Screen video",
+      "fr": "Vidéo de l’écran",
+      "de": "Bildschirmvideo",
+      "es": "Vídeo de la pantalla"
+     },
+     "kb": 700,
+     "required": true,
+     "on": true,
+     "needs": [
+      "screenRecording"
+     ]
+    },
+    {
+     "id": "voice",
+     "name": {
+      "en": "Your voice",
+      "fr": "Ta voix",
+      "de": "Deine Stimme",
+      "es": "Tu voz"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": [
+      "microphone"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "video",
+     "fr": "vidéo",
+     "de": "Video",
+     "es": "vídeo"
+    },
+    {
+     "en": "screen",
+     "fr": "écran",
+     "de": "Bildschirm",
+     "es": "pantalla"
+    },
+    {
+     "en": "mic",
+     "fr": "micro",
+     "de": "Mikrofon",
+     "es": "micro"
+    }
+   ]
+  },
+  {
+   "id": "replay",
+   "name": {
+    "en": "Replay",
+    "fr": "Replay",
+    "de": "Replay",
+    "es": "Replay"
+   },
+   "summary": {
+    "en": "Keeps the last seconds of the screen, ready to save.",
+    "fr": "Garde les dernières secondes de l’écran, prêtes à enregistrer.",
+    "de": "Behält die letzten Sekunden des Bildschirms, bereit zum Speichern.",
+    "es": "Guarda los últimos segundos de la pantalla, listos para grabar."
+   },
+   "features": [
+    {
+     "id": "buffer",
+     "name": {
+      "en": "Instant replay",
+      "fr": "Replay instantané",
+      "de": "Sofort-Replay",
+      "es": "Replay instantáneo"
+     },
+     "kb": 1200,
+     "required": true,
+     "on": true,
+     "needs": [
+      "screenRecording"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "video",
+     "fr": "vidéo",
+     "de": "Video",
+     "es": "vídeo"
+    },
+    {
+     "en": "screen",
+     "fr": "écran",
+     "de": "Bildschirm",
+     "es": "pantalla"
+    }
+   ]
+  },
+  {
+   "id": "clip",
+   "name": {
+    "en": "Portapapeles",
+    "fr": "Presse-papier",
+    "de": "Zwischenablage",
+    "es": "Portapapeles"
+   },
+   "summary": {
+    "en": "The history of what you copy.",
+    "fr": "L’historique de ce que tu copies.",
+    "de": "Der Verlauf von dem, was du kopierst.",
+    "es": "El historial de lo que copias."
+   },
+   "features": [
+    {
+     "id": "history",
+     "name": {
+      "en": "History",
+      "fr": "Historique",
+      "de": "Verlauf",
+      "es": "Historial"
+     },
+     "kb": 600,
+     "required": true,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "images",
+     "name": {
+      "en": "Images and files",
+      "fr": "Images et fichiers",
+      "de": "Bilder und Dateien",
+      "es": "Imágenes y archivos"
+     },
+     "kb": 200,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "pins",
+     "name": {
+      "en": "Pinned items",
+      "fr": "Éléments épinglés",
+      "de": "Angeheftete Elemente",
+      "es": "Elementos fijados"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "copy-paste",
+     "fr": "copier-coller",
+     "de": "Kopieren",
+     "es": "copiar y pegar"
+    },
+    {
+     "en": "history",
+     "fr": "historique",
+     "de": "Verlauf",
+     "es": "historial"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": {
+    "en": "Uso de IA",
+    "fr": "Usage IA",
+    "de": "KI-Nutzung",
+    "es": "Uso de IA"
+   },
+   "summary": {
+    "en": "Your Claude, Codex and other quotas, with the history.",
+    "fr": "Tes quotas Claude, Codex et autres, avec l’historique.",
+    "de": "Deine Kontingente für Claude, Codex und andere, mit Verlauf.",
+    "es": "Tus cuotas de Claude, Codex y otros, con el historial."
+   },
+   "features": [
+    {
+     "id": "quota",
+     "name": {
+      "en": "Quotas",
+      "fr": "Quotas",
+      "de": "Kontingente",
+      "es": "Cuotas"
+     },
+     "kb": 400,
+     "required": true,
+     "on": true,
+     "needs": [
+      "keychain"
+     ]
+    },
+    {
+     "id": "history",
+     "name": {
+      "en": "History",
+      "fr": "Historique",
+      "de": "Verlauf",
+      "es": "Historial"
+     },
+     "kb": 300,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "stats",
+     "name": {
+      "en": "Statistics",
+      "fr": "Statistiques",
+      "de": "Statistiken",
+      "es": "Estadísticas"
+     },
+     "kb": 500,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "alerts",
+     "name": {
+      "en": "Limit alerts",
+      "fr": "Alertes de limite",
+      "de": "Limit-Warnungen",
+      "es": "Alertas de límite"
+     },
+     "kb": 50,
+     "required": false,
+     "on": true,
+     "needs": [
+      "notifications"
+     ]
+    },
+    {
+     "id": "cost",
+     "name": {
+      "en": "Estimated cost",
+      "fr": "Coût estimé",
+      "de": "Geschätzte Kosten",
+      "es": "Coste estimado"
+     },
+     "kb": 50,
+     "required": false,
+     "on": false,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "ai",
+     "fr": "ia",
+     "de": "KI",
+     "es": "ia"
+    },
+    {
+     "en": "quotas",
+     "fr": "quotas",
+     "de": "Kontingente",
+     "es": "cuotas"
+    },
+    {
+     "en": "stats",
+     "fr": "stats",
+     "de": "Statistik",
+     "es": "estadísticas"
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "name": {
+    "en": "Audio",
+    "fr": "Audio",
+    "de": "Audio",
+    "es": "Audio"
+   },
+   "summary": {
+    "en": "Per-app volume, the equalizer and your outputs.",
+    "fr": "Le volume par app, l’égaliseur et tes sorties.",
+    "de": "Lautstärke pro App, der Equalizer und deine Ausgänge.",
+    "es": "El volumen por app, el ecualizador y tus salidas."
+   },
+   "features": [
+    {
+     "id": "mixer",
+     "name": {
+      "en": "Per-app volume",
+      "fr": "Volume par app",
+      "de": "Lautstärke pro App",
+      "es": "Volumen por app"
+     },
+     "kb": 900,
+     "required": true,
+     "on": true,
+     "needs": [
+      "systemAudio"
+     ]
+    },
+    {
+     "id": "eq",
+     "name": {
+      "en": "Equalizer",
+      "fr": "Égaliseur",
+      "de": "Equalizer",
+      "es": "Ecualizador"
+     },
+     "kb": 300,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "outputs",
+     "name": {
+      "en": "Outputs and Bluetooth",
+      "fr": "Sorties et Bluetooth",
+      "de": "Ausgänge und Bluetooth",
+      "es": "Salidas y Bluetooth"
+     },
+     "kb": 150,
+     "required": false,
+     "on": true,
+     "needs": [
+      "bluetooth"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "audio",
+     "fr": "audio",
+     "de": "Audio",
+     "es": "audio"
+    },
+    {
+     "en": "mixer",
+     "fr": "mixeur",
+     "de": "Mixer",
+     "es": "mezclador"
+    },
+    {
+     "en": "equalizer",
+     "fr": "égaliseur",
+     "de": "Equalizer",
+     "es": "ecualizador"
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "name": {
+    "en": "Vista de código",
+    "fr": "Affichage du code",
+    "de": "Code-Anzeige",
+    "es": "Vista de código"
+   },
+   "summary": {
+    "en": "What Claude Code and the other agents are doing, and their requests.",
+    "fr": "Ce que font Claude Code et les autres agents, et leurs demandes.",
+    "de": "Was Claude Code und die anderen Agenten tun, und ihre Anfragen.",
+    "es": "Lo que hacen Claude Code y los demás agentes, y sus peticiones."
+   },
+   "features": [
+    {
+     "id": "live",
+     "name": {
+      "en": "Live tracking",
+      "fr": "Suivi en direct",
+      "de": "Live-Verfolgung",
+      "es": "Seguimiento en directo"
+     },
+     "kb": 500,
+     "required": true,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "approvals",
+     "name": {
+      "en": "Requests to approve",
+      "fr": "Demandes à valider",
+      "de": "Anfragen zum Bestätigen",
+      "es": "Peticiones por aprobar"
+     },
+     "kb": 200,
+     "required": false,
+     "on": true,
+     "needs": [
+      "notifications"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "code",
+     "fr": "code",
+     "de": "Code",
+     "es": "código"
+    },
+    {
+     "en": "ai",
+     "fr": "ia",
+     "de": "KI",
+     "es": "ia"
+    },
+    {
+     "en": "terminal",
+     "fr": "terminal",
+     "de": "Terminal",
+     "es": "terminal"
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "name": {
+    "en": "Contraseñas",
+    "fr": "Mots de passe",
+    "de": "Passwörter",
+    "es": "Contraseñas"
+   },
+   "summary": {
+    "en": "Your KeePassXC vault, Touch ID, passkeys and 2FA codes.",
+    "fr": "Ton coffre KeePassXC, Touch ID, passkeys et codes A2F.",
+    "de": "Dein KeePassXC-Tresor, Touch ID, Passkeys und 2FA-Codes.",
+    "es": "Tu bóveda KeePassXC, Touch ID, passkeys y códigos 2FA."
+   },
+   "features": [
+    {
+     "id": "vault",
+     "name": {
+      "en": "KeePassXC vault",
+      "fr": "Coffre KeePassXC",
+      "de": "KeePassXC-Tresor",
+      "es": "Bóveda KeePassXC"
+     },
+     "kb": 900,
+     "required": true,
+     "on": true,
+     "needs": [
+      "keychain"
+     ]
+    },
+    {
+     "id": "touchid",
+     "name": {
+      "en": "Touch ID",
+      "fr": "Touch ID",
+      "de": "Touch ID",
+      "es": "Touch ID"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "passkeys",
+     "name": {
+      "en": "Passkeys",
+      "fr": "Passkeys",
+      "de": "Passkeys",
+      "es": "Passkeys"
+     },
+     "kb": 600,
+     "required": false,
+     "on": true,
+     "needs": [
+      "passwordProvider"
+     ]
+    },
+    {
+     "id": "totp",
+     "name": {
+      "en": "2FA codes",
+      "fr": "Codes A2F",
+      "de": "2FA-Codes",
+      "es": "Códigos 2FA"
+     },
+     "kb": 200,
+     "required": false,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "generator",
+     "name": {
+      "en": "Generator",
+      "fr": "Générateur",
+      "de": "Generator",
+      "es": "Generador"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard",
+    "menuBar",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": {
+    "name": "KeePassXC",
+    "url": "https://github.com/keepassxreboot/keepassxc"
+   },
+   "tags": [
+    {
+     "en": "security",
+     "fr": "sécurité",
+     "de": "Sicherheit",
+     "es": "seguridad"
+    },
+    {
+     "en": "passwords",
+     "fr": "mots de passe",
+     "de": "Passwörter",
+     "es": "contraseñas"
+    },
+    {
+     "en": "passkeys",
+     "fr": "passkeys",
+     "de": "Passkeys",
+     "es": "passkeys"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "name": {
+    "en": "Música",
+    "fr": "Musique",
+    "de": "Musik",
+    "es": "Música"
+   },
+   "summary": {
+    "en": "What's playing, the artwork and the controls.",
+    "fr": "Ce qui joue, la pochette et les commandes.",
+    "de": "Was läuft, das Cover und die Steuerung.",
+    "es": "Lo que suena, la portada y los controles."
+   },
+   "features": [
+    {
+     "id": "player",
+     "name": {
+      "en": "Playback",
+      "fr": "Lecture",
+      "de": "Wiedergabe",
+      "es": "Reproducción"
+     },
+     "kb": 400,
+     "required": true,
+     "on": true,
+     "needs": [
+      "automationMusic"
+     ]
+    },
+    {
+     "id": "spotify",
+     "name": {
+      "en": "Spotify",
+      "fr": "Spotify",
+      "de": "Spotify",
+      "es": "Spotify"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": [
+      "automationSpotify"
+     ]
+    },
+    {
+     "id": "wave",
+     "name": {
+      "en": "Animated wave",
+      "fr": "Onde animée",
+      "de": "Animierte Welle",
+      "es": "Onda animada"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "music",
+     "fr": "musique",
+     "de": "Musik",
+     "es": "música"
+    },
+    {
+     "en": "audio",
+     "fr": "audio",
+     "de": "Audio",
+     "es": "audio"
+    },
+    {
+     "en": "player",
+     "fr": "lecteur",
+     "de": "Player",
+     "es": "reproductor"
+    }
+   ]
+  },
+  {
+   "id": "cal",
+   "name": {
+    "en": "Calendario",
+    "fr": "Calendrier",
+    "de": "Kalender",
+    "es": "Calendario"
+   },
+   "summary": {
+    "en": "Your next event and your reminders.",
+    "fr": "Ton prochain rendez-vous et tes rappels.",
+    "de": "Dein nächster Termin und deine Erinnerungen.",
+    "es": "Tu próxima cita y tus recordatorios."
+   },
+   "features": [
+    {
+     "id": "events",
+     "name": {
+      "en": "Events",
+      "fr": "Agenda",
+      "de": "Kalender",
+      "es": "Agenda"
+     },
+     "kb": 400,
+     "required": true,
+     "on": true,
+     "needs": [
+      "calendars"
+     ]
+    },
+    {
+     "id": "reminders",
+     "name": {
+      "en": "Reminders",
+      "fr": "Rappels",
+      "de": "Erinnerungen",
+      "es": "Recordatorios"
+     },
+     "kb": 200,
+     "required": false,
+     "on": true,
+     "needs": [
+      "reminders"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "calendar",
+     "fr": "agenda",
+     "de": "Kalender",
+     "es": "agenda"
+    },
+    {
+     "en": "reminders",
+     "fr": "rappels",
+     "de": "Erinnerungen",
+     "es": "recordatorios"
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "name": {
+    "en": "Calculadora",
+    "fr": "Calculette",
+    "de": "Rechner",
+    "es": "Calculadora"
+   },
+   "summary": {
+    "en": "Quick math, currencies, units and time zones.",
+    "fr": "Calculs rapides, devises, unités et fuseaux.",
+    "de": "Schnelle Rechnungen, Währungen, Einheiten und Zeitzonen.",
+    "es": "Cálculos rápidos, divisas, unidades y husos horarios."
+   },
+   "features": [
+    {
+     "id": "calc",
+     "name": {
+      "en": "Math",
+      "fr": "Calculs",
+      "de": "Rechner",
+      "es": "Cálculos"
+     },
+     "kb": 150,
+     "required": true,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "convert",
+     "name": {
+      "en": "Converter",
+      "fr": "Convertisseur",
+      "de": "Umrechner",
+      "es": "Conversor"
+     },
+     "kb": 150,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "math",
+     "fr": "calcul",
+     "de": "Rechnen",
+     "es": "cálculo"
+    },
+    {
+     "en": "conversion",
+     "fr": "conversion",
+     "de": "Umrechnung",
+     "es": "conversión"
+    }
+   ]
+  },
+  {
+   "id": "stocks",
+   "name": {
+    "en": "Bolsa",
+    "fr": "Bourse",
+    "de": "Börse",
+    "es": "Bolsa"
+   },
+   "summary": {
+    "en": "Your stocks today.",
+    "fr": "Tes actions du jour.",
+    "de": "Deine Aktien heute.",
+    "es": "Tus acciones de hoy."
+   },
+   "features": [
+    {
+     "id": "quotes",
+     "name": {
+      "en": "Prices",
+      "fr": "Cours",
+      "de": "Kurse",
+      "es": "Cotizaciones"
+     },
+     "kb": 600,
+     "required": true,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "finance",
+     "fr": "finance",
+     "de": "Finanzen",
+     "es": "finanzas"
+    },
+    {
+     "en": "stocks",
+     "fr": "bourse",
+     "de": "Börse",
+     "es": "bolsa"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "name": {
+    "en": "Bloc de notas",
+    "fr": "Bloc-notes",
+    "de": "Notizblock",
+    "es": "Bloc de notas"
+   },
+   "summary": {
+    "en": "Markdown notes and checklists, in the notch.",
+    "fr": "Notes Markdown et listes à cocher, dans l’encoche.",
+    "de": "Markdown-Notizen und Checklisten, in der Notch.",
+    "es": "Notas Markdown y listas de tareas, en el notch."
+   },
+   "features": [
+    {
+     "id": "notes",
+     "name": {
+      "en": "Notes",
+      "fr": "Notes",
+      "de": "Notizen",
+      "es": "Notas"
+     },
+     "kb": 300,
+     "required": true,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "checklists",
+     "name": {
+      "en": "Checklists",
+      "fr": "Listes à cocher",
+      "de": "Checklisten",
+      "es": "Listas de tareas"
+     },
+     "kb": 100,
+     "required": false,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "notes",
+     "fr": "notes",
+     "de": "Notizen",
+     "es": "notas"
+    },
+    {
+     "en": "markdown",
+     "fr": "markdown",
+     "de": "Markdown",
+     "es": "markdown"
+    }
+   ]
+  },
+  {
+   "id": "menubar",
+   "name": {
+    "en": "Barra de menús",
+    "fr": "Barre des menus",
+    "de": "Menüleiste",
+    "es": "Barra de menús"
+   },
+   "summary": {
+    "en": "Hides the menu bar icons you don't want to see.",
+    "fr": "Cache les icônes de la barre des menus que tu ne veux pas voir.",
+    "de": "Versteckt die Symbole in der Menüleiste, die du nicht sehen willst.",
+    "es": "Oculta los iconos de la barra de menús que no quieres ver."
+   },
+   "features": [
+    {
+     "id": "hide",
+     "name": {
+      "en": "Hide icons",
+      "fr": "Cacher des icônes",
+      "de": "Symbole verstecken",
+      "es": "Ocultar iconos"
+     },
+     "kb": 900,
+     "required": true,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "menuBar",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "menu bar",
+     "fr": "barre des menus",
+     "de": "Menüleiste",
+     "es": "barra de menús"
+    },
+    {
+     "en": "icons",
+     "fr": "icônes",
+     "de": "Symbole",
+     "es": "iconos"
+    }
+   ]
+  },
+  {
+   "id": "touchbar",
+   "name": {
+    "en": "Touch Bar",
+    "fr": "Touch Bar",
+    "de": "Touch Bar",
+    "es": "Touch Bar"
+   },
+   "summary": {
+    "en": "Nook and your shortcuts on the Touch Bar.",
+    "fr": "Nook et tes raccourcis sur la Touch Bar.",
+    "de": "Nook und deine Kurzbefehle auf der Touch Bar.",
+    "es": "Nook y tus atajos en la Touch Bar."
+   },
+   "features": [
+    {
+     "id": "bar",
+     "name": {
+      "en": "Nook bar",
+      "fr": "Barre Nook",
+      "de": "Nook-Leiste",
+      "es": "Barra de Nook"
+     },
+     "kb": 200,
+     "required": true,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "touch bar",
+     "fr": "touch bar",
+     "de": "Touch Bar",
+     "es": "touch bar"
+    },
+    {
+     "en": "shortcuts",
+     "fr": "raccourcis",
+     "de": "Kurzbefehle",
+     "es": "atajos"
+    }
+   ]
+  },
+  {
+   "id": "shelf",
+   "name": {
+    "en": "Estante",
+    "fr": "Étagère",
+    "de": "Ablage",
+    "es": "Estante"
+   },
+   "summary": {
+    "en": "Drop files here, drop them somewhere else.",
+    "fr": "Pose des fichiers, dépose-les ailleurs.",
+    "de": "Leg Dateien ab und zieh sie woanders hin.",
+    "es": "Deja archivos aquí y suéltalos en otro sitio."
+   },
+   "features": [
+    {
+     "id": "dragdrop",
+     "name": {
+      "en": "Drag and drop",
+      "fr": "Glisser-déposer",
+      "de": "Drag & Drop",
+      "es": "Arrastrar y soltar"
+     },
+     "kb": 400,
+     "required": true,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "hubCard"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "files",
+     "fr": "fichiers",
+     "de": "Dateien",
+     "es": "archivos"
+    },
+    {
+     "en": "drag and drop",
+     "fr": "glisser-déposer",
+     "de": "Drag & Drop",
+     "es": "arrastrar y soltar"
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "name": {
+    "en": "Espejo de la cámara",
+    "fr": "Caméra miroir",
+    "de": "Spiegelkamera",
+    "es": "Cámara espejo"
+   },
+   "summary": {
+    "en": "Check how you look before a call.",
+    "fr": "Vérifie ta tête avant un appel.",
+    "de": "Prüf dein Aussehen vor einem Anruf.",
+    "es": "Mira cómo te ves antes de una llamada."
+   },
+   "features": [
+    {
+     "id": "mirror",
+     "name": {
+      "en": "Mirror",
+      "fr": "Miroir",
+      "de": "Spiegel",
+      "es": "Espejo"
+     },
+     "kb": 300,
+     "required": true,
+     "on": true,
+     "needs": [
+      "camera"
+     ]
+    }
+   ],
+   "places": [
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "camera",
+     "fr": "caméra",
+     "de": "Kamera",
+     "es": "cámara"
+    },
+    {
+     "en": "video call",
+     "fr": "visio",
+     "de": "Videoanruf",
+     "es": "videollamada"
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "name": {
+    "en": "Colores",
+    "fr": "Couleurs",
+    "de": "Farben",
+    "es": "Colores"
+   },
+   "summary": {
+    "en": "A color picker for the whole screen.",
+    "fr": "Une pipette pour tout l’écran.",
+    "de": "Eine Pipette für den ganzen Bildschirm.",
+    "es": "Un cuentagotas para toda la pantalla."
+   },
+   "features": [
+    {
+     "id": "picker",
+     "name": {
+      "en": "Cuentagotas",
+      "fr": "Pipette",
+      "de": "Pipette",
+      "es": "Cuentagotas"
+     },
+     "kb": 200,
+     "required": true,
+     "on": true,
+     "needs": [
+      "screenRecording"
+     ]
+    }
+   ],
+   "places": [
+    "notchPage",
+    "hubCard",
+    "shortcut"
+   ],
+   "beta": false,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "colors",
+     "fr": "couleurs",
+     "de": "Farben",
+     "es": "colores"
+    },
+    {
+     "en": "design",
+     "fr": "design",
+     "de": "Design",
+     "es": "diseño"
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": {
+    "en": "Red",
+    "fr": "Réseau",
+    "de": "Netzwerk",
+    "es": "Red"
+   },
+   "summary": {
+    "en": "Speed, Wi-Fi and VPN.",
+    "fr": "Vitesse, Wi-Fi et VPN.",
+    "de": "Geschwindigkeit, WLAN und VPN.",
+    "es": "Velocidad, Wi-Fi y VPN."
+   },
+   "features": [
+    {
+     "id": "speed",
+     "name": {
+      "en": "Speed",
+      "fr": "Débit",
+      "de": "Geschwindigkeit",
+      "es": "Velocidad"
+     },
+     "kb": 150,
+     "required": true,
+     "on": true,
+     "needs": []
+    },
+    {
+     "id": "wifi",
+     "name": {
+      "en": "Wi-Fi name",
+      "fr": "Nom du Wi-Fi",
+      "de": "WLAN-Name",
+      "es": "Nombre de la Wi-Fi"
+     },
+     "kb": 150,
+     "required": false,
+     "on": true,
+     "needs": [
+      "location"
+     ]
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "hubCard"
+   ],
+   "beta": true,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "network",
+     "fr": "réseau",
+     "de": "Netzwerk",
+     "es": "red"
+    },
+    {
+     "en": "wi-fi",
+     "fr": "wi-fi",
+     "de": "WLAN",
+     "es": "wi-fi"
+    },
+    {
+     "en": "vpn",
+     "fr": "vpn",
+     "de": "VPN",
+     "es": "vpn"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": {
+    "en": "Tiempo",
+    "fr": "Météo",
+    "de": "Wetter",
+    "es": "Tiempo"
+   },
+   "summary": {
+    "en": "The weather, and rain in the next hour.",
+    "fr": "Le temps et la pluie dans l’heure.",
+    "de": "Das Wetter und Regen in der nächsten Stunde.",
+    "es": "El tiempo y la lluvia en la próxima hora."
+   },
+   "features": [
+    {
+     "id": "forecast",
+     "name": {
+      "en": "Forecast",
+      "fr": "Prévisions",
+      "de": "Vorhersage",
+      "es": "Previsión"
+     },
+     "kb": 300,
+     "required": true,
+     "on": true,
+     "needs": []
+    }
+   ],
+   "places": [
+    "closedNotch",
+    "notchPage",
+    "homeCard",
+    "hubCard"
+   ],
+   "beta": true,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "weather",
+     "fr": "météo",
+     "de": "Wetter",
+     "es": "tiempo"
+    }
+   ]
+  },
+  {
+   "id": "profiles",
+   "name": {
+    "en": "Perfiles",
+    "fr": "Profils",
+    "de": "Profile",
+    "es": "Perfiles"
+   },
+   "summary": {
+    "en": "Nook changes with your Focus modes.",
+    "fr": "Nook change avec tes modes Concentration.",
+    "de": "Nook passt sich deinen Fokus-Modi an.",
+    "es": "Nook cambia con tus modos de concentración."
+   },
+   "features": [
+    {
+     "id": "focus",
+     "name": {
+      "en": "Focus modes",
+      "fr": "Modes Concentration",
+      "de": "Fokus-Modi",
+      "es": "Modos de concentración"
+     },
+     "kb": 250,
+     "required": true,
+     "on": true,
+     "needs": [
+      "fullDiskAccess"
+     ]
+    }
+   ],
+   "places": [
+    "hubCard"
+   ],
+   "beta": true,
+   "basedOn": null,
+   "tags": [
+    {
+     "en": "focus",
+     "fr": "concentration",
+     "de": "fokus",
+     "es": "concentración"
+    },
+    {
+     "en": "profiles",
+     "fr": "profils",
+     "de": "profile",
+     "es": "perfiles"
+    }
+   ]
+  }
+ ],
+ "permissions": {
+  "screenRecording": {
+   "en": "Grabar la pantalla",
+   "fr": "Enregistrement de l’écran",
+   "de": "Bildschirmaufnahme",
+   "es": "Grabación de pantalla"
+  },
+  "microphone": {
+   "en": "Mic",
+   "fr": "Micro",
+   "de": "Mikro",
+   "es": "Micro"
+  },
+  "camera": {
+   "en": "Cámara",
+   "fr": "Caméra",
+   "de": "Kamera",
+   "es": "Cámara"
+  },
+  "systemAudio": {
+   "en": "System audio",
+   "fr": "Son du système",
+   "de": "Systemton",
+   "es": "Sonido del sistema"
+  },
+  "bluetooth": {
+   "en": "Bluetooth",
+   "fr": "Bluetooth",
+   "de": "Bluetooth",
+   "es": "Bluetooth"
+  },
+  "notifications": {
+   "en": "Notificaciones",
+   "fr": "Notificaciones",
+   "de": "Mitteilungen",
+   "es": "Notificaciones"
+  },
+  "keychain": {
+   "en": "Keychain",
+   "fr": "Trousseau",
+   "de": "Schlüsselbund",
+   "es": "Llavero"
+  },
+  "passwordProvider": {
+   "en": "Password provider",
+   "fr": "Fournisseur de mots de passe",
+   "de": "Passwortanbieter",
+   "es": "Proveedor de contraseñas"
+  },
+  "automationMusic": {
+   "en": "Control of Music",
+   "fr": "Contrôle de Musique",
+   "de": "Steuerung von Musik",
+   "es": "Control de Música"
+  },
+  "automationSpotify": {
+   "en": "Control of Spotify",
+   "fr": "Contrôle de Spotify",
+   "de": "Steuerung von Spotify",
+   "es": "Control de Spotify"
+  },
+  "calendars": {
+   "en": "Calendars",
+   "fr": "Calendriers",
+   "de": "Kalender",
+   "es": "Calendarios"
+  },
+  "reminders": {
+   "en": "Reminders",
+   "fr": "Rappels",
+   "de": "Erinnerungen",
+   "es": "Recordatorios"
+  },
+  "location": {
+   "en": "Location",
+   "fr": "Position",
+   "de": "Standort",
+   "es": "Ubicación"
+  },
+  "fullDiskAccess": {
+   "en": "Full Disk Access",
+   "fr": "Accès complet au disque",
+   "de": "Festplattenvollzugriff",
+   "es": "Acceso total al disco"
+  }
+ }
+}
+</script><!-- /plugins -->
+  <script>
+    const LANG = document.documentElement.lang;
+    const DATA = JSON.parse(document.getElementById("plugin-data").textContent);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    // The page's own words. Keys use single quotes: scripts/site_langs.py leaves them alone.
+    const TR = {
+      'All': ["Tous", "Alle", "Todos"],
+      'Beta': ["Bêta", "Beta", "Beta"],
+      'Version': ["Version", "Version", "Versión"],
+      'Always on': ["Toujours là", "Immer an", "Siempre activa"],
+      'On': ["Activée", "An", "Activada"],
+      'Off at first': ["Coupée au départ", "Anfangs aus", "Desactivada al inicio"],
+      'Asks for': ["Demande", "Braucht", "Pide"],
+      'No permission': ["Aucune autorisation", "Keine Berechtigung", "Ningún permiso"],
+      'Where it shows': ["Où il s’affiche", "Wo es erscheint", "Dónde aparece"],
+      'Labels': ["Étiquettes", "Schlagwörter", "Etiquetas"],
+      'Permissions': ["Autorisations", "Berechtigungen", "Permisos"],
+      'Based on': ["Basé sur", "Basiert auf", "Basado en"],
+      'KB': ["Ko", "KB", "KB"],
+      'MB': ["Mo", "MB", "MB"],
+      'plugins': ["plugins", "Plugins", "plugins"],
+      'Features': ["Fonctions", "Funktionen", "Funciones"],
+      'Plugin': ["Plugin", "Plugin", "Plugin"],
+      'The closed notch': ["L’encoche fermée", "Die geschlossene Notch", "El notch cerrado"],
+      'A page of the notch': ["Une page de l’encoche", "Eine Seite der Notch", "Una página del notch"],
+      'The notch’s home': ["L’accueil de l’encoche", "Die Startseite der Notch", "El inicio del notch"],
+      'The Hub': ["Le Hub", "Der Hub", "El Hub"],
+      'The menu bar': ["La barre des menus", "Die Menüleiste", "La barra de menús"],
+      'A keyboard shortcut': ["Un raccourci clavier", "Ein Tastaturkurzbefehl", "Un atajo de teclado"],
+      'Capture': ["Capture", "Aufnahme", "Captura"],
+      'AI and code': ["IA et code", "KI und Code", "IA y código"],
+      'Sound and camera': ["Son et caméra", "Ton und Kamera", "Sonido y cámara"],
+      'Every day': ["Au quotidien", "Jeden Tag", "Cada día"],
+      'Live info': ["En direct", "Live-Infos", "En directo"],
+      'Your Mac': ["Ton Mac", "Dein Mac", "Tu Mac"],
+      'Screenshot saved': ["Capture enregistrée", "Bildschirmfoto gesichert", "Captura guardada"],
+      'Copied to the clipboard': ["Copiée dans le presse-papier", "In die Zwischenablage kopiert", "Copiada al portapapeles"],
+      'Annotate': ["Annoter", "Markieren", "Anotar"],
+      'Copy text': ["Copier le texte", "Text kopieren", "Copiar texto"],
+      'Copy': ["Copier", "Kopieren", "Copiar"],
+      'Recording the screen': ["Enregistrement de l’écran", "Bildschirm wird aufgenommen", "Grabando la pantalla"],
+      'With your voice': ["Avec ta voix", "Mit deiner Stimme", "Con tu voz"],
+      'The last 30 seconds': ["Les 30 dernières secondes", "Die letzten 30 Sekunden", "Los últimos 30 segundos"],
+      'Kept on your Mac, ready to save': ["Gardées sur ton Mac, prêtes à enregistrer", "Auf deinem Mac, bereit zum Speichern", "Guardados en tu Mac, listos para grabar"],
+      'Save the clip': ["Enregistrer le clip", "Clip sichern", "Guardar el clip"],
+      'Meeting notes, Thursday': ["Notes de la réunion de jeudi", "Notizen vom Meeting am Donnerstag", "Notas de la reunión del jueves"],
+      'Text': ["Texte", "Text", "Texto"],
+      'Link': ["Lien", "Link", "Enlace"],
+      'Screenshot': ["Capture d’écran", "Bildschirmfoto", "Captura"],
+      'Image': ["Image", "Bild", "Imagen"],
+      'Music': ["Musique", "Musik", "Música"],
+      'Browser': ["Navigateur", "Browser", "Navegador"],
+      'Calls': ["Appels", "Anrufe", "Llamadas"],
+      'Editing docs/explorer.html': ["Modifie docs/explorer.html", "Bearbeitet docs/explorer.html", "Editando docs/explorer.html"],
+      'Run the tests?': ["Lancer les tests ?", "Tests ausführen?", "¿Ejecutar los tests?"],
+      'Allow': ["Autoriser", "Erlauben", "Permitir"],
+      'Deny': ["Refuser", "Ablehnen", "Denegar"],
+      'Touch ID': ["Touch ID", "Touch ID", "Touch ID"],
+      'Vault open': ["Coffre ouvert", "Tresor offen", "Bóveda abierta"],
+      '2FA code': ["Code A2F", "2FA-Code", "Código 2FA"],
+      'Night drive': ["Route de nuit", "Nachtfahrt", "Ruta nocturna"],
+      'Your playlist': ["Ta playlist", "Deine Playlist", "Tu lista"],
+      'Next': ["Ensuite", "Als Nächstes", "Próximo"],
+      'Design review': ["Revue du design", "Design-Review", "Revisión del diseño"],
+      '14:30, in 12 min': ["14:30, dans 12 min", "14:30, in 12 Min.", "14:30, en 12 min"],
+      'Send the slides': ["Envoyer les slides", "Folien schicken", "Enviar las diapositivas"],
+      'Today': ["Aujourd’hui", "Heute", "Hoy"],
+      'Answer the emails': ["Répondre aux mails", "E-Mails beantworten", "Responder los correos"],
+      'Call the bank': ["Appeler la banque", "Die Bank anrufen", "Llamar al banco"],
+      'Buy cat food': ["Acheter des croquettes", "Katzenfutter kaufen", "Comprar comida para el gato"],
+      'Invoice.pdf': ["Facture.pdf", "Rechnung.pdf", "Factura.pdf"],
+      'Logo.png': ["Logo.png", "Logo.png", "Logo.png"],
+      'Notes.md': ["Notes.md", "Notizen.md", "Notas.md"],
+      'Down': ["Réception", "Empfang", "Bajada"],
+      'Up': ["Envoi", "Senden", "Subida"],
+      'Wi-Fi: Home': ["Wi-Fi : Maison", "WLAN: Zuhause", "Wi-Fi: Casa"],
+      'Feels like 19°': ["Ressenti 19°", "Gefühlt 19°", "Sensación 19°"],
+      'No rain in the next hour': ["Pas de pluie dans l’heure", "Kein Regen in der nächsten Stunde", "Sin lluvia en la próxima hora"],
+      'Work': ["Travail", "Arbeit", "Trabajo"],
+      'Focus: Work': ["Concentration : Travail", "Fokus: Arbeit", "Concentración: Trabajo"],
+      'Nook shows your work pages': ["Nook montre tes pages de travail", "Nook zeigt deine Arbeitsseiten", "Nook muestra tus páginas de trabajo"],
+      'Open in Nook': ["Ouvrir dans Nook", "In Nook öffnen", "Abrir en Nook"]
+    };
+    const t = s => (TR[s] || [])[["fr", "de", "es"].indexOf(LANG)] || s;
+    const pick = o => typeof o === "string" ? o : o[LANG] || o.en;
+    const SAY = {
+      all: t('All'), beta: t('Beta'), version: t('Version'), open: t('Open in Nook'),
+      features: t('Features'), plugin: t('Plugin'), always: t('Always on'), byDefault: t('On'), offByDefault: t('Off at first'),
+      needs: t('Asks for'), nothing: t('No permission'), shows: t('Where it shows'), tags: t('Labels'), permissions: t('Permissions'),
+      based: t('Based on'), kb: t('KB'), mb: t('MB'), count: t('plugins')
+    };
+    const PLACES = {
+      closedNotch: t('The closed notch'), notchPage: t('A page of the notch'), homeCard: t('The notch’s home'),
+      hubCard: t('The Hub'), menuBar: t('The menu bar'), shortcut: t('A keyboard shortcut')
+    };
+    const GROUPS = {
+      screen: 'Capture', record: 'Capture', replay: 'Capture', colors: 'Capture',
+      ai: 'AI and code', code: 'AI and code',
+      audio: 'Sound and camera', music: 'Sound and camera', camera: 'Sound and camera',
+      clip: 'Every day', notes: 'Every day', calc: 'Every day', cal: 'Every day', shelf: 'Every day', pass: 'Every day',
+      stocks: 'Live info', weather: 'Live info', net: 'Live info',
+      menubar: 'Your Mac', touchbar: 'Your Mac', profiles: 'Your Mac'
+    };
+
+    // Line icons, drawn like the app's.
+    const P = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ICON = {
+      screen: P('<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.200"/>'),
+      record: P('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4" fill="currentColor"/>'),
+      replay: P('<path d="M4.500 12a7.500 7.500 0 1 0 2.200-5.300"/><path d="M4 4v3.500h3.500"/><path d="M10.500 9.500v5l4-2.500z" fill="currentColor"/>'),
+      clip: P('<rect x="5.500" y="5" width="13" height="16" rx="2.500"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/>'),
+      ai: P('<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.300" fill="currentColor"/>'),
+      audio: P('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>'),
+      code: P('<path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14"/>'),
+      pass: P('<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/><circle cx="12" cy="15.500" r="1.300" fill="currentColor"/>'),
+      music: P('<path d="M9 18V5.500l11-2.200V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),
+      cal: P('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/><circle cx="12" cy="15" r="1.200" fill="currentColor"/>'),
+      calc: P('<path d="M7 5v6M4 8h6M14 8h6M4.500 15.500l5 5M9.500 15.500l-5 5M14 16h6M14 20h6"/>'),
+      stocks: P('<path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/>'),
+      notes: P('<path d="M6 3.500h9l3.500 3.500V20a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M8.500 10h7M8.500 13.500h7M8.500 17h4"/>'),
+      menubar: P('<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9h18"/><circle cx="16" cy="6.800" r=".6" fill="currentColor"/><circle cx="18.500" cy="6.800" r=".6" fill="currentColor"/>'),
+      touchbar: P('<rect x="2.500" y="9" width="19" height="6" rx="3"/><path d="M6.500 12h3M12 12h.01M14.500 12h3"/>'),
+      shelf: P('<path d="M3.500 13l2.500-7h12l2.500 7v5.500a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M3.500 13h5l1 2h5l1-2h5"/>'),
+      camera: P('<circle cx="12" cy="10" r="6.500"/><circle cx="12" cy="10" r="2.500"/><path d="M8 20.500h8M12 16.500v4"/>'),
+      colors: P('<path d="M14.500 4.500l5 5M17 3l4 4-3 3-4-4zM14 7l-9 9v3h3l9-9"/>'),
+      net: P('<path d="M2.500 9.500a14 14 0 0 1 19 0M5.500 13a9.500 9.500 0 0 1 13 0M8.500 16.500a5 5 0 0 1 7 0"/><circle cx="12" cy="19.500" r="1" fill="currentColor"/>'),
+      weather: P('<circle cx="8.500" cy="8.500" r="3"/><path d="M8.500 2.500v1.200M2.500 8.500h1.200M4.300 4.300l.9.9M12.700 4.300l-.9.9"/><path d="M8 19.500h9.500a3.500 3.500 0 0 0 .4-7 5 5 0 0 0-9.600 1.300A2.900 2.900 0 0 0 8 19.500z"/>'),
+      profiles: P('<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>')
+    };
+    const MINI = {
+      play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l10.500-6.500z"/></svg>',
+      pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.500" y="5" width="4" height="14" rx="1"/><rect x="13.500" y="5" width="4" height="14" rx="1"/></svg>',
+      back: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6.500v11L3.500 12zM20 6.500v11L12.500 12z"/></svg>',
+      next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6.500v11l7.500-5.500zM4 6.500v11l7.500-5.500z"/></svg>',
+      sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>',
+      cloud: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19h10.500a4 4 0 0 0 .5-8 6 6 0 0 0-11.500 1.500A3.300 3.300 0 0 0 7 19z"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
+      finger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"><path d="M7.500 7.500a6 6 0 0 1 9 0M6 11.500c0-3.300 2.700-6 6-6s6 2.700 6 6v1M9 20c.8-1.700 1-3.500 1-5.500a2 2 0 0 1 4 0c0 2.500-.4 4.800-1.300 6.500M15.800 19.500c.5-1.500.7-3 .7-4.500M7 17.500c.6-1 .9-2 .9-3"/></svg>',
+      file: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.500h8l5 5V20a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 20V4a1.500 1.500 0 0 1 1-1.500z" opacity=".9"/><path d="M14 2.500v5h5" fill="#000" opacity=".25"/></svg>'
+    };
+
+    // What each plugin looks like at work: the closed notch, then the notch open.
+    const bars = n => Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join("");
+    const SCENES = {
+      screen: { pre: '<i class="sel"></i><i class="flash"></i>', l: ICON.screen, panel: `<div class="row"><span class="shot"></span><div class="col"><b>${t('Screenshot saved')}</b><small>${t('Copied to the clipboard')}</small></div></div><div class="btns"><span>${t('Annotate')}</span><span>${t('Copy text')}</span></div>` },
+      record: { l: '<i class="rec-dot"></i>', r: '<span class="mono tick">00:12</span>', panel: `<div class="row"><i class="rec-dot big"></i><div class="col"><b>${t('Recording the screen')}</b><small>${t('With your voice')}</small></div><span class="stop"></span></div><div class="level">${bars(18)}</div>` },
+      replay: { l: ICON.replay, r: '<span class="mono">30 s</span>', panel: `<div class="col"><b>${t('The last 30 seconds')}</b><small>${t('Kept on your Mac, ready to save')}</small></div><div class="track"><i></i></div><div class="btns"><span class="hi">${t('Save the clip')}</span></div>` },
+      clip: { l: ICON.clip, panel: `<div class="list"><p class="in" style="--d:0"><b>${t('Meeting notes, Thursday')}</b><small>${t('Text')}</small></p><p class="in" style="--d:1"><b>https://originels.github.io/nook</b><small>${t('Link')}</small></p><p class="in" style="--d:2"><b>${t('Screenshot')}</b><small>${t('Image')}</small></p></div>` },
+      ai: { l: '<span class="arc"><i style="--v:.42"></i></span>', r: '<span class="mono">42%</span>', panel: `<div class="meter"><b>Claude Code</b><span><i style="--v:.42"></i></span><small class="mono">42%</small></div><div class="meter"><b>Codex</b><span><i style="--v:.18"></i></span><small class="mono">18%</small></div><div class="meter"><b>Gemini</b><span><i style="--v:.66"></i></span><small class="mono">66%</small></div>` },
+      audio: { l: ICON.audio, panel: `<div class="mix"><p><b>${t('Music')}</b><span><i style="--v:.8"></i></span></p><p><b>${t('Browser')}</b><span><i style="--v:.35;--w:1"></i></span></p><p><b>${t('Calls')}</b><span><i style="--v:.6"></i></span></p></div><div class="eq">${bars(10)}</div>` },
+      code: { l: ICON.code, r: '<i class="busy"></i>', panel: `<div class="col"><b>Claude Code</b><small class="type">${t('Editing docs/explorer.html')}</small></div><div class="ask"><span>${t('Run the tests?')}</span><em>${t('Allow')}</em><em class="ghost">${t('Deny')}</em></div>` },
+      pass: { l: ICON.pass, panel: `<div class="row"><span class="touch">${MINI.finger}</span><div class="col"><b>${t('Touch ID')}</b><small>${t('Vault open')}</small></div></div><div class="list"><p class="in" style="--d:1"><b>github.com</b><small class="mono">•••• ••••</small></p><p class="in" style="--d:2"><b>${t('2FA code')}</b><small class="mono">481 220</small></p></div>` },
+      music: { l: '<span class="cover"></span>', r: `<span class="wave">${bars(4)}</span>`, panel: `<div class="row"><span class="cover big"></span><div class="col"><b>${t('Night drive')}</b><small>${t('Your playlist')}</small></div><span class="wave">${bars(5)}</span></div><div class="track"><i></i></div><div class="ctl">${MINI.back}${MINI.pause}${MINI.next}</div>` },
+      cal: { l: ICON.cal, r: '<span class="mono">14:30</span>', panel: `<div class="col"><small>${t('Next')}</small><b>${t('Design review')}</b><small>${t('14:30, in 12 min')}</small></div><div class="list"><p class="in check" style="--d:1"><span class="box">${MINI.check}</span><b>${t('Send the slides')}</b></p></div>` },
+      calc: { l: ICON.calc, panel: `<div class="calc"><small class="type">12 × 8.5</small><b class="mono">= 102</b></div><div class="calc dim"><small>100 USD</small><b class="mono">≈ 92 EUR</b></div>` },
+      stocks: { l: ICON.stocks, r: '<span class="mono up">+1.2%</span>', panel: `<div class="row"><div class="col"><b>AAPL</b><small class="mono up">+1.2%</small></div><svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 32 L15 28 L28 30 L42 20 L56 24 L70 14 L84 18 L98 8 L120 4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` },
+      notes: { l: ICON.notes, panel: `<div class="col"><b>${t('Today')}</b></div><div class="list"><p class="in check" style="--d:0"><span class="box">${MINI.check}</span><b>${t('Answer the emails')}</b></p><p class="in check" style="--d:1"><span class="box">${MINI.check}</span><b>${t('Call the bank')}</b></p><p class="in" style="--d:2"><span class="box"></span><b>${t('Buy cat food')}</b></p></div>` },
+      menubar: { pre: '<span class="mb-icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>', still: true },
+      touchbar: { pre: '<span class="tb"><i class="esc"></i><i class="cat"></i><i></i><i></i><i></i><i class="w"></i></span>', still: true },
+      shelf: { pre: `<span class="drag">${MINI.file}</span>`, l: ICON.shelf, panel: `<div class="files"><span class="f in" style="--d:0">${MINI.file}<small>${t('Invoice.pdf')}</small></span><span class="f in" style="--d:1">${MINI.file}<small>${t('Logo.png')}</small></span><span class="f in" style="--d:2">${MINI.file}<small>${t('Notes.md')}</small></span></div>` },
+      camera: { l: ICON.camera, panel: '<div class="mirror"><span class="me"></span></div>' },
+      colors: { pre: '<i class="dropper"></i>', l: ICON.colors, panel: `<div class="row"><span class="swatch"></span><div class="col"><b class="mono">#4ADE80</b><small class="mono">rgb(74, 222, 128)</small></div></div><div class="btns"><span>${t('Copy')}</span></div>` },
+      net: { l: ICON.net, r: '<span class="mono">↓ 412</span>', panel: `<div class="speeds"><p><small>${t('Down')}</small><b class="mono">412 Mb/s</b></p><p><small>${t('Up')}</small><b class="mono">48 Mb/s</b></p></div><div class="col"><small>${t('Wi-Fi: Home')}</small></div>` },
+      weather: { l: `<span class="sun">${MINI.sun}</span>`, r: '<span class="mono">21°</span>', panel: `<div class="row"><span class="sun big">${MINI.sun}</span><div class="col"><b class="temp">21°</b><small>${t('Feels like 19°')}</small><small class="rain">${t('No rain in the next hour')}</small></div></div><div class="hours"><span>15h<i>${MINI.sun}</i>21°</span><span>16h<i>${MINI.sun}</i>22°</span><span>17h<i>${MINI.cloud}</i>20°</span><span>18h<i>${MINI.cloud}</i>18°</span></div>` },
+      profiles: { l: `<span class="moon">${ICON.profiles}</span>`, r: `<span class="focus-name">${t('Work')}</span>`, panel: `<div class="row"><span class="moon big">${ICON.profiles}</span><div class="col"><b>${t('Focus: Work')}</b><small>${t('Nook shows your work pages')}</small></div></div><div class="pages"><i></i><i class="on"></i><i></i><i></i></div>` }
+    };
+
+    function stage(id) {
+      const s = SCENES[id] || { l: ICON[id] };
+      return `<div class="st st-${id}${s.still ? " still" : ""}" data-scene="${id}" aria-hidden="true"><i class="st-bar"></i>${s.pre || ""}` +
+        (s.still ? "" : `<div class="st-notch"><span class="st-wing">${s.l || ""}</span><span class="st-wing r">${s.r || ""}</span><div class="st-panel">${s.panel || ""}</div></div>`) + "</div>";
+    }
+
+    // Each scene loops while it is in sight: closed, open, closed again.
+    const running = new Map();
+    function loop(el) {
+      if (running.has(el)) return;
+      if (calm.matches) { el.classList.add("pre", "open"); return; }
+      const run = () => {
+        el.classList.remove("open"); el.classList.add("pre");
+        const a = setTimeout(() => el.classList.add("open"), 1500);
+        const b = setTimeout(() => el.classList.remove("open", "pre"), 5600);
+        running.set(el, [a, b, setTimeout(run, 6400)]);
+      };
+      run();
+    }
+    function stop(el) {
+      (running.get(el) || []).forEach(clearTimeout);
+      running.delete(el);
+      el.classList.remove("open", "pre");
+    }
+    const sight = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? loop(e.target) : stop(e.target)), { threshold: 0.35 });
+
+    const size = kb => kb >= 1000
+      ? (kb / 1000).toLocaleString(LANG, { maximumFractionDigits: 1 }) + " " + SAY.mb
+      : kb + " " + SAY.kb;
+    const total = p => p.features.reduce((sum, f) => sum + f.kb, 0);
+    const find = id => DATA.plugins.find(p => p.id === id);
+
+    // The list, the search and the filters.
+    const grid = document.getElementById("ex-grid");
+    const query = document.getElementById("ex-query");
+    const chips = document.getElementById("ex-chips");
+    let group = "";
+    const groups = [...new Set(DATA.plugins.map(p => GROUPS[p.id]).filter(Boolean))];
+    chips.innerHTML = [["", SAY.all], ...groups.map(g => [g, g]), ["beta", SAY.beta]]
+      .map(([value, label]) => `<button type="button" data-group="${value}" aria-pressed="${value === ""}">${value === "" || value === "beta" ? label : t(label)}</button>`).join("");
+    chips.addEventListener("click", e => {
+      const chip = e.target.closest("button");
+      if (!chip) return;
+      group = chip.dataset.group;
+      chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === chip));
+      list();
+    });
+    query.addEventListener("input", list);
+
+    function matches(p, words) {
+      const hay = [p.name, p.summary, ...p.tags, ...p.features.map(f => f.name)].map(pick).join(" ").toLocaleLowerCase(LANG);
+      return words.every(w => hay.includes(w));
+    }
+    function list() {
+      const words = query.value.trim().toLocaleLowerCase(LANG).split(/\s+/).filter(Boolean);
+      const shown = DATA.plugins.filter(p => (group === "" || (group === "beta" ? p.beta : GROUPS[p.id] === group)) && matches(p, words));
+      running.forEach((_, el) => stop(el));
+      grid.innerHTML = shown.map(p => `<button type="button" class="ex-card" data-id="${p.id}">${stage(p.id)}
+        <span class="ex-card-text"><span class="ex-card-name"><span class="ex-icon">${ICON[p.id] || ""}</span><b>${pick(p.name)}</b>${p.beta ? `<em class="ex-beta">${SAY.beta}</em>` : ""}</span>
+        <span class="ex-card-sum">${pick(p.summary)}</span><span class="ex-tags">${p.tags.map(tag => `<i>${pick(tag)}</i>`).join("")}</span></span></button>`).join("");
+      grid.querySelectorAll(".st").forEach(el => sight.observe(el));
+      document.getElementById("ex-empty").hidden = shown.length > 0;
+    }
+    grid.addEventListener("click", e => { const card = e.target.closest(".ex-card"); if (card) show(card.dataset.id); });
+
+    // The plugin's page, like in the app: what it is, then its features.
+    const modal = document.getElementById("ex-modal");
+    const body = document.getElementById("ex-m-body");
+    let current = null, tab = "features";
+    function show(id, fromHash) {
+      const p = find(id);
+      if (!p) return;
+      current = p; tab = "features";
+      document.getElementById("ex-m-icon").innerHTML = ICON[p.id] || "";
+      document.getElementById("ex-m-name").innerHTML = pick(p.name) + (p.beta ? ` <em class="ex-beta">${SAY.beta}</em>` : "");
+      document.getElementById("ex-m-summary").textContent = pick(p.summary);
+      document.getElementById("ex-m-meta").textContent = `${SAY.version} 1.0 · ${size(total(p))}`;
+      const based = document.getElementById("ex-m-based");
+      based.hidden = !p.basedOn;
+      if (p.basedOn) { based.href = p.basedOn.url; based.textContent = `${SAY.based} ${p.basedOn.name} ↗`; }
+      document.getElementById("ex-open").href = "nook://plugin/" + p.id;
+      document.getElementById("ex-m-note").hidden = true;
+      const holder = document.getElementById("ex-m-stage");
+      running.forEach((_, el) => { if (holder.contains(el)) stop(el); });
+      holder.innerHTML = stage(p.id);
+      fill();
+      if (!modal.open) modal.showModal();
+      loop(holder.firstElementChild);
+      if (!fromHash) history.replaceState(null, "", "#" + p.id);
+    }
+    function fill() {
+      modal.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+      const p = current;
+      if (tab === "features") {
+        body.innerHTML = `<ul class="ex-feats">${p.features.map(f => `<li><div><b>${pick(f.name)}</b><small>${f.needs.length
+          ? `${SAY.needs} ${f.needs.map(n => pick(DATA.permissions[n])).join(", ")}` : SAY.nothing}</small></div>
+          <span class="ex-state${f.required ? " on" : ""}">${f.required ? SAY.always : f.on ? SAY.byDefault : SAY.offByDefault}</span><span class="ex-size">${size(f.kb)}</span></li>`).join("")}</ul>`;
+      } else {
+        const perms = [...new Set(p.features.flatMap(f => f.needs))];
+        body.innerHTML = `<dl class="ex-about"><dt>${SAY.shows}</dt><dd>${p.places.map(x => `<i>${PLACES[x]}</i>`).join("")}</dd>
+          <dt>${SAY.permissions}</dt><dd>${perms.length ? perms.map(x => `<i>${pick(DATA.permissions[x])}</i>`).join("") : `<i>${SAY.nothing}</i>`}</dd>
+          <dt>${SAY.tags}</dt><dd>${p.tags.map(tag => `<i>${pick(tag)}</i>`).join("")}</dd></dl>`;
+      }
+    }
+    modal.querySelector(".ex-m-tabs").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) { tab = b.dataset.tab; fill(); } });
+    function close() { modal.close(); }
+    modal.addEventListener("close", () => {
+      running.forEach((_, el) => { if (modal.contains(el)) stop(el); });
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+    document.getElementById("ex-close").addEventListener("click", close);
+    modal.addEventListener("click", e => { if (e.target === modal) close(); });
+
+    // « Open in Nook »: the app answers nook:// links. If the page keeps the focus, Nook didn't open.
+    document.getElementById("ex-open").addEventListener("click", () => {
+      let left = false;
+      const away = () => { left = true; };
+      addEventListener("blur", away, { once: true });
+      setTimeout(() => {
+        removeEventListener("blur", away);
+        if (!left && document.hasFocus()) document.getElementById("ex-m-note").hidden = false;
+      }, 1600);
+    });
+
+    list();
+    document.getElementById("ex-count").textContent = DATA.plugins.length + " " + SAY.count;
+    const asked = location.hash.slice(1);
+    if (asked && find(asked)) show(asked, true);
+    addEventListener("hashchange", () => { const id = location.hash.slice(1); if (find(id)) show(id, true); });
+  </script>
+</body>
+</html>

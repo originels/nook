@@ -220,8 +220,6 @@ Volume and brightness|Son et luminosité|Lautstärke und Helligkeit|Volumen y br
 Timer|Minuteur|Timer|Temporizador
 Open apps|Apps ouvertes|Offene Apps|Apps abiertas
 Your own buttons|Tes propres boutons|Deine eigenen Tasten|Tus propios botones
-="download", "downloads"|"téléchargement", "téléchargements"|"Download", "Downloads"|"descarga", "descargas"
-="star", "stars"|"étoile", "étoiles"|"Stern", "Sterne"|"estrella", "estrellas"
 Nook Support|Aide Nook|Nook Hilfe|Ayuda de Nook
 Support &amp; Troubleshooting|Aide et dépannage|Hilfe &amp; Fehlerbehebung|Ayuda y solución de problemas
 Permissions &amp; Setup|Autorisations et installation|Rechte &amp; Einrichtung|Permisos e instalación
@@ -259,3 +257,38 @@ Live Activities|Activités en direct|Live-Aktivitäten|Actividades en directo
 Music, calls, AirDrop: the island grows to show them.|Musique, appels, AirDrop : elle s’agrandit pour les montrer.|Musik, Anrufe, AirDrop: Sie wächst, um sie zu zeigen.|Música, llamadas, AirDrop: crece para mostrarlos.
 On a Mac without a notch, Nook draws its own island.|Sur un Mac sans encoche, Nook dessine la sienne.|Auf einem Mac ohne Notch zeichnet Nook seine eigene.|En un Mac sin notch, Nook dibuja la suya.
 Sell it, or put it in another app|Le vendre, ou le mettre dans une autre app|Es verkaufen oder in eine andere App einbauen|Venderlo o meterlo en otra app
+# explorer page
+Explorer|Explorer|Explorer|Explorar
+Nook is made of plugins.|Nook est fait de plugins.|Nook besteht aus Plugins.|Nook está hecho de plugins.
+Keep only what you use.|Garde seulement ce qui te sert.|Behalte nur, was du brauchst.|Quédate solo con lo que usas.
+Add a plugin from the Hub, turn off the features you don’t need, and Nook stays light. Click one to see what it does.|Ajoute un plugin depuis le Hub, coupe les fonctions qui ne te servent pas, et Nook reste léger. Clique sur un plugin pour voir ce qu’il fait.|Füge im Hub ein Plugin hinzu, schalte ab, was du nicht brauchst, und Nook bleibt leicht. Klick auf eines, um zu sehen, was es macht.|Añade un plugin desde el Hub, desactiva lo que no necesitas y Nook sigue siendo ligero. Haz clic en uno para ver lo que hace.
+Search a plugin or a feature|Cherche un plugin ou une fonction|Such ein Plugin oder eine Funktion|Busca un plugin o una función
+Filter|Filtrer|Filter|Filtrar
+No plugin matches.|Aucun plugin ne correspond.|Kein Plugin passt.|Ningún plugin coincide.
+Open the Hub|Ouvre le Hub|Öffne den Hub|Abre el Hub
+Click the Nook icon in the menu bar, or press the Nook button in the open notch.|Clique sur l’icône de Nook dans la barre des menus, ou sur le bouton Nook dans l’encoche ouverte.|Klick auf das Nook-Symbol in der Menüleiste oder auf die Nook-Taste in der geöffneten Notch.|Haz clic en el icono de Nook en la barra de menús o en el botón de Nook del notch abierto.
+Go to Discover|Va dans Découvrir|Geh zu Entdecken|Ve a Descubrir
+Every plugin is there, with its features and the permissions it asks for.|Tous les plugins y sont, avec leurs fonctions et les autorisations qu’ils demandent.|Dort sind alle Plugins, mit ihren Funktionen und den Berechtigungen, die sie brauchen.|Ahí están todos los plugins, con sus funciones y los permisos que piden.
+Add, then trim|Ajoute, puis allège|Erst hinzufügen, dann ausdünnen|Añade y luego aligera
+Turn off what you don’t need. A plugin you remove stops all its work.|Coupe ce qui ne te sert pas. Un plugin retiré arrête tout son travail.|Schalte ab, was du nicht brauchst. Ein entferntes Plugin stoppt seine ganze Arbeit.|Desactiva lo que no necesitas. Un plugin que quitas deja de trabajar del todo.
+Open in Nook|Ouvrir dans Nook|In Nook öffnen|Abrir en Nook
+Nook didn’t open?|Nook ne s’est pas ouvert ?|Nook hat sich nicht geöffnet?|¿Nook no se abrió?
+Download Nook|Télécharge Nook|Lade Nook|Descarga Nook
+, open it once, then try again.|, ouvre-le une fois, puis réessaie.|, öffne es einmal und versuch es dann noch mal.|, ábrelo una vez y vuelve a intentarlo.
+Every Nook plugin, with what it does and the permissions it asks for.|Tous les plugins de Nook, avec ce qu’ils font et les autorisations qu’ils demandent.|Alle Plugins von Nook, mit dem, was sie tun, und den Berechtigungen, die sie brauchen.|Todos los plugins de Nook, con lo que hacen y los permisos que piden.
+# plugins on the home page
+Made of plugins.|Fait de plugins.|Aus Plugins gebaut.|Hecho de plugins.
+Add what you use, leave the rest out.|Ajoute ce qui te sert, laisse le reste.|Nimm, was du brauchst, lass den Rest weg.|Añade lo que usas y deja el resto.
+Explore the plugins|Explorer les plugins|Plugins entdecken|Explorar los plugins
+Record|Enregistrer|Aufnehmen|Grabar
+AI usage|Usage IA|KI-Nutzung|Uso de IA
+Code view|Affichage du code|Code-Anzeige|Vista de código
+Calculator|Calculette|Rechner|Calculadora
+Stocks|Bourse|Börse|Bolsa
+Notepad|Bloc-notes|Notizblock|Bloc de notas
+Menu bar|Barre des menus|Menüleiste|Barra de menús
+Shelf|Étagère|Ablage|Estante
+Colors|Couleurs|Farben|Colores
+Network|Réseau|Netzwerk|Red
+Weather|Météo|Wetter|Tiempo
+Profiles|Profils|Profile|Perfiles

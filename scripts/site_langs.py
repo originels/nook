@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://originels.github.io/nook/"
 LANGS = [("en", "English"), ("fr", "Français"), ("de", "Deutsch"), ("es", "Español")]
-PAGES = ["index.html", "support.html", "privacy.html"]
+PAGES = ["index.html", "explorer.html", "support.html", "privacy.html"]
 GLOBE = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>')
 # The first visit follows the browser's language. A choice made in the menu always wins.
@@ -87,7 +87,7 @@ def main():
                     used.add(source)
             html = re.sub("\x00(\\d+)\x00", lambda m: parts[int(m[1])], html)
             html = html.replace('<html lang="en">', f'<html lang="{lang}">')
-            html = re.sub(r'href="(assets/|site\.css)', r'href="../\1', html)
+            html = re.sub(r'(href|src)="(assets/|site\.css)', r'\1="../\2', html)
             html = html.replace("<head>", "<head>\n  <!-- Made by scripts/site_langs.py: edit the English page instead. -->", 1)
             (DOCS / lang / page).write_text(html)
     unused = [cells[0] for cells in table if cells[0] not in used]
